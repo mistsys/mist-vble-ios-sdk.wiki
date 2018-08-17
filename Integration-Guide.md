@@ -53,7 +53,7 @@ To initialize Mist SDK you need Organization Secret and Organization ID. To get 
 Invitation Secret: you can create one from Mist portal at the following path: Organization -> Mobile SDK
 
 ```
-[MSTOrgCredentialsManager enrollDeviceWithToken:@"PEQb2LVkq4P2cbayrR9xYypdBXJYj62D" onComplete:^(NSDictionary *response, NSError *error) {
+[MSTOrgCredentialsManager enrollDeviceWithToken:@"(Mist Portal Org Token)" onComplete:^(NSDictionary *response, NSError *error) {
         NSLog(@"org_id %@", [response objectForKey:@"org_id"]);
         NSLog(@"secret %@", [response objectForKey:@"secret"]);
     }];
