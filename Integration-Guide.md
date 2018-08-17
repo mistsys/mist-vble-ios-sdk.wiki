@@ -10,52 +10,77 @@ Mist SDK will provide you the indoor bluedot experience using Mist’s 16 vBLE a
 * Internet
 * Bluetooth
 
-# Getting started
+Include the following keys and entries in your Info.plist.
+```
+<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>(Insert description)</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>(Insert description)</string>
+```
+
+# Getting Started
 For integrating Mist core SDK you need add the following pod dependency in your pod file
 
+## Mist core SDK without DR:
+
+### Method 1. Using CocoaPods
+
 `pod 'MistSDK'`
+
+### Method 2. Manual
+
+Simply manually include the `.framework` into the project and build & run for device only</b>.
 
 For more details please refer to one of the [Sample Apps](https://github.com/mistsys/mist-vble-ios-sdk/tree/master/DemoApp).
 
 ## Mist core SDK with DR
 For getting DR capability you have to use the SDKs from here with having ‘-dr’ name.
 
-### Usage
+### Method 1. Manual
+
 Simply manually include the `.framework` into the project and build & run for device only</b>.
 
 Note: DR is not compliant with bitcode
 
 # Initializing Mist SDK
-To initialize Mist SDK you need Organization Secret and Organization Id. To get these details you have to enroll the Device with the Invitation Secret.
-Invitation Secret : you can create one from Mist portal at the following path: Organization -> Mobile SDK
+To initialize Mist SDK you need Organization Secret and Organization ID. To get these details you have to enroll the Device with the Invitation Secret.
 
+Invitation Secret: you can create one from Mist portal at the following path: Organization -> Mobile SDK
 
-`MSTOrgCredentialsManager.enrollDeviceWithToken:(NSString *)sdkToken onComplete:(void(^)(NSDictionary *response, NSError *error))callback;`
+```
+[MSTOrgCredentialsManager enrollDeviceWithToken:@"PEQb2LVkq4P2cbayrR9xYypdBXJYj62D" onComplete:^(NSDictionary *response, NSError *error) {
+        NSLog(@"org_id %@", [response objectForKey:@"org_id"]);
+        NSLog(@"secret %@", [response objectForKey:@"secret"]);
+    }];
+```
 
-You will get the required detail in response dictionary
+You will get the required detail in response dictionary. Store these strings in your local file in order to initialize MSTCentralManager.
 
-[“tokenName"          :   response!["name”],
-“orgID"                     :    response!["org_id"],
-“orgSecret"              :   response!["secret”]]
+```
+name: response!["name”],
+orgID: response!["org_id"],
+orgSecret: response!["secret”]]
+```
 
 Use above required info for starting the SDK like following
 
-
-`self.mstCentralManager = [[MSTCentralManager alloc] initWithOrgID:[self.appSettings objectForKey:@"tokenID”] AndOrgSecret:[self.appSettings objectForKey:@"tokenSecret"]];`
-
-
-Call start API of MSTCentralManager to start the SDK
-
-` dispatch_async(dispatch_get_main_queue(), ^{
-        [self.mstCentralManager setAppState:[[UIApplication sharedApplication] applicationState]];
-        [self.mstCentralManager startLocationUpdates];
-    });`
-
+```
+self.mstCentralManager = [[MSTCentralManager alloc] initWithOrgID:orgID AndOrgSecret:orgSecret];
+self.mstCentralManager.delegate = self;
+[self.mstCentralManager setAppState:[[UIApplication sharedApplication] applicationState]];
+[self.mstCentralManager startLocationUpdates]; // Start Location Updates
+```
 
 To stop receiving callbacks from Mist SDK use:
 
-`[self.mstCentralManager stopLocationUpdates];`
-
+```
+[self.mstCentralManager stopLocationUpdates];
+```
 
 # Listening to Mist SDK callbacks
 
