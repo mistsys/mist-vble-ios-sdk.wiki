@@ -10,21 +10,21 @@ Mist SDK will provide you the indoor bluedot experience using Mist’s 16 vBLE a
 * Internet
 * Bluetooth
 
-Include the following keys and entries in your Info.plist.
+Include the following keys and values in your Info.plist.
 ```
-<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<true/>
-	</dict>
-	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>(Insert description)</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>(Insert description)</string>
+ <key>NSAppTransportSecurity</key>
+      <dict>
+      <key>NSAllowsArbitraryLoads</key>
+           <true/>
+      </dict>
+ <key>NSBluetoothPeripheralUsageDescription</key>
+ <string>(Insert description)</string>
+ <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+ <string>(Insert description)</string>
 ```
 
 # Getting Started
-For integrating Mist core SDK you need add the following pod dependency in your pod file
+For integrating Mist core SDK you need to add the following pod dependency in your pod file
 
 ## Mist core SDK without DR:
 
