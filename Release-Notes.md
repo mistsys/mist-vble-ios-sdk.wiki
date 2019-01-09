@@ -1,5 +1,25 @@
-
 # Current Build
+
+## SDK v1.4.2-dr
+Release Date - 12/28/2018
+
+### Major Updates:
+1. EU Support
+2. Fixes in DeadReckoning
+3. Performance optimization for handling Orgs with high number of sites
+4. Misc Bug Fixes
+
+Note: This SDK is not released to cocoapod as this is not Bitcode compliant .framework can be found [here](https://github.com/mistsys/mist-vble-ios-sdk/tree/master/Frameworks/1.4.2-dr/) 
+
+## SDK v1.4.2
+Release Date - 12/28/2018
+
+### Major Updates:
+1. EU Support
+2. Performance optimization for handling Orgs with high number of sites
+3. Misc Bug Fixes
+
+Note: This SDK is released to cocoapod
 
 ## SDK v1.3.0-dr
 Release Date - 07/06/2018
