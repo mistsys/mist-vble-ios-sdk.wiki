@@ -29,8 +29,8 @@ Include the following keys and values in your **Info.plist**.
 Add the following pod dependency in your podfile
 
 ### **Using CocoaPods** 
-```
-pod 'MistSDK'
+```bash
+$ pod 'MistSDK'
 ```
 
 _or_
@@ -54,7 +54,7 @@ Note: DR is not compliant with bitcode.
 To initialize Mist SDK you need Organization Secret and Organization ID. 
 1. Obtain the invitation token from the Mist portal at the following path: Organization -> Mobile SDK. Use the token to obtain the org_id and secret via onReceivedSecret callback:
 
-```
+```objectivec
 [MSTOrgCredentialsManager enrollDeviceWithToken:@"(Mist Portal Org Token)" onComplete:^(NSDictionary *response, NSError *error) {
         NSLog(@"org_id %@", [response objectForKey:@"org_id"]);
         NSLog(@"secret %@", [response objectForKey:@"secret"]);
@@ -63,7 +63,7 @@ To initialize Mist SDK you need Organization Secret and Organization ID.
 
 2. Use the response to initialize the MSTCentralManager. 
 
-```
+```objectivec
 name: response!["name”],
 orgID: response!["org_id"],
 orgSecret: response!["secret”]]
@@ -71,7 +71,7 @@ orgSecret: response!["secret”]]
 
 3. Start MSTCentralManager as below:
 
-```
+```objectivec
 self.mstCentralManager = [[MSTCentralManager alloc] initWithOrgID:orgID AndOrgSecret:orgSecret];
 self.mstCentralManager.delegate = self;
 [self.mstCentralManager setAppState:[[UIApplication sharedApplication] applicationState]];
@@ -80,7 +80,7 @@ self.mstCentralManager.delegate = self;
 
 4. To stop receiving callbacks from Mist SDK use:
 
-```
+```objectivec
 [self.mstCentralManager stopLocationUpdates];
 ```
 
@@ -92,7 +92,7 @@ To get location information from Mist SDK you need to implement MSTCentralManage
 ### Getting Location Info
 Location response is used to know the position of the user in that particular floorplan. Following callback returns updated location of the device as a point (X,Y) measured in meters from the map origin:
 
-```
+```objectivec
 -(void)mistManager: (MSTCentralManager *) manager didUpdateRelativeLocation: (MSTPoint *) relativeLocation inMaps: (NSArray *) maps at: (NSDate *) dateUpdated;
 ```
 
