@@ -56,6 +56,7 @@ To initialize Mist SDK you need Organization Secret and Organization ID.
 
 ```objectivec
 [MSTOrgCredentialsManager enrollDeviceWithToken:@"(Mist Portal Org Token)" onComplete:^(NSDictionary *response, NSError *error) {
+        NSLog(@"name %@", [response objectForKey:@"name"]);
         NSLog(@"org_id %@", [response objectForKey:@"org_id"]);
         NSLog(@"secret %@", [response objectForKey:@"secret"]);
     }];
@@ -64,12 +65,12 @@ To initialize Mist SDK you need Organization Secret and Organization ID.
 2. Use the response to initialize the MSTCentralManager. 
 
 ```objectivec
-name: response!["name”],
-orgID: response!["org_id"],
-orgSecret: response!["secret”]]
+NSLog(@"name %@", [response objectForKey:@"name"]);
+NSLog(@"org_id %@", [response objectForKey:@"org_id"]);
+NSLog(@"secret %@", [response objectForKey:@"secret"]);
 ```
 
-3. Start MSTCentralManager as below:
+3. Initialize MSTCentralManager:
 
 ```objectivec
 self.mstCentralManager = [[MSTCentralManager alloc] initWithOrgID:orgID AndOrgSecret:orgSecret];
