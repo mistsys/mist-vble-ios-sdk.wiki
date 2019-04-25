@@ -107,5 +107,22 @@ MSTPoint
 - heading: compass heading,
 - headingFlag: availability of compass heading
 
+### Lat/Long coordinate
+```objective-c
+(void)mistManager: (MSTCentralManager *) manager didUpdateDRRelativeLocation: (NSDictionary *) drInfo inMaps: (NSArray *) maps at: (NSDate *) dateUpdated;
+```
+The latitude and longitude coordinate can be found inside the JSONObject.
+```json
+{
+  "Raw": {
+    "Lat": 36.562600,
+    "Lon": -118.957490,
+  },
+  "Snapped": {
+    "Lat": 36.562600,
+    "Lon": -118.957490,
+  }
+}
+```
 
 For more detail, you can see the implementation in the sample app [here](https://github.com/mistsys/mist-vble-android-sdk/tree/master/DemoApp/mist-sample-indoor-location)
