@@ -111,7 +111,7 @@ MSTPoint
 ```objective-c
 (void)mistManager: (MSTCentralManager *) manager didUpdateDRRelativeLocation: (NSDictionary *) drInfo inMaps: (NSArray *) maps at: (NSDate *) dateUpdated;
 ```
-The latitude and longitude coordinate can be found inside the JSONObject.
+The latitude and longitude coordinate can be found inside NSDictionary.
 ```json
 {
   "Raw": {
