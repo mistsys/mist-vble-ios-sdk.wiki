@@ -27,3 +27,4 @@ without any rest time for SDK to be running long time
 [self.mstCentralManager backgroundAppSetting:YES];
 [self.mstCentralManager sendWithoutRest];
 ```
+For more detail, you can see the implementation in the sample app [here](https://github.com/mistsys/mist-vble-ios-sdk/tree/master/DemoApp/Mist-sample-background)
