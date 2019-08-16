@@ -14,3 +14,5 @@
 [App Wake Up](App-Wake-Up)
 
 [Maps Supported](Maps-supported)
+
+[FAQs](FAQs)
