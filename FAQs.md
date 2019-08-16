@@ -1,4 +1,4 @@
-#Frequently Answered Questions:
+# FAQs:
 
 ## How to obtain the MistUUID from the SDK?
 
