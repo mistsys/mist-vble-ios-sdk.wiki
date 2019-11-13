@@ -19,9 +19,17 @@ Include the following keys and values in your **Info.plist**.
       <key>NSAllowsArbitraryLoads</key>
            <true/>
       </dict>
- <key>NSBluetoothPeripheralUsageDescription</key>
+ <key>NSMotionUsageDescription</key>
+ <string>(Insert description)</string>
+ <key>NSLocationWhenInUseUsageDescription</key>
  <string>(Insert description)</string>
  <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+ <string>(Insert description)</string>
+ <key>NSLocationAlwaysUsageDescription</key>
+ <string>(Insert description)</string>
+ <key>NSBluetoothPeripheralUsageDescription</key>
+ <string>(Insert description)</string>
+ <key>NSBluetoothAlwaysUsageDescription</key>
  <string>(Insert description)</string>
 ```
 
