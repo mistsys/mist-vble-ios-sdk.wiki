@@ -4,8 +4,8 @@ Welcome to the Mist vBLE iOS SDK wiki!
 Mist SDK will provide you the indoor bluedot experience using Mist’s 16 vBLE antenna array Access point. Using this SDK you will know where the user is and can provide the proximity-related notification using Mist patented vBeacon technology.  
 
 ### System requirements
-* Deployment Target : 8.1
-* Xcode : 8.1+
+* Deployment Target : 10.0
+* Xcode : 10.0+
 
 ### Permissions
 * Location
