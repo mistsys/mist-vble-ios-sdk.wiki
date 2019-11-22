@@ -11,7 +11,7 @@ Table Contents:
 [Documentation for MistSDK callbacks](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Home/#documentation-for-mistsdk-callbacks-)   
 [Release Notes](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Home/#released-notes-)   
    
-### Overview
+## Overview
  Mist SDK will provide you the indoor bluedot experience using Mist’s 16 vBLE antenna array Access point. Using this SDK you will know where the user is and can provide the proximity-related notification using Mist patented vBeacon technology .        
  MistSDK DR uses dead reckoning approach to calculate user’s current position by using a previous position and advancing that position based on known and estimated speeds over elapsed time. Meaning DR is designed to take all location information available that a user had when connected and work the same as though the client is connected, even when experiencing a disconnect or blimp in the connection.
 
@@ -24,14 +24,14 @@ Mist SDK(iOS) supports DR and Non DR version for Objective C and Swift 4.2.
      3. [App Wake Up](https://github.com/mistsys/mist-vble-ios-sdk/wiki/App-Wake-Up) .   
      4. [Maps Supported](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Maps-supported) .  
 
-### System requirements  
+## System requirements  
   
  1. Deployment Target : 10.1 or later .  
  2. Xcode : 10.1 or later .  
  3. Mist AP wireless network infrastructure .  
  4. BLE enabled iOS device .  
  5. Access to [Mist Account](https://manage.mist.com/signin.html#!signIn)
-### App Permissions
+## App Permissions
 
 MistSDK will require your ios App to access location, bluetooth, accelerometer and internet permissions on device. You need to add the following keys to Info.plist file in your project:
 1. *Location*: <em>NSLocationAlwaysUsageDescription(deprecated from ios 10.1 or later), NSLocationWhenInUseUsageDescription and NSLocationAlwaysAndWhenInUseUsageDescription</em> key is required to access location.
@@ -58,7 +58,7 @@ MistSDK will require your ios App to access location, bluetooth, accelerometer a
  <key>NSBluetoothAlwaysUsageDescription</key>
  <string>(Insert description)</string>
 ```
-### Installation using Cocoa-pods (for Non-DR) .         
+## Installation using Cocoa-pods (for Non-DR) .         
 Follow the steps to integrate Cocoa-Pod on Xcode project:         
 1. Open terminal and change directory to your project folder .  
 
@@ -92,7 +92,7 @@ $pod install
 
 >>Note: Mist SDK DR version is not compliant with bitcode.
 
-###  Installation - Manually using framework (for DR and non-DR) .    
+##  Installation - Manually using framework (for DR and non-DR) .    
 
 1. To get 'MistSDK - Non DR' version:         
        a. Download zip 'MistSDK - mist-vble-ios-sdk’ from [SDK Releases](https://github.com/mistsys/mist-vble-ios-sdk) OR .  
@@ -107,7 +107,7 @@ $pod install
 6. In your Xcode project file add MistSDK.framework to Targets > Build Phases > Embed Frameworks OR Link Binary with libraries .  
 7. Add <em>import MistSDK</em> in swift OR <em>#import <MistSDK/MistSDK.h></em> in Objective c . 
 
-### Integrate Mist SDK [Swift/Objective c]
+## Integrate Mist SDK [Swift/Objective c]
 1. **Listen to Mist SDK callbacks**:  To Listen to Mist SDK callbacks and to  get location information from Mist SDK you need to implement <em>MSTCentralManagerDelegate</em> .  
 
 2. **Obtain MistSDK secretToken and Organization ID**:        
@@ -254,17 +254,17 @@ Response Json
 
 ```   
 
-### Sample app Reference:   
+## Sample app Reference:   
 For more detail, you can see the implementation in the Demo app .      
 [Download the sample app](https://github.com/mistsys/mist-vble-ios-sdk) zip file for Non DR SDK integration (FolderPath ``` mist-vble-ios-sdk-1.5.58/DemoApp ```) .     
 [Download the sample app](https://github.com/mistsys/mist-vble-ios-sdk/tree/dr2) zip file for DR SDK integration(FolderPath ```mist-vble-ios-sdk-dr2/DemoApp```) .  
 
 
 
-### Documentation for MistSDK callbacks .  
+## Documentation for MistSDK callbacks .  
 For more callback related question refer [Mist SDK callbacks page](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Other-callbacks) .   
 
-### Released Notes . 
+## Released Notes . 
   Check what's new in the [release notes](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Release-notes)
 
   
