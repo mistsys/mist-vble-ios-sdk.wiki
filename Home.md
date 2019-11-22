@@ -262,7 +262,7 @@ For more detail, you can see the implementation in the Demo app .
 
 
 ## Documentation for MistSDK callbacks .  
-For more callback related question refer [Mist SDK callbacks page](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Other-callbacks) .   
+For more callback related information refer [Mist SDK callbacks page](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Other-callbacks) .   
 
 ## Released Notes . 
   Check what's new in the [release notes](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Release-notes)
