@@ -4,7 +4,7 @@
 *Release Date - 10/10/2019*
 
 #### Major Updates:
-1. Supports iOS 13
+1. iOS 13 Support
 
 
 ## SDK v1.5.218-dr
