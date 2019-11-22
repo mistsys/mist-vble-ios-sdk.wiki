@@ -59,8 +59,8 @@ MistSDK will require your ios App to access location, bluetooth, accelerometer a
  <string>(Insert description)</string>
 ```
 ## Installation using Cocoa-pods (for Non-DR) .         
-Follow the steps to integrate Cocoa-Pod on Xcode project:         
-1. Open terminal and change directory to your project folder .  
+Follow the steps to integrate Cocoa-Pod in Xcode project or [[refer here]](https://cocoapods.org/):         
+1. Open terminal and change directory to your project folder, create and initialize Podfile using commands below  .  
 
 ```bash
 $ cd ./project_folder_path
@@ -74,7 +74,7 @@ $ sudo gem install cocoapods
 $pod init
 ```
  
-2. This will create a pod file in the project folder. Open the file with a text editor and add < pod ‘MistSDK’> component to the pod file.
+2. Open the Podfile with a text editor and add < pod ‘MistSDK’> component to the pod file.
 For instance: 
 ```textedit
 target 'MyApp' do
