@@ -15,7 +15,7 @@ Table Contents:
  Mist SDK will provide you the indoor bluedot experience using Mist’s 16 vBLE antenna array Access point. Using this SDK you will know where the user is and can provide the proximity-related notification using Mist patented vBeacon technology .        
  MistSDK DR uses dead reckoning approach to calculate user’s current position by using a previous position and advancing that position based on known and estimated speeds over elapsed time. Meaning DR is designed to take all location information available that a user had when connected and work the same as though the client is connected, even when experiencing a disconnect or blimp in the connection.
 
-Mist SDK(iOS) supports DR and Non DR version. It is compatible with Objective C and Swift 4.2 languages.  
+Mist SDK(iOS) supports DR and Non-DR version. It is compatible with Objective C and Swift 4.2 or later.  
 
  
  Mist ios vBLE SDK supports following features:     
@@ -92,9 +92,9 @@ $pod install
 
 >>Note: Mist SDK DR version is not compliant with bitcode.
 
-##  Installation - Manually using framework (for DR and non-DR) .    
+##  Installation - Manually using framework (for DR and Non-DR) .    
 
-1. To get 'MistSDK - Non DR' version:         
+1. To get 'MistSDK - Non-DR' version:         
        a. Download zip 'MistSDK - mist-vble-ios-sdk’ from [SDK Releases](https://github.com/mistsys/mist-vble-ios-sdk) OR .  
        b. Run ```git clone https://github.com/mistsys/mist-vble-ios-sdk.git``` from your terminal.
 2. To get 'MistSDK - DR' version:        
@@ -256,7 +256,7 @@ Response Json
 
 ## Sample app Reference:   
 For more detail, you can see the implementation in the Demo app .      
-[Download the sample app](https://github.com/mistsys/mist-vble-ios-sdk) zip file for Non DR SDK integration (FolderPath ``` mist-vble-ios-sdk-1.5.58/DemoApp ```) .     
+[Download the sample app](https://github.com/mistsys/mist-vble-ios-sdk) zip file for Non-DR SDK integration (FolderPath ``` mist-vble-ios-sdk-1.5.58/DemoApp ```) .     
 [Download the sample app](https://github.com/mistsys/mist-vble-ios-sdk/tree/dr2) zip file for DR SDK integration(FolderPath ```mist-vble-ios-sdk-dr2/DemoApp```) .  
 
 
