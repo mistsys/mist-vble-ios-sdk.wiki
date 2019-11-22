@@ -3,14 +3,14 @@
 ## SDK v1.5.58
 *Release Date - 10/10/2019*
 
-#### Updates:
+#### Major Updates:
 1. Supports iOS 13
 
 
 ## SDK v1.5.218-dr
 *Release Date - 07/09/2019*
 
-#### Updates:
+#### Major Updates:
 1. Releasing the latest MistSDK with DR. Version: 1.5.218.   
 Note: This SDK is not released to cocoapod as this is not Bitcode compliant {.framework can be found [here](https://github.com/mistsys/mist-vble-ios-sdk/tree/dr2) in branch dr2}.  
 (download zip -> mist-vble-ios-sdk-1.5.58/Frameworks/1.5.218-dr/MistSDK.framework)
