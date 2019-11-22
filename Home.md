@@ -15,7 +15,7 @@ Table Contents:
  Mist SDK will provide you the indoor bluedot experience using Mist’s 16 vBLE antenna array Access point. Using this SDK you will know where the user is and can provide the proximity-related notification using Mist patented vBeacon technology .        
  MistSDK DR uses dead reckoning approach to calculate user’s current position by using a previous position and advancing that position based on known and estimated speeds over elapsed time. Meaning DR is designed to take all location information available that a user had when connected and work the same as though the client is connected, even when experiencing a disconnect or blimp in the connection.
 
-Mist SDK(iOS) supports DR and Non DR version for Objective C and Swift 4.2.  
+Mist SDK(iOS) supports DR and Non DR version. It is compatible with Objective C and Swift 4.2 languages.  
 
  
  Mist ios vBLE SDK supports following features:     
