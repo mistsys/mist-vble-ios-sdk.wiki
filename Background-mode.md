@@ -1,4 +1,3 @@
-### Background Mode
 Mist SDK do have power optimised way of working in background for the use case of analytics.
 You can specify Send-Time and Rest-Time for SDK to work in background.
 
