@@ -1,9 +1,16 @@
 # Current Build
 
+## SDK v1.5.58
+Release Date - 10/10/2019
+
+#### Updates:
+1. Supports iOS 13
+
+
 ## SDK v1.4.2-dr
 Release Date - 12/28/2018
 
-### Major Updates:
+#### Major Updates:
 1. EU Support
 2. Fixes in DeadReckoning
 3. Performance optimization for handling Orgs with high number of sites
@@ -14,7 +21,7 @@ Note: This SDK is not released to cocoapod as this is not Bitcode compliant .fra
 ## SDK v1.4.2
 Release Date - 12/28/2018
 
-### Major Updates:
+#### Major Updates:
 1. EU Support
 2. Performance optimization for handling Orgs with high number of sites
 3. Misc Bug Fixes
@@ -24,7 +31,7 @@ Note: This SDK is released to cocoapod
 ## SDK v1.3.0-dr
 Release Date - 07/06/2018
 
-### Major Updates:
+#### Major Updates:
 1. Dead Reckoning support. Now SDK returns enhanced DR supported in-door location estimate which provides seamless experience even when there is no internet connectivity
 2. Support for Jibestream Maps
 3. Added changes to make SDK more stable
@@ -35,7 +42,7 @@ Note: This SDK is not released to cocoapod as this is not Bitcode compliant .fra
 ## SDK v1.3.0
 Release Date - 07/06/2018
 
-### Major Updates:
+#### Major Updates:
 1. Added improvement for stability in roaming scenarios
 2. Minor bug fixes and improvements
 
