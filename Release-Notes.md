@@ -1,14 +1,22 @@
 # Current Build
 
 ## SDK v1.5.58
-Release Date - 10/10/2019
+*Release Date - 10/10/2019*
 
 #### Updates:
 1. Supports iOS 13
 
 
+## SDK v1.5.218-dr
+*Release Date - 07/09/2019*
+
+#### Updates:
+1. Releasing the latest MistSDK with DR. Version: 1.5.218.   
+Note: This SDK is not released to cocoapod as this is not Bitcode compliant {.framework can be found [here](https://github.com/mistsys/mist-vble-ios-sdk/tree/dr2) in branch dr2}.  
+(download zip -> mist-vble-ios-sdk-1.5.58/Frameworks/1.5.218-dr/MistSDK.framework)
+
 ## SDK v1.4.2-dr
-Release Date - 12/28/2018
+*Release Date - 12/28/2018*
 
 #### Major Updates:
 1. EU Support
@@ -19,7 +27,7 @@ Release Date - 12/28/2018
 Note: This SDK is not released to cocoapod as this is not Bitcode compliant .framework can be found [here](https://github.com/mistsys/mist-vble-ios-sdk/tree/master/Frameworks/1.4.2-dr/) 
 
 ## SDK v1.4.2
-Release Date - 12/28/2018
+*Release Date - 12/28/2018*
 
 #### Major Updates:
 1. EU Support
@@ -29,7 +37,7 @@ Release Date - 12/28/2018
 Note: This SDK is released to cocoapod
 
 ## SDK v1.3.0-dr
-Release Date - 07/06/2018
+*Release Date - 07/06/2018*
 
 #### Major Updates:
 1. Dead Reckoning support. Now SDK returns enhanced DR supported in-door location estimate which provides seamless experience even when there is no internet connectivity
@@ -40,7 +48,7 @@ Release Date - 07/06/2018
 Note: This SDK is not released to cocoapod as this is not Bitcode compliant .framework can be found [here](https://github.com/mistsys/mist-vble-ios-sdk/tree/master/Frameworks/1.3.0-dr/) 
 
 ## SDK v1.3.0
-Release Date - 07/06/2018
+*Release Date - 07/06/2018*
 
 #### Major Updates:
 1. Added improvement for stability in roaming scenarios
