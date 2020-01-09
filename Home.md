@@ -254,6 +254,72 @@ Response Json
 
 ```   
 
+### DR Callbacks and Usage
+
+#### Raw and Snapped DR Locations 
+```objectivec
+//Objective C
+ -(void)mistManager:(MSTCentralManager *)manager didUpdateDRRelativeLocation:(NSDictionary *)drInfo inMaps:(NSArray *)maps at:(NSDate *)dateUpdated {
+    
+    [Default performBlockOnMainThread:^{
+        double sX = [[[drInfo objectForKey:@"Snapped"] objectForKey:@"X"] doubleValue];
+        double sY = [[[drInfo objectForKey:@"Snapped"] objectForKey:@"Y"] doubleValue];
+
+        // using the dot
+        MSTPoint *sPoint = [[MSTPoint alloc] initWithX:sX andY:sY];
+        
+    }];
+  }
+```      
+
+```swift
+      func mistManager(_ manager: MSTCentralManager!, didUpdateDRRelativeLocation drInfo: [AnyHashable : Any]!, inMaps maps: [Any]!, at dateUpdated: Date!) {
+        print(drInfo!)
+        guard let drInfo = drInfo,
+            let snapped = drInfo["Snapped"] as? [String : Any],
+            let x = snapped["X"] as? Double,
+            let y = snapped["Y"] as? Double,
+            let sLon = snapped["Lon"] as? NSNumber,
+            let sLat = snapped["Lat"] as? NSNumber,
+            let speed = snapped["Speed"] as? NSNumber else {
+                print("Error: drInfo empty")
+                return
+        }
+        
+        DispatchQueue.main.async {
+           let blueDotPoint = MSTPoint.init(x: x, andY: y)
+            blueDotPoint?.sLon = sLon
+            blueDotPoint?.sLat = sLat
+            blueDotPoint?.sSpeed = speed
+            
+            if blueDotPoint != nil{
+                self.updatePoint(point:blueDotPoint!)
+            }
+        }
+    }
+```    
+
+### DR heading in degrees
+
+```objectivec
+//Objective C
+ -(void)mistManager:(MSTCentralManager *)manager didUpdateDRHeading:(NSDictionary *)drInfo {
+    
+    if (!self.isNavigating) {
+        return;
+    }
+    
+    [Default performBlockOnMainThread:^{
+        NSNumber *mapCorrection = 0;
+        double snappedHeading = [[[drInfo objectForKey:@"Snapped"] objectForKey:@"Heading"] doubleValue];
+        double angle = -[mapCorrection floatValue]; // start off with a mapCorrect (fuzz factor);
+        angle = angle + snappedHeading;
+        
+        // using the heading
+    }];
+ }
+```
+
 ## Sample app Reference:   
 For more detail, you can see the implementation in the Demo app .      
 [Download the sample app](https://github.com/mistsys/mist-vble-ios-sdk) zip file for Non-DR SDK integration (FolderPath ``` mist-vble-ios-sdk-1.5.58/DemoApp ```) .     
