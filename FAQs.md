@@ -13,3 +13,5 @@ Objective-C
 ```objc
 [MistIDGenerator getMistUUID]
 ```
+
+For more information refer here: [FAQs](https://www.mist.com/documentation/mist-sdk-faq/) 
