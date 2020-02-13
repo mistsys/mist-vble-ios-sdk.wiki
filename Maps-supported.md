@@ -1,5 +1,5 @@
 ### Maps Supported
-* Mist map
+* Mist map: Map Type (jpeg, png and gif)
 * Jibestream
 * Micello
 
