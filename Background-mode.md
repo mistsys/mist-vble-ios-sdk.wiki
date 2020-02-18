@@ -22,9 +22,9 @@ You also have option to set the the Beacon scanning mode as well.
 
 ```swift
 //Swift
- self.manager?.wakeUpAppSetting(true)
- self.manager?.backgroundAppSetting(true)
- self.manager?.setSentTimeInBackgroundInMins(0.5, restTimeInBackgroundInMins: 5)
+ self.mstCentralManager?.wakeUpAppSetting(true)
+ self.mstCentralManager?.backgroundAppSetting(true)
+ self.mstCentralManager?.setSentTimeInBackgroundInMins(0.5, restTimeInBackgroundInMins: 5)
 
 ```
 
@@ -40,9 +40,9 @@ You also have option to set the the Beacon scanning mode as well.
 
 ```swift
 //Swift
- self.manager?.wakeUpAppSetting(true)
- self.manager?.backgroundAppSetting(true)
- self.manager?.sendWithoutRest()
+ self.mstCentralManager?.wakeUpAppSetting(true)
+ self.mstCentralManager?.backgroundAppSetting(true)
+ self.mstCentralManager?.sendWithoutRest()
 
 ```
 For more detail, you can see the implementation in the sample app [here](https://github.com/mistsys/mist-vble-ios-sdk/tree/master/DemoApp/Mist-sample-background)
