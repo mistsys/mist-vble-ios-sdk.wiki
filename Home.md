@@ -153,9 +153,9 @@ self.mstCentralManager.delegate = self;
 ```
 ```swift
 //Swift
-self.manager = MSTCentralManager(orgID: org_id, andOrgSecret: secret)
-self.manager?.delegate = self
-self.manager?.setAppState(UIApplication.shared.applicationState)
+self.mstCentralManager = MSTCentralManager(orgID: org_id, andOrgSecret: secret)
+self.mstCentralManager?.delegate = self
+self.mstCentralManager?.setAppState(UIApplication.shared.applicationState)
 
 ```
 
@@ -171,7 +171,7 @@ self.manager?.setAppState(UIApplication.shared.applicationState)
 
 ```swift
 //Swift
-self.manager?.startLocationUpdates()
+self.mstCentralManager?.startLocationUpdates()
 ```       
 
    b. To stop receiving location information:     
@@ -184,7 +184,7 @@ self.manager?.startLocationUpdates()
 
 ```swift
 //Swift
-self.manager?stopLocationUpdates()
+self.mstCentralManager?stopLocationUpdates()
 ```        
 
  c. Getting Location Info:    
