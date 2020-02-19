@@ -1,9 +1,9 @@
 ### Other Callbacks
 
-### didUpdateMap:        
+### didUpdateDRMap:        
 This method returns the updated map for the organization.           
 ```objectivec
-- (void) mistManager: (MSTCentralManager *) manager didUpdateMap: (MSTMap *) map at: (NSDate *) dateUpdated;
+- (void) mistManager: (MSTCentralManager *) manager didUpdateDRMap: (MSTMap *) map at: (NSDate *) dateUpdated;
 ```
 
 
