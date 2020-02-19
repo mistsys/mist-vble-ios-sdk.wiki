@@ -126,7 +126,7 @@ $pod install
 ```
 ```swift
 //Swift
-MSTOrgCredentialsManager.enrollDevice(withToken: secret, onComplete: { response, error in  
+MSTOrgCredentialsManager.enrollDevice(withToken: "(Mist Portal SDK secret)", onComplete: { response, error in  
         	guard error == nil, response != nil, let env = secret.first else {
             	print("Error: Cannot enroll devices to organization. \n\(String(describing: error))")
             	return
