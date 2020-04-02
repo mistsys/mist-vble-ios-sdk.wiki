@@ -1,5 +1,24 @@
 # Current Build
 
+## SDK v1.5.272      
+*Release Date - 04/01/2020*  
+#### Major Updates:
+**New:**      
+
+* iOS 13 support in MistSDK DR
+* Removed the redundant task of thumbnail map download as this now done by app developer community when integrating Mist Location SDK with Mapping SDK.
+* Released Mist SDK – DR on Cocoapods.       
+
+**Improvements:**      
+
+* SDK Stability enhancements.
+* Enhancements to Sensor fusion ( DR in the SDK) for higher accuracy based on normalized device sensor data.
+
+
+**Known issues:**      
+
+* Apple has updated App location permission and transparency in background from iOS 13 onwards. Hence, send and rest time of location update in background mode is not working as expected from iOS 13 or later version.
+
 ## SDK v1.5.58
 *Release Date - 10/10/2019*
 
