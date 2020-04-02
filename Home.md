@@ -1,28 +1,30 @@
 ### Welcome to the Mist vBLE iOS SDK wiki!      
 
 Table Contents:    
-[Overview](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Home/#overview)   
-[System requirements](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Home/#system-requirements)   
-[App Permissions](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Home/#app-permissions)   
-[Installation using Cocoa-pods (for Non-DR)](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Home/#installation-using-cocoa-pods-for-non-dr-)  
-[Installation - Manually using framework (for DR and non-DR)](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Home/#installation---manually-using-framework-for-dr-and-non-dr-)   
-[Integrate Mist SDK [Swift/Objective c]](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Home/#integrate-mist-sdk-swiftobjective-c)    
-[Sample app Reference](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Home/#sample-app-reference)   
-[Documentation for MistSDK callbacks](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Home/#documentation-for-mistsdk-callbacks-)   
-[Release Notes](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Home/#released-notes-)   
+[Overview](https://github.com/mistsys/mist-vble-ios-sdk/wiki#overview)   
+[System requirements](https://github.com/mistsys/mist-vble-ios-sdk/wiki#system-requirements)   
+[App Permissions](https://github.com/mistsys/mist-vble-ios-sdk/wiki#app-permissions)   
+[Installation using Cocoa-pods](https://github.com/mistsys/mist-vble-ios-sdk/wiki#installation-using-cocoa-pods)  
+[Installation - Manually using framework](https://github.com/mistsys/mist-vble-ios-sdk/wiki#installation---manually-using-framework)   
+[Integrate Mist SDK [Swift/Objective c]](https://github.com/mistsys/mist-vble-ios-sdk/wiki#integrate-mist-sdk-swiftobjective-c)    
+[Sample app Reference](https://github.com/mistsys/mist-vble-ios-sdk/wiki#sample-app-reference)   
+[Documentation for MistSDK callbacks](https://github.com/mistsys/mist-vble-ios-sdk/wiki#documentation-for-mistsdk-callbacks)   
+[Release Notes](https://github.com/mistsys/mist-vble-ios-sdk/wiki#released-notes)   
    
 ## Overview
- Mist SDK will provide you the indoor bluedot experience using Mist’s 16 vBLE antenna array Access point. Using this SDK you will know where the user is and can provide the proximity-related notification using Mist patented vBeacon technology .        
- MistSDK DR uses dead reckoning approach to calculate user’s current position by using a previous position and advancing that position based on known and estimated speeds over elapsed time. Meaning DR is designed to take all location information available that a user had when connected and work the same as though the client is connected, even when experiencing a disconnect or blimp in the connection.
+Mist SDK will provide you the indoor blue dot experience using Mist’s 16 vBLE antenna array Access point. Using this SDK you will know where the user is and can provide the proximity-related notification using Mist patented vBeacon technology.            
 
-Mist SDK(iOS) supports DR and Non-DR version. It is compatible with Objective C and Swift 4.2 or later.  
+MistSDK DR uses a dead reckoning approach to calculate the user’s current position by using a previous position and advancing that position based on known and estimated speeds over elapsed time. Meaning DR is designed to take all location information available that a user had when connected and work the same as though the client is connected, even when experiencing a disconnect or blimp in the connection.
+
+Mist SDK(iOS) supports DR and Non-DR versions. It is compatible with Objective C and Swift 4.2 or later.
 
  
- Mist ios vBLE SDK supports following features:     
+Mist ios vBLE SDK supports following features:     
      1. [Zones and vBLE events callbacks](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Zones-and-vBLE-push-notification) .    
-     2. [Background Mode](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Background-mode) .   
-     3. [App Wake Up](https://github.com/mistsys/mist-vble-ios-sdk/wiki/App-Wake-Up) .   
-     4. [Maps Supported](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Maps-supported) .  
+     2. [App Wake Up](https://github.com/mistsys/mist-vble-ios-sdk/wiki/App-Wake-Up) .   
+     3. [Maps Supported](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Maps-supported) .  
+
+![](https://cdn.mist.com/wp-content/uploads/How-vBLE-works-1024x505.png)
 
 ## System requirements  
   
@@ -31,10 +33,11 @@ Mist SDK(iOS) supports DR and Non-DR version. It is compatible with Objective C 
  3. Mist AP wireless network infrastructure .  
  4. BLE enabled iOS device .  
  5. Access to [Mist Account](https://manage.mist.com/signin.html#!signIn)
+
 ## App Permissions
 
 MistSDK will require your ios App to access location, bluetooth, accelerometer and internet permissions on device. You need to add the following keys to Info.plist file in your project:
-1. *Location*: <em>NSLocationAlwaysUsageDescription(deprecated from ios 10.1 or later), NSLocationWhenInUseUsageDescription and NSLocationAlwaysAndWhenInUseUsageDescription</em> key is required to access location.
+1. *Location*: NSLocationWhenInUseUsageDescription and NSLocationAlwaysAndWhenInUseUsageDescription</em> key is required to access location.
 2. *Internet*: <em>NSAppTransportSecurity\<dictionary>, NSAllowsArbitraryLoads</em> key enabled to <em>true</em>, to allow internet access in your ios app.
 3. *Bluetooth*:<em> NSBluetoothPeripheralUsageDescription(deprecated from ios 13.1 or later) and NSBluetoothAlwaysUsageDescription</em> are required to allow the ability to connect to bluetooth peripherals.
 4. *Accelerometer*: <em>NSMotionUsageDescription</em> key is required in your app to access device accelerometer. 
@@ -51,16 +54,14 @@ MistSDK will require your ios App to access location, bluetooth, accelerometer a
  <string>(Insert description)</string>
  <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
  <string>(Insert description)</string>
- <key>NSLocationAlwaysUsageDescription</key>
- <string>(Insert description)</string>
  <key>NSBluetoothPeripheralUsageDescription</key>
  <string>(Insert description)</string>
  <key>NSBluetoothAlwaysUsageDescription</key>
  <string>(Insert description)</string>
 ```
-## Installation using Cocoa-pods (for Non-DR) .         
-Follow the steps to integrate Cocoa-Pod in Xcode project or [[refer here]](https://cocoapods.org/):         
-1. Open terminal and change directory to your project folder, create and initialize Podfile using commands below  .  
+## Installation using Cocoa-pods         
+Follow the steps to integrate Cocoa-Pod in Xcode project or [[Refer CocoaPods Getting Started guide]](https://cocoapods.org/):         
+1. Open terminal and change directory to your project folder, create and initialize Podfile using commands below.  
 
 ```bash
 $ cd ./project_folder_path
@@ -74,12 +75,20 @@ $ sudo gem install cocoapods
 $pod init
 ```
  
-2. Open the Podfile with a text editor and add < pod ‘MistSDK’> component to the pod file.
-For instance: 
+2. Open the Podfile with a text editor and add the component to the pod file.
+
+For Mist SDK using Non-DR, use the following:
 ```textedit
 target 'MyApp' do
    #Pods for MyApp
-    pod ‘MistSDK’
+    pod 'MistSDK'
+end
+```
+For Mist SDK using DR, use the following:
+```textedit
+target 'MyApp' do
+   #Pods for MyApp
+    pod 'MistSDKDR'
 end
 ```
 
@@ -88,33 +97,31 @@ end
 $pod install
 ```
 4. Open <em>MyApp.xcworkspace</em> and build.         
-5. Add <em>import MistSDK</em> in swift OR <em>#import <MistSDK/MistSDK.h></em> in Objective c to get started.
+5. Add `import MistSDK` in swift OR `#import <MistSDK/MistSDK.h>` in Objective c to get started.
 
->>Note: Mist SDK DR version is not compliant with bitcode.
+>>Note: Mist SDK DR version is not compliant with bitcode. You need to set BitCode -> Enable = No in the build setting of your XCode Project.  
 
-##  Installation - Manually using framework (for DR and Non-DR) .    
-
-1. To get 'MistSDK - Non-DR' version:         
-       a. Download zip 'MistSDK - mist-vble-ios-sdk’ from [SDK Releases](https://github.com/mistsys/mist-vble-ios-sdk) OR .  
-       b. Run ```git clone https://github.com/mistsys/mist-vble-ios-sdk.git``` from your terminal.
-2. To get 'MistSDK - DR' version:        
-       a. Download zip 'MistSDK - mist-vble-ios-sdk-dr2’ from [SDK Releases](https://github.com/mistsys/mist-vble-ios-sdk/tree/dr2) .  
-3. For latest Non-DR version, go to folder mist-vble-ios-sdk-1.5.58 > Frameworks > 1.5.58 to get MistSDK.framework .  
-       <em>(folderPath ```mist-vble-ios-sdk-1.5.58/Frameworks/1.5.58/MistSDK.framework```)</em> . 
-4. Similarly, for latest DR version, go to mist-vble-ios-sdk-dr2 > Frameworks > 1.5.218-dr to get MistSDK.framework .  
-       <em>(folderPath ```mist-vble-ios-sdk-1.5.58/Frameworks/1.5.218-dr/MistSDK.framework```)</em> . 
-5. Drag and drop the MistSDK.framework in the project file.(enable the checkbox in Options > Copy files if needed)     
-6. In your Xcode project file add MistSDK.framework to Targets > Build Phases > Embed Frameworks OR Link Binary with libraries .  
-7. Add <em>import MistSDK</em> in swift OR <em>#import <MistSDK/MistSDK.h></em> in Objective c . 
+##  Installation - Manually using framework
+* To get 'MistSDK - Non-DR' version:              
+     a. Download zip  [SDK Releases](https://github.com/mistsys/mist-vble-ios-sdk/tree/master/Frameworks/1.5.58) OR git clone from the terminal.
+* To get 'MistSDK - DR' version:              
+     a. Download zip [SDK Releases](https://github.com/mistsys/mist-vble-ios-sdk/tree/dr2/Frameworks/1.5.272-dr).
+* For latest Non-DR version, go to folder mist-vble-ios-sdk > Frameworks > 1.5.58 to get MistSDK.framework.        
+     `(folderPath mist-vble-ios-sdk/Frameworks/1.5.58/MistSDK.framework)`
+* Similarly, for latest DR version, go to mist-vble-ios-sdk-dr2 > Frameworks > 1.5.272-dr to get MistSDK.framework.            
+     `(folderPath mist-vble-ios-sdk/Frameworks/1.5.272-dr/MistSDK.framework)`
+* Drag and drop the MistSDK.framework in the project file.(enable the checkbox in Options > Copy files if needed).  
+* In your Xcode project file add MistSDK.framework to Targets > General > Framework, Libraries and Embeded contents > select Embed and Sign.          
+* Add `import MistSDK` in swift OR `#import <MistSDK/MistSDK.h>` in Objective c . 
 
 ## Integrate Mist SDK [Swift/Objective c]
-1. **Listen to Mist SDK callbacks**:  To Listen to Mist SDK callbacks and to  get location information from Mist SDK you need to implement <em>MSTCentralManagerDelegate</em> .  
+ 1. **Get Mobile SDK secret from Mist Portal:**       
+   Get the Mobile SDK Secret from the following path: Mist Login -> 
+   Organization -> Mobile SDK -> secret. [[Refer FAQs - where can I find my secret key?]]()
 
-2. **Obtain MistSDK secretToken and Organization ID**:        
- a. To initialize Mist SDK you need secretToken and Organization ID. Login to Mist Account and select your Organization .  
- b. Get the SDK_Secret from following path: <em>Mist Login -> Organization -> Mobile SDK -> secret</em> .  
- c. Use the SDK_secret to enroll your device to that Organisation.<em>(Refer Objective C/Swift Code below)</em> .  
- d. Once enrolled, you will receive org_id and secret (secretToken) from response which is required to initialize MSTCentralManager .  
+ 2. **Enroll your device with Mobile SDK secret:**                    
+   a. Use the MobileSDK secret to enroll your device to the Organization using MSTOrgCredentialsManager. (Refer Objective C/Swift Code below).           
+   b. Once enrolled, you will receive org_id and secret (secretToken) from response which is required to initialize MSTCentralManager.           
 
 ```objectivec
 //Objective c
@@ -159,8 +166,8 @@ self.mstCentralManager?.setAppState(UIApplication.shared.applicationState)
 
 ```
 
-4. **Location Information:** .    
-   a. To start receiving location information :         
+4. **Start and Stop MSTCentralManager:**                 
+* **startLocationUpdates:** To start receiving location update use the code below. 
 
 ```objectivec
 //Objective c 
@@ -168,13 +175,11 @@ self.mstCentralManager?.setAppState(UIApplication.shared.applicationState)
 
 ```
 
-
 ```swift
 //Swift
 self.mstCentralManager?.startLocationUpdates()
-```       
-
-   b. To stop receiving location information:     
+``` 
+* **stopLocationUpdates:** To stop receiving location update use the code below. This method is called whenever your code no longer needs to receive location events.        
       
 ```objectivec
 //Objective c 
@@ -187,98 +192,123 @@ self.mstCentralManager?.startLocationUpdates()
 self.mstCentralManager?stopLocationUpdates()
 ```        
 
- c. Getting Location Info:    
-    Location response is used to know the position of the user in that particular floorplan . 
-    Following callback returns updated location of the device as a point (X,Y) measured in meters from the map origin:          
+5. **MSTCentralManagerDelegate protocol:** MSTCentralManager adopts MSTCentralManagerDelegate protocol and provides you the indoor location events. Implement this protocol in your class.         
+
+6. **Get Map information:**        
+You can get the map detail of your current map from the object MSTMap. MSTMap provides you the mapId, mapName and mapURL to render the map on the device. ‘didUpdateMap’ method is used to get the map detail whenever a new map is available.            
+
+**MSTMap** object contains the following variable:    
+* mapName
+* mapId
+* ppm: Pixel per meter 
+* mapType: MapTypeIMAGE (.IMAGE)
+* mapURL
+* mapWidth, mapHeight
+* siteId: Site id for that map
+* orientation          
+> Important Note:        
+> We have removed the auto download image feature from the MSTMap Object. You will not see the mstMap.Image  property anymore. Please use mapURL to download the image on App side.      
 
 
 ```objectivec
+//objective-c
+-(void)mistManager:(MSTCentralManager *)manager didUpdateMap:(MSTMap *)map at:(NSDate *)dateUpdated{
+    if(map != nil)
+    {
+        self.ppm = map.ppm;
+        if (self.currentMap.mapId != map.mapId) {
+            self.currentMap = map;
+            [self addFloorMap:self.currentMap.mapURL];
+        }
+        else{
+            [self addFloorMap:self.currentMap.mapURL];
+        }
+    }
+}
+```
 
+```swift
+//Swift
+func mistManager(_ manager: MSTCentralManager!, didUpdate map: MSTMap!, at dateUpdated: Date!){
+DispatchQueue.main.async {
+            guard let newMap = map, let mapURL = map.mapURL, newMap.mapType == .IMAGE else {
+                return
+            }
+            self.ppm = newMap.ppm
+            if let previousMap = self.currentMap {
+                if previousMap.mapId != newMap.mapId {
+                    self.currentMap = newMap
+                    self.addIndoorMapView(url: mapURL)
+                }
+            } else {
+                self.addIndoorMapView(url: mapURL)
+            }
+        }
+}
+```
+**Please check the method to download the image using mapUrl:**         
+
+```swift
+   func addIndoorMapView(url : String){
+        self.progressView.isHidden = true
+        
+        DispatchQueue.global(qos: DispatchQoS.QoSClass.default).async {
+            guard let data = try? Data.init(contentsOf: URL(string: url)!) else { return }
+            DispatchQueue.main.async {
+                let image = UIImage.init(data: data)
+                self.mapImageView.image = image;
+            }
+        }
+    }
+```
+
+7. **Get Location Info:**        
+Following callback returns location updates of the user device in (X, Y) measured in meters from the map origin: 
+```objectivec
 //Objective c
 -(void)mistManager: (MSTCentralManager *)manager didUpdateRelativeLocation: (MSTPoint *)relativeLocation inMaps: (NSArray *)maps at: (NSDate *)dateUpdated
 
-````
-
+```   
 
 ```swift
 //Swift
 func mistManager(_ manager: MSTCentralManager!, didUpdateRelativeLocation relativeLocation: MSTPoint!, inMaps maps: [Any]!, at dateUpdated: Date!) 
+```          
+**MSTPoint** object contains the following variable:
+* x, y: user location,
+* hasMotion: is the user in motion,
+* mstPointType: type MSTPointTypeLE,
+* MSTPointTypeLast,
+* latency: latency in the network,
+* heading: compass heading,
+* headingFlag: availability of compass heading.       
 
-```
-
-You can get the map detail of your current map from the MSTMap[0] .  
-MSTPoint:        
-x, y: user location ,  
-hasMotion: is the user in motion ,  
-mstPointType: type MSTPointTypeLE,       
-MSTPointTypeLast,        
-latency: latency in the network,         
-heading: compass heading,        
-headingFlag: availability of compass heading .  
-
-
- d. **Lat/Long coordinate:(for DR)**        
-
-The latitude and longitude coordinates can be found inside NSDictionary. *<em>Only available in Dead-Reckoning implementation</em> . 
-
+8. **X and Y, Lat and Long coordinates:(Recommended: Use DR Snapped Estimate)**      
+The latitude and longitude coordinates and DR estimates (X, Y) can be found inside drInfo NSDictionary from the following method. *Only available in Dead-Reckoning implementation.    
 
 ```objectivec
-//Objective c
--(void)mistManager: (MSTCentralManager *) manager didUpdateDRRelativeLocation: (NSDictionary *) drInfo inMaps: (NSArray *) maps at: (NSDate *) dateUpdated;
 
-```
-
-``` swift
-
-//Swift
-func mistManager(_ manager: MSTCentralManager!, didUpdateDRRelativeLocation relativeLocation:[AnyHashable : Any]!, inMaps maps: [Any]!, at dateUpdated: Date!) 
-
-
-```
-
-  
-
-```json
-Response Json
-{
-  "Raw": {
-    "Lat": 36.562600,
-    "Lon": -118.957490,
-  },
-  "Snapped": {
-    "Lat": 36.562600,
-    "Lon": -118.957490,
-  }
-}
-
-
-```   
-
-### DR Callbacks and Usage
-
-#### Raw and Snapped DR Locations 
-```objectivec
 //Objective C
  -(void)mistManager:(MSTCentralManager *)manager didUpdateDRRelativeLocation:(NSDictionary *)drInfo inMaps:(NSArray *)maps at:(NSDate *)dateUpdated {
-    
-    [Default performBlockOnMainThread:^{
+        //location update in X,Y using DR Snapped
         double sX = [[[drInfo objectForKey:@"Snapped"] objectForKey:@"X"] doubleValue];
         double sY = [[[drInfo objectForKey:@"Snapped"] objectForKey:@"Y"] doubleValue];
-
-        // using the dot
+        double sLat = [[[drInfo objectForKey:@"Snapped"] objectForKey:@"Lat"] doubleValue];
+        double sLon = [[[drInfo objectForKey:@"Snapped"] objectForKey:@"Lon"] doubleValue];
+        double speed = [[[drInfo objectForKey:@"Snapped"] objectForKey:@"Speed"] doubleValue];
+        // using the MSTPoint
         MSTPoint *sPoint = [[MSTPoint alloc] initWithX:sX andY:sY];
-        
-    }];
-  }
-```      
+  } 
+```
 
 ```swift
-      func mistManager(_ manager: MSTCentralManager!, didUpdateDRRelativeLocation drInfo: [AnyHashable : Any]!, inMaps maps: [Any]!, at dateUpdated: Date!) {
+   //Swift
+   func mistManager(_ manager: MSTCentralManager!, didUpdateDRRelativeLocation drInfo: [AnyHashable : Any]!, inMaps maps: [Any]!, at dateUpdated: Date!) {
         print(drInfo!)
         guard let drInfo = drInfo,
             let snapped = drInfo["Snapped"] as? [String : Any],
-            let x = snapped["X"] as? Double,
-            let y = snapped["Y"] as? Double,
+            let sX = snapped["X"] as? Double,
+            let sY = snapped["Y"] as? Double,
             let sLon = snapped["Lon"] as? NSNumber,
             let sLat = snapped["Lat"] as? NSNumber,
             let speed = snapped["Speed"] as? NSNumber else {
@@ -287,50 +317,74 @@ Response Json
         }
         
         DispatchQueue.main.async {
-           let blueDotPoint = MSTPoint.init(x: x, andY: y)
-            blueDotPoint?.sLon = sLon
-            blueDotPoint?.sLat = sLat
-            blueDotPoint?.sSpeed = speed
-            
-            if blueDotPoint != nil{
-                self.updatePoint(point:blueDotPoint!)
+            let sPoint = MSTPoint.init(x: sX, andY: sY) // location update in X,Y using DR Snapped
+            sPoint?.sLon = sLon
+            sPoint?.sLat = sLat
+            sPoint?.sSpeed = speed
+            if sPoint != nil{
+                self.updatePoint(point:sPoint!)
             }
         }
     }
-```    
+```
 
-### DR heading in degrees
+drInfo Json Response :   
+
+```java
+{
+  "Snapped": {
+    "Lat": 37.2950, 
+    "Lon": -122.0325,
+    "MapId": "2e8b48e5-2b94-422f-84c3-1722bf9baad4",
+    "Speed": 0.7509392410618689,
+    "X": 16.49580083355138,
+    "Y": 22.88201353189894
+  },
+  "Raw": {
+    "Lat": 37.2950, 
+    "Lon": -122.0325,
+    "MapId": "2e8b48e5-2b94-422f-84c3-1722bf9baad4",
+    "Speed": 0.7509392410618689,
+    "X": 16.47526853250014,
+    "Y": 22.88232462736942
+  }
+}
+```
+9. **DR heading in degrees**    
+Following callback provide the blue-dot direction.
 
 ```objectivec
 //Objective C
  -(void)mistManager:(MSTCentralManager *)manager didUpdateDRHeading:(NSDictionary *)drInfo {
-    
-    if (!self.isNavigating) {
-        return;
-    }
-    
-    [Default performBlockOnMainThread:^{
-        NSNumber *mapCorrection = 0;
         double snappedHeading = [[[drInfo objectForKey:@"Snapped"] objectForKey:@"Heading"] doubleValue];
-        double angle = -[mapCorrection floatValue]; // start off with a mapCorrect (fuzz factor);
-        angle = angle + snappedHeading;
-        
-        // using the heading
-    }];
+        NSLog(@"Degree: %@", snappedHeading);
  }
 ```
 
-## Sample app Reference:   
+```swift
+//Swift
+func mistManager(_ manager: MSTCentralManager!, didUpdateDRHeading drInfo: [AnyHashable : Any]!) {
+        guard let drInfo = drInfo,
+            let snapped = drInfo["Snapped"] as? [String : Any],
+            let sHeading = snapped["Heading"] as? Double else {
+                print("Error: drInfo empty")
+                return
+        }
+        print("Snapped Heading: \(sHeading)")
+} 
+```
+
+## Sample app Reference   
 For more detail, you can see the implementation in the Demo app .      
-[Download the sample app](https://github.com/mistsys/mist-vble-ios-sdk) zip file for Non-DR SDK integration (FolderPath ``` mist-vble-ios-sdk-1.5.58/DemoApp ```) .     
-[Download the sample app](https://github.com/mistsys/mist-vble-ios-sdk/tree/dr2) zip file for DR SDK integration(FolderPath ```mist-vble-ios-sdk-dr2/DemoApp```) .  
+[Download the sample app](https://github.com/mistsys/mist-vble-ios-sdk/tree/master/DemoApp) zip file for Non-DR SDK integration (FolderPath ``` mist-vble-ios-sdk-1.5.58/DemoApp ```) .     
+[Download the sample app](https://github.com/mistsys/mist-vble-ios-sdk/tree/dr2/DemoApp) zip file for DR SDK integration(FolderPath ```mist-vble-ios-sdk-dr2/DemoApp```) .  
 
 
 
-## Documentation for MistSDK callbacks .  
-For more callback related information refer [Mist SDK callbacks page](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Other-callbacks) .   
+## Documentation for MistSDK callbacks   
+For more callback related information refer [Mist SDK callbacks page](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Other-callbacks).   
 
-## Released Notes . 
+## Released Notes  
   Check what's new in the [release notes](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Release-notes)
 
   
