@@ -117,7 +117,7 @@ $pod install
 ## Integrate Mist SDK [Swift/Objective c]
  1. **Get Mobile SDK secret from Mist Portal:**       
    Get the Mobile SDK Secret from the following path: Mist Login -> 
-   Organization -> Mobile SDK -> secret. [[Refer FAQs - where can I find my secret key?]]()
+   Organization -> Mobile SDK -> secret. [[Refer FAQs - where can I find my secret key?]](https://www.mist.com/documentation/mist-sdk-faq/)
 
  2. **Enroll your device with Mobile SDK secret:**                    
    a. Use the MobileSDK secret to enroll your device to the Organization using MSTOrgCredentialsManager. (Refer Objective C/Swift Code below).           
