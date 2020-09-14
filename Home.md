@@ -195,7 +195,7 @@ self.mstCentralManager?stopLocationUpdates()
 5. **MSTCentralManagerDelegate protocol:** MSTCentralManager adopts MSTCentralManagerDelegate protocol and provides you the indoor location events. Implement this protocol in your class.         
 
 6. **Get Map information:**        
-You can get the map detail of your current map from the object MSTMap. MSTMap provides you the mapId, mapName and mapURL to render the map on the device. ‘didUpdateMap’ method is used to get the map detail whenever a new map is available.            
+You can get the map detail of your current map from the object MSTMap. MSTMap provides you the mapId, mapName and mapURL to render the map on the device. ‘didUpdateDRMap’ method is used to get the map detail whenever a new map is available.            
 
 **MSTMap** object contains the following variable:    
 * mapName
@@ -212,7 +212,7 @@ You can get the map detail of your current map from the object MSTMap. MSTMap pr
 
 ```objectivec
 //objective-c
--(void)mistManager:(MSTCentralManager *)manager didUpdateMap:(MSTMap *)map at:(NSDate *)dateUpdated{
+-(void)mistManager:(MSTCentralManager *)manager didUpdateDRMap:(MSTMap *)map at:(NSDate *)dateUpdated{
     if(map != nil)
     {
         self.ppm = map.ppm;
@@ -229,7 +229,7 @@ You can get the map detail of your current map from the object MSTMap. MSTMap pr
 
 ```swift
 //Swift
-func mistManager(_ manager: MSTCentralManager!, didUpdate map: MSTMap!, at dateUpdated: Date!){
+func mistManager(_ manager: MSTCentralManager!, didUpdateDRMap map: MSTMap!, at dateUpdated: Date!){
 DispatchQueue.main.async {
             guard let newMap = map, let mapURL = map.mapURL, newMap.mapType == .IMAGE else {
                 return
@@ -263,28 +263,7 @@ DispatchQueue.main.async {
 ```
 
 7. **Get Location Info:**        
-Following callback returns location updates of the user device in (X, Y) measured in meters from the map origin: 
-```objectivec
-//Objective c
--(void)mistManager: (MSTCentralManager *)manager didUpdateRelativeLocation: (MSTPoint *)relativeLocation inMaps: (NSArray *)maps at: (NSDate *)dateUpdated
-
-```   
-
-```swift
-//Swift
-func mistManager(_ manager: MSTCentralManager!, didUpdateRelativeLocation relativeLocation: MSTPoint!, inMaps maps: [Any]!, at dateUpdated: Date!) 
-```          
-**MSTPoint** object contains the following variable:
-* x, y: user location,
-* hasMotion: is the user in motion,
-* mstPointType: type MSTPointTypeLE,
-* MSTPointTypeLast,
-* latency: latency in the network,
-* heading: compass heading,
-* headingFlag: availability of compass heading.       
-
-8. **X and Y, Lat and Long coordinates:(Recommended: Use DR Snapped Estimate)**      
-The latitude and longitude coordinates and DR estimates (X, Y) can be found inside drInfo NSDictionary from the following method. *Only available in Dead-Reckoning implementation.    
+Following callback returns location updates of the user device in (X, Y) measured in meters from the map origin. Mist Snapped.X and Snapped.Y, Latitude and Longitude coordinates are available from the drInfo dictionary.  
 
 ```objectivec
 
@@ -350,7 +329,7 @@ drInfo Json Response :
   }
 }
 ```
-9. **DR heading in degrees**    
+8. **DR heading in degrees**    
 Following callback provide the blue-dot direction.
 
 ```objectivec
