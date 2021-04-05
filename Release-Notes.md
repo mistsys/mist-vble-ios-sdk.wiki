@@ -1,5 +1,25 @@
 # Current Build
 
+
+
+## SDK v1.5.280-dr      
+*Release Date - 03/30/2021*  
+#### Major Updates:
+**New:**
+* Support to enroll Org on Google Cloud Environment, in addition to AWS.   
+* Resolved concurrent map read/write memory leak crash.
+* iOS 14 support in MistSDK DR.     
+
+**Improvements:**
+* Enhancements in SDK to improve the location and direction accuracy based on-device sensor data.
+* Simplified didUpdateDRHeading callback which now returns Snapped heading(direction) directly in the response.
+* Minor bug fixes.  
+
+**Known issues:**
+* Apple has updated App location permission for transparency in the background from iOS 13 onwards. Hence, send and rest time of location update in background mode may not work as expected from iOS 13 or later version.
+
+*Note: Mist SDK DR is not bitcode complaint.*
+
 ## SDK v1.5.272-dr      
 *Release Date - 04/01/2020*  
 #### Major Updates:
