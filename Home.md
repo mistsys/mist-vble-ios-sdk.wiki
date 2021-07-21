@@ -207,6 +207,8 @@ self.mstCentralManager?stopLocationUpdates()
 ### Get Map information       
 You can get the map detail of your current map from the object MSTMap. MSTMap provides you the mapId, mapName and mapURL to render the map on the device. ‘didUpdateDRMap’ callback is used to get the map detail whenever a new map is available while switching floor and site.            
 
+
+
 **MSTMap** object contains the following variable:    
 * mapName
 * mapId
@@ -274,6 +276,7 @@ DispatchQueue.main.async {
 
 ### Get Location Updates      
 Following callback returns location updates of the user device in (X, Y) measured in meters from the map origin. Mist Snapped.X and Snapped.Y, Latitude, and Longitude coordinates are available from the drInfo dictionary.  
+> Note: Please use Snapped X and Y to get the better location accuracy. 
 
 ```objectivec
 
