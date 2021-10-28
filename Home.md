@@ -44,7 +44,7 @@ Mist ios vBLE SDK supports the following features:
 
 ## App Permissions
 
-MistSDK will require your ios App to access location, bluetooth, accelerometer and internet permissions on device. You need to add the following keys to Info.plist file in your project:
+MistSDK will require your ios App to access Location, Bluetooth, accelerometer, and internet permissions on the device. You need to add the following keys to Info.plist file in your project:
 1. *Location*: NSLocationWhenInUseUsageDescription and NSLocationAlwaysAndWhenInUseUsageDescription</em> key is required to access location.
 2. *Internet*: <em>NSAppTransportSecurity\<dictionary>, NSAllowsArbitraryLoads</em> key enabled to <em>true</em>, to allow internet access in your ios app.
 3. *Bluetooth*:<em> NSBluetoothPeripheralUsageDescription(deprecated from ios 13.1 or later) and NSBluetoothAlwaysUsageDescription</em> are required to allow the ability to connect to bluetooth peripherals.
@@ -102,14 +102,12 @@ $pod install
 
 >>Note: Mist SDK DR version is not compliant with bitcode. You need to set BitCode -> Enable = No in the build setting of your XCode Project.  
 
-##  Installation - Manually using framework
+##  Installation - Manually using the framework
 
-* For latest Non-DR version, download using path mist-vble-ios-sdk > Frameworks > 1.5.58.        
-     `(folderPath mist-vble-ios-sdk/Frameworks/1.5.58/MistSDK.framework)`
 * For latest DR version, download using path mist-vble-ios-sdk > Frameworks > 1.5.280.           
      `(folderPath mist-vble-ios-sdk/Frameworks/1.5.280/MistSDK.framework)`
 * Drag and drop the MistSDK.framework in the project file.(enable the checkbox in Options > Copy files if needed).  
-* In your Xcode project file add MistSDK.framework to Targets > General > Framework, Libraries and Embeded contents > select Embed and Sign.          
+* In your Xcode project file add MistSDK.framework to Targets > General > Framework, Libraries and Embedded contents > select Embed and Sign.          
 * Add `import MistSDK` in swift OR `#import <MistSDK/MistSDK.h>` in Objective c . 
 
 ## Integration Steps:       
@@ -119,7 +117,7 @@ $pod install
    Organization -> Mobile SDK -> secret. [[Refer FAQs - where can I find my secret key?]](https://www.mist.com/documentation/mist-sdk-faq/)
 
  2. **Enroll your device with Mobile SDK secret:**                    
-   a. Use the MobileSDK secret to enroll your device to the Organization using MSTOrgCredentialsManager. (Refer Objective C/Swift Code below).           
+   a. Use the MobileSDK secret to enroll your device in the Organization using MSTOrgCredentialsManager. (Refer Objective C/Swift Code below).           
    b. Once enrolled, you will receive org_id and secret (secretToken) from response which is required to initialize MSTCentralManager.           
 
 ```objectivec
@@ -276,7 +274,7 @@ DispatchQueue.main.async {
 
 ### Get Location Updates      
 Following callback returns location updates of the user device in (X, Y) measured in meters from the map origin. Mist Snapped.X and Snapped.Y, Latitude, and Longitude coordinates are available from the drInfo dictionary.  
-> Note: Please use Snapped X and Y to get the better location accuracy. 
+> Note: Please use **Snapped X and Y** to get better location accuracy. 
 
 ```objectivec
 
@@ -331,14 +329,6 @@ drInfo Json Response :
     "Speed": 0.7509392410618689,
     "X": 16.49580083355138,
     "Y": 22.88201353189894
-  },
-  "Raw": {
-    "Lat": 37.2950, 
-    "Lon": -122.0325,
-    "MapId": "2e8b48e5-2b94-422f-84c3-1722bf9baad4",
-    "Speed": 0.7509392410618689,
-    "X": 16.47526853250014,
-    "Y": 22.88232462736942
   }
 }
 ```
@@ -356,8 +346,7 @@ func mistManager(_ manager: MSTCentralManager!, didUpdateDRHeading heading: NSNu
 ```
 
 ## Sample app Reference   
-For more detail, you can see the implementation in the Demo app.      
-[Download the sample app](https://github.com/mistsys/mist-vble-ios-sdk/tree/non-dr/DemoApp) zip file for Non-DR SDK integration (FolderPath ``` mist-vble-ios-sdk-1.5.58/DemoApp ```) .     
+For more detail, you can see the implementation in the Demo app.          
 [Download the sample app](https://github.com/mistsys/mist-vble-ios-sdk/tree/master-dr2/DemoApp) zip file for DR SDK integration(FolderPath ```mist-vble-ios-sdk-dr2/DemoApp```) .  
 
 
