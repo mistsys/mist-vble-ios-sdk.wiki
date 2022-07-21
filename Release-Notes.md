@@ -1,6 +1,11 @@
 # Current Build
 
-
+## SDK v1.5.283     
+*Release Date - 07/05/2022*  
+#### Major Updates:
+**New:**
+* Support to enroll Org on AWS East.   
+* Minor bug fix.
 
 ## SDK v1.5.280-dr      
 *Release Date - 03/30/2021*  
