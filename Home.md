@@ -12,7 +12,8 @@ Table Contents:
 * [Set Environment](https://github.com/mistsys/mist-vble-ios-sdk/wiki#set-environment)      
 * [Start/Stop Location Update](https://github.com/mistsys/mist-vble-ios-sdk/wiki#start-and-stop-location-manager-mstcentralmanager)           
 * [Get Map Information](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-map-information)        
-* [Get Location Updates](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-location-updates)     
+* [Get Location Updates](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-location-updates)  
+* [Error Handling](https://github.com/mistsys/mist-vble-ios-sdk/wiki#error-handling)   
 * [Get Snapped Heading](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-directionsnapped-heading)             
    
 [Sample app Reference](https://github.com/mistsys/mist-vble-ios-sdk/wiki#sample-app-reference)   
@@ -331,7 +332,9 @@ drInfo Json Response :
     "Y": 22.88201353189894
   }
 }
-```
+```.  
+
+
 ### Get direction(Snapped Heading)   
 Following callback provide the device direction in degrees(0-360).
 
@@ -344,12 +347,52 @@ Following callback provide the device direction in degrees(0-360).
 //Swift
 func mistManager(_ manager: MSTCentralManager!, didUpdateDRHeading heading: NSNumber!)  
 ```
+ 
+
+## Error handling   
+Now if there is Auth failure in SDK, it will stop the SDK and inform the App via the following callback.  
+```
+-(void) manager:(MSTCentralManager *)manager didErrorOccurWithType: (ErrorType) errorType andDetails: (NSString *) errorDetails; 
+```
+
+### ErrorType
+· `ErrorTypeAuthFailure`:  This evenType will return when MSTCentralManager uses an incorrect or expired secret for initialization . This secret's will be refreshed after every 30 days. The App Developer must implement the ErrorHandling callback to re-enroll the device once the existing token has expired.
+
+· `ErrorTypeServerOverloaded` : This eventType will return when backoff triggered due to server overload. SDK will pause for a given amount of time before retrying to connect.  
+· `ErrorTypeNoBeaconsDetected` : This eventType will return when device is not in BLE Proximity.
+
+> No action is required from the Mobile App in case of “ErrorTypeServerOverloaded”
+
+
+```objecC
+- (void)manager:(MSTCentralManager *)manager didErrorOccurWithType:(ErrorType)errorType andDetails:(NSString *)errorDetails{
+    NSLog(@"%@", errorDetails);
+    if(errorType == ErrorTypeAuthFailure){
+            [MSTOrgCredentialsManager enrollDeviceWithToken:sdkSecret onComplete:^ (NSDictionary *response, NSError *error){
+                if (error == nil) {
+                //Reinitialize MSTCentralManager using new secret received here and start location update.
+                }
+            }];
+    }
+}
+```
+
+```swift
+   func manager(_ manager: MSTCentralManager!, didErrorOccurWith1 errorType: ErrorType, andDetails errorDetails: String!) {
+            if errorType == ErrorType.authFailure {
+                if let secret = clientSecret{
+                     MSTOrgCredentialsManager.enrollDevice(withToken: secret, onComplete: { (response, error) in
+                         if error == nil, response != nil {
+                             //Reinitialize MSTCentralManager using new secret received here and start location update.
+                         }})
+                    }
+                }
+    }
+```
 
 ## Sample app Reference   
 For more detail, you can see the implementation in the Demo app.          
-[Download the sample app](https://github.com/mistsys/mist-vble-ios-sdk/tree/master-dr2/DemoApp) zip file for DR SDK integration(FolderPath ```mist-vble-ios-sdk-dr2/DemoApp```) .  
-
-
+[Download the sample app](https://github.com/mistsys/mist-vble-ios-sdk/tree/master-dr2/DemoApp) zip file for DR SDK integration(FolderPath ```mist-vble-ios-sdk-dr2/DemoApp```) . 
 
 ## Documentation for MistSDK callbacks   
 For more callback information refer to [Mist SDK callbacks page](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Other-callbacks).   
