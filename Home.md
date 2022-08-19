@@ -356,10 +356,11 @@ Now if there is Auth failure in SDK, it will stop the SDK and inform the App via
 ```
 
 ### ErrorType
-· `ErrorTypeAuthFailure`:  This evenType will return when MSTCentralManager uses an incorrect or expired secret for initialization . This secret's will be refreshed after every 30 days. The App Developer must implement the ErrorHandling callback to re-enroll the device once the existing token has expired.
+· `ErrorTypeAuthFailure`:  will return when MSTCentralManager uses an incorrect or expired secret for initialization . This secret's will be refreshed after every 30 days. The App Developer must implement the ErrorHandling callback to re-enroll the device once the existing token has expired.
 
-· `ErrorTypeServerOverloaded` : This eventType will return when backoff triggered due to server overload. SDK will pause for a given amount of time before retrying to connect.  
-· `ErrorTypeNoBeaconsDetected` : This eventType will return when device is not in BLE Proximity.
+· `ErrorTypeServerOverloaded` : will return when backoff triggered due to server overload. SDK will pause for a given amount of time before retrying to connect.  
+· `ErrorTypeNoBeaconsDetected` : will return when device is not in BLE Proximity.    
+
 
 > No action is required from the Mobile App in case of “ErrorTypeServerOverloaded”
 
