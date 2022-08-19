@@ -356,9 +356,9 @@ Now if there is Auth failure in SDK, it will stop the SDK and inform the App via
 ```
 
 ### ErrorType
-· `ErrorTypeAuthFailure`:  will return when MSTCentralManager uses an incorrect or expired secret for initialization . This secret's will be refreshed after every 30 days. The App Developer must implement the ErrorHandling callback to re-enroll the device once the existing token has expired.
+· `ErrorTypeAuthFailure`:  will return when MSTCentralManager uses an incorrect or expired secret for initialization. This secrets will be refreshed after every 30 days. The App Developer must implement the ErrorHandling callback to re-enroll the device once the existing token has expired.
 
-· `ErrorTypeServerOverloaded` : will return when backoff triggered due to server overload. SDK will pause for a given amount of time before retrying to connect.  
+· `ErrorTypeServerOverloaded`: will return when backoff is triggered due to server overload. SDK will pause for a given amount of time before retrying to connect.  
 · `ErrorTypeNoBeaconsDetected` : will return when device is not in BLE Proximity.    
 
 
@@ -371,7 +371,7 @@ Now if there is Auth failure in SDK, it will stop the SDK and inform the App via
     if(errorType == ErrorTypeAuthFailure){
             [MSTOrgCredentialsManager enrollDeviceWithToken:sdkSecret onComplete:^ (NSDictionary *response, NSError *error){
                 if (error == nil) {
-                //Reinitialize MSTCentralManager using new secret received here and start location update.
+                //Reinitialize MSTCentralManager using the new secret received here and start location update.
                 }
             }];
     }
@@ -379,12 +379,12 @@ Now if there is Auth failure in SDK, it will stop the SDK and inform the App via
 ```
 
 ```swift
-   func manager(_ manager: MSTCentralManager!, didErrorOccurWith1 errorType: ErrorType, andDetails errorDetails: String!) {
+   func manager(_ manager: MSTCentralManager!, didErrorOccurWith errorType: ErrorType, andDetails errorDetails: String!) {
             if errorType == ErrorType.authFailure {
                 if let secret = clientSecret{
                      MSTOrgCredentialsManager.enrollDevice(withToken: secret, onComplete: { (response, error) in
                          if error == nil, response != nil {
-                             //Reinitialize MSTCentralManager using new secret received here and start location update.
+                             //Reinitialize MSTCentralManager using the new secret received here and start location update.
                          }})
                     }
                 }
