@@ -351,8 +351,8 @@ func mistManager(_ manager: MSTCentralManager!, didUpdateDRHeading heading: NSNu
 
 ## Error handling   
 Now if there is Auth failure in SDK, it will stop the SDK and inform the App via the following callback.  
-```
--(void) manager:(MSTCentralManager *)manager didErrorOccurWithType: (ErrorType) errorType andDetails: (NSString *) errorDetails; 
+```swift
+ func manager(_ manager: MSTCentralManager!, didErrorOccurWith errorType: ErrorType, andDetails errorDetails: String!)
 ```
 
 ### ErrorType
@@ -365,7 +365,8 @@ Now if there is Auth failure in SDK, it will stop the SDK and inform the App via
 > No action is required from the Mobile App in case of “ErrorTypeServerOverloaded”
 
 
-```objecC
+```objectivec
+//Objective 
 - (void)manager:(MSTCentralManager *)manager didErrorOccurWithType:(ErrorType)errorType andDetails:(NSString *)errorDetails{
     NSLog(@"%@", errorDetails);
     if(errorType == ErrorTypeAuthFailure){
@@ -379,6 +380,7 @@ Now if there is Auth failure in SDK, it will stop the SDK and inform the App via
 ```
 
 ```swift
+//Swift
    func manager(_ manager: MSTCentralManager!, didErrorOccurWith errorType: ErrorType, andDetails errorDetails: String!) {
             if errorType == ErrorType.authFailure {
                 if let secret = clientSecret{
