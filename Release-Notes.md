@@ -1,5 +1,16 @@
 # Current Build
 
+## SDK v1.5.289     
+*Release Date - 08/18/2022*  
+#### Major Updates:  
+1. Introducing token rotation to limit the impacts of any compromised tokens. It involves exchanging one expiring access token for a new one.
+     * A secret token that is used to initialize the MSTCentralManager will be auto-refreshed after every 30 days.
+     * App Developer **MUST** implement the Error Handling callback to re-enroll the device once the existing secret token has expired.              
+
+2. Enhancement to the SDK on the BLE scanning mechanism to prevent the connection from retrying to the cloud when a device is not in BLE Proximity.     
+
+3. SDK can experience errors anywhere in the lifecycle due to numerous reasons on the network. To increase the reliability and reduce the operational cost, we have added backoff where SDK will pause for a given amount of time before retrying the connection.
+
 ## SDK v1.5.283     
 *Release Date - 07/05/2022*  
 #### Major Updates:
