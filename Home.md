@@ -12,7 +12,8 @@ Table Contents:
 * [Set Environment](https://github.com/mistsys/mist-vble-ios-sdk/wiki#set-environment)      
 * [Start/Stop Location Update](https://github.com/mistsys/mist-vble-ios-sdk/wiki#start-and-stop-location-manager-mstcentralmanager)           
 * [Get Map Information](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-map-information)        
-* [Get Location Updates](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-location-updates)  
+* [Get Location Updates](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-location-updates)        
+* [Set Latitude and Longitude](https://github.com/mistsys/mist-vble-ios-sdk/wiki#set-latitude-and-longitude)   
 * [Error Handling](https://github.com/mistsys/mist-vble-ios-sdk/wiki#error-handling)   
 * [Get Snapped Heading](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-directionsnapped-heading)             
    
@@ -23,32 +24,36 @@ Table Contents:
 ## Overview
 Mist SDK will provide you the indoor blue dot experience using Mist’s 16 vBLE antenna array Access point. Using this SDK you will know where the user is and can provide the proximity-related notification using Mist patented vBeacon technology.            
 
-MistSDK DR uses a dead reckoning approach to calculate the user’s current position by using a previous position and advancing that position based on known and estimated speeds over elapsed time. Meaning DR is designed to take all location information available that a user had when connected and work the same as though the client is connected, even when experiencing a disconnect or blimp in the connection.
+MistSDK uses a dead reckoning approach to calculate the user’s current position by using a previous position and advancing that position based on known and estimated speeds over elapsed time. Meaning DR is designed to take all location information available that a user had when connected and work the same as though the client is connected, even when experiencing a disconnect or blimp in the connection.
 
-Mist SDK(iOS) supports DR and Non-DR versions. It is compatible with Objective C and Swift 4.2 or later.
+Mist SDK(iOS) is compatible with Objective C and Swift 4.2 or later.
 
  
-Mist ios vBLE SDK supports the following features:     
-     1. [Zones and vBLE events callbacks](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Zones-and-vBLE-push-notification) .    
-     2. [App Wake Up](https://github.com/mistsys/mist-vble-ios-sdk/wiki/App-Wake-Up) .   
-     3. [Maps Supported](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Maps-supported) .  
+Mist ios vBLE SDK :     
+     1. Zone notifications.    
+     2. Virtual beacon notifications.
 
 ![](https://cdn.mist.com/wp-content/uploads/How-vBLE-works-1024x505.png)
 
 ## System requirements  
-  
- 1. Deployment Target : 12.0 or later .  
- 2. Xcode : 11 or later .  
- 3. Mist AP wireless network infrastructure .  
- 4. BLE enabled iOS device .  
- 5. Access to [Mist Account](https://manage.mist.com/signin.html#!signIn)
+ 
+Software:
+ 1. Xcode: 12 or later.  
+ 2. iOS deployment Target: 13.0 or later.  
+ 3. Access to [Mist Account](https://manage.mist.com/signin.html#!signIn)
+ 4. Mobile SDK secret.
+
+Hardware:
+ 1. [Mist Access Point with BLE support](https://www.juniper.net/us/en/products/access-points.html?filters=ble-antenna:vble-array).
+ 2. iPhone/iPad device. Mist SDK cannot be tested on the Xcode simulator.
+
 
 ## App Permissions
 
-MistSDK will require your ios App to access Location, Bluetooth, accelerometer, and internet permissions on the device. You need to add the following keys to Info.plist file in your project:
+MistSDK will require your ios App to access the device's location, Bluetooth, accelerometer, and internet permissions. You need to add the following keys to Info.plist file in your project:
 1. *Location*: NSLocationWhenInUseUsageDescription and NSLocationAlwaysAndWhenInUseUsageDescription</em> key is required to access location.
 2. *Internet*: <em>NSAppTransportSecurity\<dictionary>, NSAllowsArbitraryLoads</em> key enabled to <em>true</em>, to allow internet access in your ios app.
-3. *Bluetooth*:<em> NSBluetoothPeripheralUsageDescription(deprecated from ios 13.1 or later) and NSBluetoothAlwaysUsageDescription</em> are required to allow the ability to connect to bluetooth peripherals.
+3. *Bluetooth*:<em>NSBluetoothAlwaysUsageDescription</em> are required to allow the ability to connect to bluetooth peripherals.
 4. *Accelerometer*: <em>NSMotionUsageDescription</em> key is required in your app to access device accelerometer. 
 
 ```
@@ -69,8 +74,8 @@ MistSDK will require your ios App to access Location, Bluetooth, accelerometer, 
  <string>(Insert description)</string>
 ```
 ## Installation using Cocoa-pods         
-Follow the steps to integrate Cocoa-Pod in Xcode project or [[Refer CocoaPods Getting Started guide]](https://cocoapods.org/):         
-1. Open terminal and change directory to your project folder, create and initialize Podfile using commands below.  
+Follow the steps to integrate Cocoa-Pod in the Xcode project or [[Refer CocoaPods Getting Started guide]](https://cocoapods.org/):         
+1. Open the terminal and change directory to your project folder, and create and initialize Podfile using the commands below.  
 
 ```bash
 $ cd ./project_folder_path
@@ -94,7 +99,7 @@ target 'MyApp' do
 end
 ```
 
-3. Go back to terminal and Run <$pod install> in your project directory
+3. Go back to the terminal and Run <$pod install> in your project directory
 ```bash
 $pod install
 ```
@@ -105,21 +110,22 @@ $pod install
 
 ##  Installation - Manually using the framework
 
-* For latest DR version, download using path mist-vble-ios-sdk > Frameworks > 1.5.280.           
-     `(folderPath mist-vble-ios-sdk/Frameworks/1.5.280/MistSDK.framework)`
-* Drag and drop the MistSDK.framework in the project file.(enable the checkbox in Options > Copy files if needed).  
+* For the latest SDK version, download the [MistSDK.framework](https://github.com/mistsys/mist-vble-ios-sdk/tree/master-dr2/Frameworks).           
+* Drag and drop the MistSDK.framework in the project file. 
 * In your Xcode project file add MistSDK.framework to Targets > General > Framework, Libraries and Embedded contents > select Embed and Sign.          
 * Add `import MistSDK` in swift OR `#import <MistSDK/MistSDK.h>` in Objective c . 
 
 ## Integration Steps:       
 ### Enroll device using Mobile SDK secret:
- 1. **Get Mobile SDK secret from Mist Portal:**       
+ 1. **Get Mobile SDK secret from Mist Web Portal:**       
    Get the Mobile SDK Secret from the following path: Mist Login -> 
    Organization -> Mobile SDK -> secret. [[Refer FAQs - where can I find my secret key?]](https://www.mist.com/documentation/mist-sdk-faq/)
 
  2. **Enroll your device with Mobile SDK secret:**                    
-   a. Use the MobileSDK secret to enroll your device in the Organization using MSTOrgCredentialsManager. (Refer Objective C/Swift Code below).           
-   b. Once enrolled, you will receive org_id and secret (secretToken) from response which is required to initialize MSTCentralManager.           
+   a. Use the MobileSDK secret to enroll your device in the Organization using MSTOrgCredentialsManager. (Refer to Objective C/Swift Code below).           
+   b. Once enrolled, you will receive org_id and secret token from the response required to initialize MSTCentralManager.   
+   c. Please enroll the device only once and save the received secret token in memory.        
+   d. To limit the effects of compromised secret tokens, Mist SDK auto refreshes the received secret token after every 30 days. Please read more in the [error handling](https://github.com/mistsys/mist-vble-ios-sdk/wiki#error-handling) section below.
 
 ```objectivec
 //Objective c
@@ -147,8 +153,9 @@ MSTOrgCredentialsManager.enrollDevice(withToken: "(Mist Portal SDK secret)", onC
 
 ```  
 
-### Initialize Location Manager (MSTCentralManager)      
-You use the MSTCentralManager class object to configure, start, and stop the Mist Indoor Location services. Initialize this class object with OrgID and secret token received on device enrollment.   
+### Initialize Location Manager (MSTCentralManager)     
+ 
+MSTCentralManager object is used to configure, start, and stop the Location updates. Initialize this object with OrgID and secret token received on device enrollment.   
 
 MSTCentralManager adopts MSTCentralManagerDelegate protocol and provides you the indoor location events. Implement this protocol in your class.         
 
@@ -166,11 +173,9 @@ self.mstCentralManager?.setAppState(UIApplication.shared.applicationState)
 
 ```
 
-### Set Environment
-The environment is identified based on the first char of the Mobile SDK secret obtained from the Mist UI Portal. If your Org is in environments such as EU or GCP, the Mobile SDK secret should start with 'E' or 'G' respectively.    
-* (P) is "AWS-Production"(default).
-* (E) is "AWS-EU".
-* (G) is "GCP-Production"
+### Set Cloud Environment
+
+The cloud environment is identified based on the first char of the Mobile SDK secret obtained from the Mist web Portal. 
 
 ```swift
 self.mstCentralManager?.setEnviroment(env.uppercased())
@@ -211,14 +216,12 @@ You can get the map detail of your current map from the object MSTMap. MSTMap pr
 **MSTMap** object contains the following variable:    
 * mapName
 * mapId
-* ppm: Pixel per meter 
+* ppm: Pixel per meter is the map scale in Mist Universe.
 * mapType: MapTypeIMAGE (.IMAGE)
 * mapURL
 * mapWidth, mapHeight
 * siteId: Site id for that map
-* orientation          
-> Important Note:        
-> We have removed the auto-download image feature from the MSTMap Object. You will not see the mstMap.image property anymore. Please use mapURL to download the image on App side.      
+* orientation                
 
 
 ```objectivec
@@ -257,25 +260,12 @@ DispatchQueue.main.async {
         }
 }
 ```
-**Please check the method to download the image using mapUrl:**         
 
-```swift
-   func addIndoorMapView(url : String){
-        self.progressView.isHidden = true
-        
-        DispatchQueue.global(qos: DispatchQoS.QoSClass.default).async {
-            guard let data = try? Data.init(contentsOf: URL(string: url)!) else { return }
-            DispatchQueue.main.async {
-                let image = UIImage.init(data: data)
-                self.mapImageView.image = image;
-            }
-        }
-    }
-```
 
 ### Get Location Updates      
-Following callback returns location updates of the user device in (X, Y) measured in meters from the map origin. Mist Snapped.X and Snapped.Y, Latitude, and Longitude coordinates are available from the drInfo dictionary.  
+The following callback returns location updates of the user device in (X, Y) measured in meters from the map origin. Mist Snapped.X and Snapped.Y, Latitude, and Longitude coordinates are available from the drInfo dictionary.  
 > Note: Please use **Snapped X and Y** to get better location accuracy. 
+
 
 ```objectivec
 
@@ -332,7 +322,53 @@ drInfo Json Response :
     "Y": 22.88201353189894
   }
 }
-```.  
+``` 
+
+### Set Latitude and Longitude:       
+
+To get the accurate lat/long values, get 3 points of interest on the Mist map(typically, corners of the map) and get the associated lat/long values from Google/Apple maps. Perform a PUT in the [maps API](https://api.mist.com/api/v1/docs/Site#map).
+
+>**By default, SDK will return invalid Lat/Lon values if the GeoRefParams is not configured in the maps API.**
+
+Sample payload in the [maps API](https://api.mist.com/api/v1/docs/Site#map).
+
+```java
+/api/v1/sites/:site_id/maps
+ 
+"GeoRefParamsv2": {
+        "active": true,
+        "p1": {
+            "mist_xy": {
+                "x": 36.9239,
+                "y": -9.9473
+            },
+            "lat_lon": {
+                "x": 37.37522,
+                "y": -122.02166
+            }
+        },
+        "p2": {
+            "mist_xy": {
+                "x": 27.7134,
+                "y": -11.5848
+            },
+            "lat_lon": {
+                "x": 37.37523,
+                "y": -122.0217
+            }
+        },
+        "p3": {
+            "mist_xy": {
+                "x": 14.076,
+                "y": -22
+            },
+            "lat_lon": {
+                "x": 37.37523,
+                "y": -122.02175
+            }
+        }
+    }
+```
 
 
 ### Get direction(Snapped Heading)   
@@ -395,7 +431,7 @@ Now if there is Auth failure in SDK, it will stop the SDK and inform the App via
 
 ## Sample app Reference   
 For more detail, you can see the implementation in the Demo app.          
-[Download the sample app](https://github.com/mistsys/mist-vble-ios-sdk/tree/master-dr2/DemoApp) zip file for DR SDK integration(FolderPath ```mist-vble-ios-sdk-dr2/DemoApp```) . 
+[Download the demo app here](https://github.com/mistsys/mist-vble-ios-sdk/tree/master-dr2/DemoApp). 
 
 ## Documentation for MistSDK callbacks   
 For more callback information refer to [Mist SDK callbacks page](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Other-callbacks).   
