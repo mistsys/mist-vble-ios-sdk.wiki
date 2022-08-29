@@ -9,7 +9,7 @@ Table Contents:
 [Integration steps](https://github.com/mistsys/mist-vble-ios-sdk/wiki#integration-steps)        
 * [Enroll Device using Mobile SDK secret](https://github.com/mistsys/mist-vble-ios-sdk/wiki#enroll-device-using-mobile-sdk-secret)       
 * [Initialize Location Manager](https://github.com/mistsys/mist-vble-ios-sdk/wiki#initialize-location-manager-mstcentralmanager)     
-* [Set Environment](https://github.com/mistsys/mist-vble-ios-sdk/wiki#set-environment)      
+* [Set Environment](https://github.com/mistsys/mist-vble-ios-sdk/wiki#set-cloud-environment)      
 * [Start/Stop Location Update](https://github.com/mistsys/mist-vble-ios-sdk/wiki#start-and-stop-location-manager-mstcentralmanager)           
 * [Get Map Information](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-map-information)        
 * [Get Location Updates](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-location-updates)        
