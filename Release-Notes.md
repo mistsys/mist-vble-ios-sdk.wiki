@@ -1,5 +1,11 @@
 # Current Build
 
+## SDK v1.5.291     
+*Release Date - 09/22/2022*  
+#### Major Updates:
+* Fix for crash issue when the SDK is run in the background from application wakeup via iBeacon
+
+
 ## SDK v1.5.289     
 *Release Date - 08/18/2022*  
 #### Major Updates:  
