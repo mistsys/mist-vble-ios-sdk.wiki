@@ -15,7 +15,8 @@ Table Contents:
 * [Get Location Updates](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-location-updates)        
 * [Set Latitude and Longitude](https://github.com/mistsys/mist-vble-ios-sdk/wiki#set-latitude-and-longitude)   
 * [Error Handling](https://github.com/mistsys/mist-vble-ios-sdk/wiki#error-handling)   
-* [Get Snapped Heading](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-directionsnapped-heading)             
+* [Get Snapped Heading](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-directionsnapped-heading)   
+* [Save SDKClient Name](https://github.com/mistsys/mist-vble-ios-sdk/wiki#save-sdkclient-name)          
    
 [Sample app Reference](https://github.com/mistsys/mist-vble-ios-sdk/wiki#sample-app-reference)   
 [Documentation for MistSDK callbacks](https://github.com/mistsys/mist-vble-ios-sdk/wiki#documentation-for-mistsdk-callbacks)   
@@ -428,6 +429,22 @@ Now if there is Auth failure in SDK, it will stop the SDK and inform the App via
                 }
     }
 ```
+
+### Save SDKClient Name 
+ 
+You can update the app client name from the app using mstcentralManagerObj.saveClientInformation(). Make sure you update the name after Mist cloud connection returns true. By default client name is Anonymous.      
+Key: ‘name’                 
+
+Value: ‘App-client-name’   
+ 
+
+```swift
+//swift
+self.manager?.saveClientInformation(["name":"Mist-Appclient-iOS"])
+```
+<img width="773" alt="image" src="https://user-images.githubusercontent.com/15769758/202368821-e41cb41b-da4c-4c42-9640-f66f9dee5bb0.png">
+
+ 
 
 ## Sample app Reference   
 For more detail, you can see the implementation in the Demo app.          
