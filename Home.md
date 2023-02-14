@@ -52,19 +52,11 @@ Hardware:
 ## App Permissions
 
 MistSDK will require your ios App to access the device's location, Bluetooth, accelerometer, and internet permissions. You need to add the following keys to Info.plist file in your project:
-1. *Location*: NSLocationWhenInUseUsageDescription and NSLocationAlwaysAndWhenInUseUsageDescription</em> key is required to access location.
-2. *Internet*: <em>NSAppTransportSecurity\<dictionary>, NSAllowsArbitraryLoads</em> key enabled to <em>true</em>, to allow internet access in your ios app.
-3. *Bluetooth*:<em>NSBluetoothAlwaysUsageDescription</em> are required to allow the ability to connect to bluetooth peripherals.
-4. *Accelerometer*: <em>NSMotionUsageDescription</em> key is required in your app to access device accelerometer. 
-
+1. *Location*: NSLocationWhenInUseUsageDescription and NSLocationAlwaysAndWhenInUseUsageDescription</em> key is required to access location(only for background mode).
+2. *Bluetooth*:<em>NSBluetoothAlwaysUsageDescription</em> is required to allow the ability to connect to Bluetooth peripherals.
+=
 ```
- <key>NSAppTransportSecurity</key>
-      <dict>
-      <key>NSAllowsArbitraryLoads</key>
-           <true/>
-      </dict>
- <key>NSMotionUsageDescription</key>
- <string>(Insert description)</string>
+
  <key>NSLocationWhenInUseUsageDescription</key>
  <string>(Insert description)</string>
  <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
