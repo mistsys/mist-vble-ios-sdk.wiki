@@ -20,3 +20,6 @@
 
 ### FAQ
 [FAQs](FAQs)
+
+### MSTCentralManager [Deprecated]
+[MSTCentralManager](MSTCentralManager-deprecated)
