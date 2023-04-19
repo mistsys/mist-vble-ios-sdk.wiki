@@ -272,8 +272,6 @@ For Android we are using ALTBeacon to achieve AppWakeup.
 
 # Integration Steps:       
 
-You can find the sample app over https://github.com/gurunarayanancse/MistSDKDRDemo.
-
 1. Import MistSDK
 
     _Swift_:
