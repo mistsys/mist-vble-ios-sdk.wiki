@@ -8,6 +8,6 @@
 
 ### Legacy [Deprecated]
 
-[MSTCentralManager](MSTCentralManager-deprecated).         
+[MSTCentralManager](MSTCentralManager-deprecated)         
    
   
