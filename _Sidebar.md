@@ -12,7 +12,7 @@
 ### FAQ
 [FAQs](FAQs)
 
-### MSTCentralManager [Deprecated]
+### Legacy [Deprecated]
 
 [MSTCentralManager](MSTCentralManager-deprecated).         
    
