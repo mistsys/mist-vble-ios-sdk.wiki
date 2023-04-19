@@ -6,20 +6,12 @@
 ### Getting Started
 [Quick Start Guide](Home)
 
-### Features
-[Zone/vBLE Notifications](Zones-and-vBLE-push-notification)
-
-### Advanced Features
-[Other Callbacks](Other-callbacks)
-
-[Background Mode](Background-mode)
-
-[App Wake Up](App-Wake-Up)
-
-[Maps Supported](Maps-supported)
-
 ### FAQ
 [FAQs](FAQs)
 
 ### MSTCentralManager [Deprecated]
-[MSTCentralManager](MSTCentralManager-deprecated)
+[MSTCentralManager](MSTCentralManager-deprecated).         
+[Zone/vBLE Notifications](Zones-and-vBLE-push-notification).     
+[Other Callbacks](Other-callbacks).     
+[Background Mode](Background-mode).   
+[App Wake Up](App-Wake-Up).     
