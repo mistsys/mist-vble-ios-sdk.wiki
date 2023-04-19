@@ -1,6 +1,4 @@
-<br> 
 
-# FAQ
 
 1. __Is there SPM support available for SDK?__
 
