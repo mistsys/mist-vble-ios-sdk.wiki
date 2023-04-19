@@ -917,6 +917,3 @@ direction | String | Direction towards the vBeacon
 
 <br> 
 
-# FAQ
-
-[FAQ](https://github.com/mistsys/mist-vble-ios-sdk/wiki/FAQs)
