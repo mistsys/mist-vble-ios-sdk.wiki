@@ -6,6 +6,9 @@
 ### Getting Started
 [Quick Start Guide](Home)
 
+### App Wakeup
+[App Wake Up](App-Wake-Up).     
+
 ### FAQ
 [FAQs](FAQs)
 
@@ -14,4 +17,4 @@
 [Zone/vBLE Notifications](Zones-and-vBLE-push-notification).     
 [Other Callbacks](Other-callbacks).     
 [Background Mode](Background-mode).   
-[App Wake Up](App-Wake-Up).     
+  
