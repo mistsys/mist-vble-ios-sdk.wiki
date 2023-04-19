@@ -14,6 +14,6 @@
 
 ### Legacy [Deprecated]
 
-[MSTCentralManager](MSTCentralManager-deprecated).         
+Legacy [MSTCentralManager](MSTCentralManager-deprecated).         
    
   
