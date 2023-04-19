@@ -13,8 +13,7 @@
 [FAQs](FAQs)
 
 ### MSTCentralManager [Deprecated]
+
 [MSTCentralManager](MSTCentralManager-deprecated).         
-[Zone/vBLE Notifications](Zones-and-vBLE-push-notification).     
-[Other Callbacks](Other-callbacks).     
-[Background Mode](Background-mode).   
+   
   
