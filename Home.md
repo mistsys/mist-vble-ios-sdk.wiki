@@ -85,7 +85,7 @@ Follow the steps to integrate Cocoa-Pod in the Xcode project or [[Refer CocoaPod
     ```pod
     target 'MyApp' do
     #Pods for MyApp
-        pod 'MistSDKDR-Beta', '2.0.3'
+        pod 'MistSDKDR', '2.0.5'
     end
     ```
 
