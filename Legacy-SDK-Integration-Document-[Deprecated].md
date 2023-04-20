@@ -3,19 +3,19 @@ This is a deprecated document.
 
 ## Table Contents:    
   
-* [Installation using Cocoa-pods](https://github.com/mistsys/mist-vble-ios-sdk/wiki#Legacy-SDK-Integration-Document-%5BDeprecated%5D#deprecated-installation-using-cocoa-pods)  
-* [Installation - Manually using framework](https://github.com/mistsys/mist-vble-ios-sdk/wiki#installation---manually-using-framework)   
-* [Integration steps](https://github.com/mistsys/mist-vble-ios-sdk/wiki#integration-steps)        
-* [Enroll Device using Mobile SDK secret](https://github.com/mistsys/mist-vble-ios-sdk/wiki#enroll-device-using-mobile-sdk-secret)       
-* [Initialize Location Manager](https://github.com/mistsys/mist-vble-ios-sdk/wiki#initialize-location-manager-mstcentralmanager)     
-* [Set Environment](https://github.com/mistsys/mist-vble-ios-sdk/wiki#set-cloud-environment)      
-* [Start/Stop Location Update](https://github.com/mistsys/mist-vble-ios-sdk/wiki#start-and-stop-location-manager-mstcentralmanager)           
-* [Get Map Information](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-map-information)        
-* [Get Location Updates](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-location-updates)        
-* [Set Latitude and Longitude](https://github.com/mistsys/mist-vble-ios-sdk/wiki#set-latitude-and-longitude)   
-* [Error Handling](https://github.com/mistsys/mist-vble-ios-sdk/wiki#error-handling)   
-* [Get Snapped Heading](https://github.com/mistsys/mist-vble-ios-sdk/wiki#get-directionsnapped-heading)   
-* [Save SDKClient Name](https://github.com/mistsys/mist-vble-ios-sdk/wiki#save-sdkclient-name)          
+* [Installation using Cocoa-pods](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#deprecated-installation-using-cocoa-pods)  
+* [Installation - Manually using framework](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#deprecated--installation---manually-using-the-framework)   
+* [Integration steps](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#deprecated-integration-steps)        
+* [Enroll Device using Mobile SDK secret](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#deprecated-enroll-device-using-mobile-sdk-secret)       
+* [Initialize Location Manager](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#deprecated-initialize-location-manager-mstcentralmanager)     
+* [Set Environment](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#deprecated-set-cloud-environment)      
+* [Start/Stop Location Update](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#deprecated-start-and-stop-location-manager-mstcentralmanager)           
+* [Get Map Information](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#deprecatedget-map-information)        
+* [Get Location Updates](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#deprecatedget-location-updates)        
+* [Set Latitude and Longitude](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#deprecatedset-latitude-and-longitude)   
+* [Error Handling](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#deprecated-error-handling)   
+* [Get Snapped Heading](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#deprecatedget-directionsnapped-heading)   
+* [Save SDKClient Name](https://github.com/mistsys/mist-vble-ios-sdk/wiki/Legacy-SDK-Integration-Document-%5BDeprecated%5D#deprecatedsave-sdkclient-name)          
    
    
 
