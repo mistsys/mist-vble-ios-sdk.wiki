@@ -8,6 +8,6 @@
 
 ### Legacy [Deprecated]
 
-[MSTCentralManager](MSTCentralManager---Deprecated)         
+[Legacy Integration Document](Legacy-SDK-Integration-Document-%5BDeprecated%5D)         
    
   
