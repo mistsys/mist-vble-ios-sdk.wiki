@@ -3,9 +3,9 @@ This is a deprecated document.
 
 ## Table Contents:    
   
-* [Installation using Cocoa-pods](https://github.com/mistsys/mist-vble-ios-sdk/wiki#installation-using-cocoa-pods)  
+* [Installation using Cocoa-pods](https://github.com/mistsys/mist-vble-ios-sdk/wiki#Legacy-SDK-Integration-Document-%5BDeprecated%5D#deprecated-installation-using-cocoa-pods)  
 * [Installation - Manually using framework](https://github.com/mistsys/mist-vble-ios-sdk/wiki#installation---manually-using-framework)   
-*[Integration steps](https://github.com/mistsys/mist-vble-ios-sdk/wiki#integration-steps)        
+* [Integration steps](https://github.com/mistsys/mist-vble-ios-sdk/wiki#integration-steps)        
 * [Enroll Device using Mobile SDK secret](https://github.com/mistsys/mist-vble-ios-sdk/wiki#enroll-device-using-mobile-sdk-secret)       
 * [Initialize Location Manager](https://github.com/mistsys/mist-vble-ios-sdk/wiki#initialize-location-manager-mstcentralmanager)     
 * [Set Environment](https://github.com/mistsys/mist-vble-ios-sdk/wiki#set-cloud-environment)      
