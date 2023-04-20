@@ -15,10 +15,10 @@
     1. [Path towards floor plan](#path-towards-floor-plan)
     1. [Virtual Beacon](#virtual-beacon)
     1. [Zones](#zones)
-    1. [App Wakeup](https://github.com/mistsys/mist-vble-ios-sdk/wiki/FAQs)                 
+    1. [App Wakeup]()                 
 5. [Integration steps](#integration-steps)    
 6. [Methods Available in IndoorLocationManager](#app-permissions)
-7. [FAQs](#FAQs)    
+7. [FAQs](https://github.com/mistsys/mist-vble-ios-sdk/wiki/FAQs)    
       
    
 
