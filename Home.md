@@ -17,7 +17,7 @@
     1. [Zones](#zones)
     1. [App Wakeup](#app-wakeup)                 
 5. [Integration steps](#integration-steps)    
-6. [Methods Available in IndoorLocationManager](#app-permissions)
+6. [Methods Available in IndoorLocationManager](#methods-available-in-indoorlocationmanager)
 7. [FAQs](https://github.com/mistsys/mist-vble-ios-sdk/wiki/FAQs)    
       
    
