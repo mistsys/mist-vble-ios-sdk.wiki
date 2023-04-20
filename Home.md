@@ -18,7 +18,7 @@
     1. [App Wakeup](#app-wakeup)                 
 5. [Integration steps](#integration-steps)    
 6. [Methods Available in IndoorLocationManager](#app-permissions)
-7. [FAQs](#faqs)    
+7. [FAQs](#FAQs)    
       
    
 
