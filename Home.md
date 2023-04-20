@@ -27,7 +27,7 @@
 The Indoor Location Service and Outdoor Location Service differ significantly. This is because most Outdoor Location Services rely on GPS and other Global Navigation Satellite Systems (GNSS), which are obstructed by buildings' roofs and walls. Consequently, GPS is not a suitable solution for our case study in terms of accuracy.
 To attain Indoor Location Services, we utilize MistSDK, which employs BLE technology for indoor positioning, wayfinding systems, proximity notification, and other functions.
 
-<u><b>MistSDKDR - Mist Software Development Kit Dead Rocketing.</u></b>
+<u><b>MistSDKDR - Mist Software Development Kit Dead Reckoning.</u></b>
 > By leveraging Mist's 16 vBLE antenna array Access point, Mist SDK facilitates an indoor blue dot experience. With this SDK, you will have the ability to determine the user's location and deliver proximity-based notifications utilizing Mist's patented vBeacon technology.<br><br>__Why the word Dead Reckoning?__ <br>
 MistSDK employs a dead reckoning technique to compute the user's current location. It does so by using their previous location and extrapolating it based on known and estimated speeds over elapsed time. This implies that DR is devised to make use of all available location data that a user had when connected and continues to function as though the client is connected, even when facing disconnections or interruptions in the connection.
 
