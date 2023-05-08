@@ -1,4 +1,4 @@
-<h1> Welcome to the Mist vBLE iOS SDK Manual! </h1>
+<h1> Welcome to the Mist iOS Location SDK Integration Guide! </h1>
 
 ## Table of Contents:     
 1. [Introduction](#Introduction)   
