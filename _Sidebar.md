@@ -4,7 +4,7 @@
 [Release Notes](Release-notes)
 
 ### Getting Started
-[Quick Start Guide](Home)
+[Integration Guide](Home)
 
 ### Legacy [Deprecated]
 
