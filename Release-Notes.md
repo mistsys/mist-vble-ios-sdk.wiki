@@ -1,5 +1,13 @@
 # Current Build
 
+## SDK 2.0.5     
+### Major Updates:
+**New:**
+
+In this version, we are introducing a new simpler, and easier way to integrate our location SDK into your application. Implementation requires less steps and less code to accomplish. Please see our updated integration guide [here](https://github.com/mistsys/mist-vble-ios-sdk/wiki)
+
+
+
 ## SDK v1.5.291     
 *Release Date - 09/22/2022*  
 #### Major Updates:
