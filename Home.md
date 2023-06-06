@@ -9,10 +9,10 @@
     - [Installation - Manually using framework](#installation---manually-using-framework)
 4. [Concepts](#concepts)
     1. [App Permissions](#app-permissions)
-    1. [Access Token](#access-token)
+    1. [Mobile SDK Token](#access-token)
     1. [Floor Plan](#floor-plan)
-    1. [Positioning AP](#positioning-ap)
-    1. [Path towards floor plan](#path-towards-floor-plan)
+    1. [Position Access Points](#positioning-ap)
+    1. [WayFinding Paths](#the-path-towards-the-floor-plan---for-wayfinding-use-case)
     1. [Virtual Beacon](#virtual-beacon)
     1. [Zones](#zones)
     1. [App Wakeup](#app-wakeup)                 
@@ -25,23 +25,23 @@
 # Introduction
 
 The Indoor Location Service and Outdoor Location Service differ significantly. This is because most Outdoor Location Services rely on GPS and other Global Navigation Satellite Systems (GNSS), which are obstructed by buildings' roofs and walls. Consequently, GPS is not a suitable solution for our case study in terms of accuracy.
-To attain Indoor Location Services, we utilize MistSDK, which employs BLE technology for indoor positioning, wayfinding systems, proximity notification, and other functions.
+To attain indoor location services, we utilize MistSDK, which employs BLE technology for indoor positioning, wayfinding systems, proximity notification, and other features.
 
 <u><b>MistSDKDR - Mist Software Development Kit Dead Reckoning.</u></b>
 > By leveraging Mist's 16 vBLE antenna array Access point, Mist SDK facilitates an indoor blue dot experience. With this SDK, you will have the ability to determine the user's location and deliver proximity-based notifications utilizing Mist's patented vBeacon technology.<br><br>__Why the word Dead Reckoning?__ <br>
 MistSDK employs a dead reckoning technique to compute the user's current location. It does so by using their previous location and extrapolating it based on known and estimated speeds over elapsed time. This implies that DR is devised to make use of all available location data that a user had when connected and continues to function as though the client is connected, even when facing disconnections or interruptions in the connection.
 
 <br>
-<u>Important services offered by our Mist SDK: </u>
+<u>Important features offered by our Mist SDK: </u>
 
-- Indoor positioning system,
-    - Marking and chasing the blue dot in Mist Map.
-- Virtual beacon.
-    - A Beacon, which is not actually present, but we are making an illusion of the beacon’s availability - (It can be done in mist portal, and we can create and place the beacon anywhere we want)
-- Virtual Proximity notification.
-    - Pushing a Notification to the nearest device when there is a need. (Ex: SOS) 
-- Wayfinding
-    - To provide directions to the point of interest.
+- Indoor Location,
+    - Providing the coordinates in the map for your app to draw the blue dot location of the device.
+- Virtual Beacon Notification.
+    - A beacon, which is not physically present, but a virtual one. A virtual beacon that is added on the web portal and known by your app through the SDK. It provides notifications when the device is near the location of the virtual beacon.
+- Virtual Zone notification.
+    - Zones are defined on the Mist portal as areas within a map. The SDK provides notifications on going into or out of a zone. 
+- Wayfinding Path Information
+    - Wayfinding paths are defined on the Mist portal. The SDK provides the coordinate information from the current blue dot to the nearest point in the paths, through the shortest path to a given coordinate in the same map. This information can be used by the app to draw the shortest route a user can take to a destination.
 
 
 ## System requirements  
@@ -50,7 +50,7 @@ MistSDK employs a dead reckoning technique to compute the user's current locatio
     <ol type="a">
     <li> <a href=https://www.juniper.net/us/en/products/access-points.html?filters=ble-antenna:vble-array>Mist Access Point with vBLE support (AP)</a> - very important</li>
     - Mist uses an AP with 16 vBLE Antennas to get the position of device in the floor.
-    <li><b>iPhone</b>- since iOS Simulators doesn’t have Bluetooth support, we need physical device to test it out.</li>
+    <li><b>iOS Mobile Device</b>: Since the iOS Simulator doesn’t have Bluetooth support, it will not work properly. We need a physical device with BLE support for application testing and development with the SDK.</li>
     </ol>
  
 2. Software Requirements:
@@ -117,15 +117,15 @@ We are currently in the phase to provide support for SPM and hoping to update SP
 #### Things needed to make SDK ready to work.
 There are some of the important steps to be configured initially to get started with an SDK
 1. App Permissions.    
-2. Access token.
-3. Floor plan - (MistMap)
-4. The positioning of Access point (AP) in floor plan.
+2. Mobile SDK token.
+3. Floor Plan - (MistMap)
+4. Position Access Points (APs) in the floor plan
 
 And the following are necessary on the need basis,
-1. Path towards the floor plan.
-2. The Virtual beacons as per our needs.
-3. Region/ Zones.
-4. App wakeup.
+1. Way-finding Paths
+2. Virtual Beacons
+3. Zones
+4. App Wakeup
 
 ## App Permissions
 
@@ -149,17 +149,17 @@ To provide those permissions open ___info.plist___ in a source code mode and add
 <string> Mist wants to access the Bluetooth </string> <key>NSBluetoothAlwaysUsageDescription</key>
 <string> Mist wants to access the Bluetooth in background </string>
 ```
-Now we are done with adding permissions. So, the next step is to create an access token to enroll the organization to Mist Cloud.
+Now we are done with adding permissions. The next step is to create a Mobile SDK token to enroll the device in the Mist Cloud.
 
-## Access Token
+## Mobile SDK Token
 
-Access token is the secret key which can be created from the [Mist portal](https://manage.mist.com/signin.html#!signIn) to authenticate the identity of an organization to Mist SDK.
+Mobile SDK token is the secret key which can be created from the [Mist portal](https://manage.mist.com/signin.html#!signIn). This key authenticates an SDK instance and identifies that it belongs to a specific organization in the Mist cloud.
 
-<u>Why is this Access token for?</u>: <br>
-    Mist is the platform that provides a solution to Indoor location Service. So, we must ensure that our potential clients (A Business which wants to use the SDK) should be registered as an organization to our Mist portal.
+<u>Why is this Mobile SDK token for?</u>: <br>
+    Mist provides the solution for indoor location services. With the Mobile SDK token we ensure that SDK instances are only used for specific organizations in the Mist cloud.
     <br>
     <u> Token Creation Steps:</u>
-- To create an access token, we should have registered to [Mist portal](https://manage.mist.com/signin.html#!signIn) 
+- To create a Mobile SDK token, you should have registered with the [Mist portal](https://manage.mist.com/signin.html#!signIn) 
 - Go to Organization --> Mobile SDK as,        
 
 <img width="646" alt="Screenshot 2023-04-15 at 8 26 15 PM" src="https://user-images.githubusercontent.com/122332297/232232499-aaa34657-c2e0-4a86-ba3c-75faa2b15c40.png">
@@ -172,11 +172,11 @@ Access token is the secret key which can be created from the [Mist portal](https
 
 ## Floor plan - (MistMap)
 
-- Our goal is to provide Indoor Location service, which entails navigating within buildings. Therefore, we require a map, specifically a floor plan of the building.
-- With the help of mist portal, we can be able to upload the Floor plans and that will act as the Map. We term that as __MistMap__
+- Our goal is to provide indoor location services. This requires a map, specifically a floor plan.
+- In the Mist portal, we can upload the floor plans. We call these the MistMaps.
 
 <u>Maps Supported</u>
-- Mist map: Map Type (jpeg, png, gif)
+- Mist Map: Map Type (jpeg, png, gif)
 - Micello
 - Jibestream
 
@@ -198,11 +198,11 @@ Where mmpp is MilliMeterPerPixel which is specific to map and will be provided b
 
 - The final step in configuring the floor plan is to add the PPM (Pixels per meter) value. This indicates the distance in meters that each pixel on the floor plan represents.
     
-## Positioning of AP
+## Positioning Access Points
 
-Positioning the AP in Mist Portal exactly as it is in the real world is crucial. Failing to do so will result in an inconsistent Mist Point, rendering it useless due to its lack of accuracy.
+Positioning the AP in the Mist Portal exactly as it is in the real world is crucial. Failing to do so will result in an inaccurate Mist Point.
 
-<u>How to position the AP in the floor plan in <b>Mist Portal</b></u>
+<u>How to position APs in the floor plan in the <b>Mist Portal</b></u>
 
 Go to __Location -> Live View -> Setup Floorplan__, from here you can see the list of APs that are claimed to that site and move them around to whereever you want. 
 
@@ -211,9 +211,9 @@ This is one of the examples of floor plan with AP installed.
 <img width="601" alt="Screenshot 2023-04-15 at 8 26 46 PM" src="https://user-images.githubusercontent.com/122332297/232232592-96ab55a3-d677-4585-8a27-bdc85eb06344.png">
 
 
-## Path towards the floor plan. - (For Wayfinding use case)
+## Wayfinding Paths
 
-Wayfinding paths can be created to help the location estimate gravitate towards the paths drawn out. To generate the path, we can use the Mist portal and define the route directly on the map. For that
+Wayfinding paths can be created to help the location estimate gravitate towards the paths drawn out. The wayfinding paths can also be used by your app to draw the shortest route for wayfinding. To generate the path, we can use the Mist portal and define the route directly on the map. For that
 
 - Go to Location -> Live View -> Choose the floor plan
 - Click the __Wayfinding paths__ button
@@ -222,14 +222,14 @@ Wayfinding paths can be created to help the location estimate gravitate towards 
 - You will see the Following options
 <img width="265" alt="Screenshot 2023-04-15 at 8 26 54 PM" src="https://user-images.githubusercontent.com/122332297/232232612-16ebbbc8-3fb5-49ee-9fa3-e43119b56c0c.png">
 
-- Draw paths in areas where there will be people walking and moving through, be sure to draw paths in every area where you intended to utilize the SDK clients.
+- Draw paths in areas where there will be people walking and moving through; be sure to draw paths in every area where you intend to utilize the SDK clients. Make sure that all path segments are connected to each other.
 <img width="310" alt="Screenshot 2023-04-15 at 8 26 59 PM" src="https://user-images.githubusercontent.com/122332297/232232619-f0b3a1b5-9b9a-45bd-8b50-2547c6395116.png">
 
 for more [https://www.mist.com/documentation/adding-wayfinding-paths/]
 
 ## Virtual Beacons
 
-vBeacons are a Mist-patented technology that enables the provision of proximity-related information. The advantage of vBeacons is that they can be placed anywhere on the floorplan without concerns about battery life or relocation issues. Similar to real beacons, ranging APIs can be used for vBeacons. It’s important to note that these do not act as a stand in for real beacons and are only for proximity-related information. Meaning that placing these vBeacons on your floorplan will not help increase accuracy.
+vBeacons are a Mist-patented technology that enables the provision of proximity-related information. The advantage of vBeacons is that they can be placed anywhere on the floor plan without concerns about battery life or relocation issues. Similar to real beacons, ranging APIs can be used for vBeacons. It’s important to note that these do not act as stand-ins for real beacons and are only for proximity-related notification information. Meaning that placing these vBeacons on your floorplan will not help increase accuracy.
 
 __To add the vBeacons,__
 - Go to __Location->Live View->__ select the floor plan->click the __Beacons and Zones__
