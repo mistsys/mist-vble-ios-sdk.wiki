@@ -39,7 +39,7 @@ MistSDK employs a dead reckoning technique to compute the user's current locatio
 - Virtual Beacon Notification.
     - A beacon, which is not physically present, but a virtual one. A virtual beacon that is added on the web portal and known by your app through the SDK. It provides notifications when the device is near the location of the virtual beacon.
 - Virtual Zone notification.
-    - Zones are defined on the Mist portal as areas within a map. The SDK provides notifications on going into or out of a zone. 
+    - Zones are defined on the Mist portal as areas within a map. The SDK provides notifications on going into a zone. 
 - Wayfinding Path Information
     - Wayfinding paths are defined on the Mist portal. The SDK provides the coordinate information from the current blue dot to the nearest point in the paths, through the shortest path to a given coordinate in the same map. This information can be used by the app to draw the shortest route a user can take to a destination.
 
@@ -260,7 +260,7 @@ As same as virtual beacons, we have options to edit and delete the zones.
 
 ## App Wakeup
 
-App wakeup refers to the act of bringing the app back to an active state when it enters the range of a registered beacon. This feature is primarily related to the app itself and not the SDK. However, you can initiate the SDK in the background when you receive the callback in the killed state and utilize it for analytics purposes instead of navigation or location.
+App wakeup refers to the act of bringing the app back to an active state when it enters the range of a registered beacon. This feature is primarily related to the app itself and not the Mist SDK. However, you can initiate the SDK in the background when you receive the callback in the killed state and utilize it for analytics purposes instead of navigation or location.
 
 For wakeup we are using the [Apple CLBeaconRegion API using iBeacon](https://developer.apple.com/documentation/corelocation/determining_the_proximity_to_an_ibeacon) in iOS.
 Apple had a method didEnterRegion and didExitRegion delegate methods in Core Location
@@ -283,7 +283,7 @@ For Android we are using ALTBeacon to achieve AppWakeup.
     #import <MistSDK/MistSDK.h>
     ```
 
-1. Create and Initialize the SDK with the access token that we get through token creation process.
+1. Create and initialize the SDK with the Mobile SDK token that you get through the token creation process.
 
     _Swift_:
     ```swift 
@@ -295,7 +295,7 @@ For Android we are using ALTBeacon to achieve AppWakeup.
 
     ```
 
-1. Start Listening to the beacons which are relevant to organization.
+1. Start the location SDK.
 
 4. Assign an IndoorLocationDelegate.
     
