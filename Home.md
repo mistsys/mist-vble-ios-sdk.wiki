@@ -56,7 +56,7 @@ MistSDK employs a dead reckoning technique to compute the user's current locatio
 2. Software Requirements:
     <ol type="a">
     <li> Xcode: 12 or later. </li>
-    <li> iOS deployment Target: 13.0 or later. </li>
+    <li> iOS deployment Target: 14.0 or later. </li>
     <li> Access to <a href="https://manage.mist.com/signin.html#!signIn">Mist Account </a>
     <li> Mobile SDK secret</li>
     </ol>
@@ -83,9 +83,14 @@ Follow the steps to integrate Cocoa-Pod in the Xcode project or [[Refer CocoaPod
 2. Open the Podfile created and add the package to the target section in the pod file.
 
     ```pod
+    source 'https://github.com/CocoaPods/Specs.git'
+    source 'https://github.com/mistsys/mist-vble-ios-sdk.git'
+
+    platform :ios, '14.0'
+
     target 'MyApp' do
     #Pods for MyApp
-        pod 'MistSDKDR', '2.0.5'
+        pod 'MistSDK', '2.0.8'
     end
     ```
 
@@ -102,8 +107,9 @@ Follow the steps to integrate Cocoa-Pod in the Xcode project or [[Refer CocoaPod
 
 ##  Installation using Swift Package Manager
 
-We are currently in the phase to provide support for SPM and hoping to update SPM Support in upcoming releases. 
+Once you have your Swift package set up, adding MistSDK as a dependency is as easy as adding it to the dependencies value of your Package.swift.
 
+dependencies: [ .package(url: "https://github.com/mistsys/mist-vble-ios-sdk.git", from: "2.0.8") ]
 
 ##  Installation - Manually using the framework
 
