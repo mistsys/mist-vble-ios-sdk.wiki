@@ -92,7 +92,7 @@ Follow the steps to integrate Cocoa-Pod in the Xcode project or [[Refer CocoaPod
 
     target 'MyApp' do
     #Pods for MyApp
-        pod 'MistSDK', '2.0.8'
+        pod 'MistSDK', '3.0.0'
     end
     ```
 
@@ -111,7 +111,7 @@ Follow the steps to integrate Cocoa-Pod in the Xcode project or [[Refer CocoaPod
 
 Once you have your Swift package set up, adding MistSDK as a dependency is as easy as adding it to the dependencies value of your Package.swift.
 
-dependencies: [ .package(url: "https://github.com/mistsys/mist-vble-ios-sdk.git", from: "2.0.8") ]
+dependencies: [ .package(url: "https://github.com/mistsys/mist-vble-ios-sdk.git", from: "3.0.0") ]
 
 ##  Installation - Manually using the framework
 
