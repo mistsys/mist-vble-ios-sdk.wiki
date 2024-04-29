@@ -16,9 +16,11 @@
     1. [Virtual Beacon](#virtual-beacon)
     1. [Zones](#zones)
     1. [App Wakeup](#app-wakeup)                 
-5. [Integration steps](#integration-steps)    
-6. [Methods Available in IndoorLocationManager](#methods-available-in-indoorlocationmanager)
-7. [FAQs](https://github.com/mistsys/mist-vble-ios-sdk/wiki/FAQs)    
+5. [Integration steps (For SDK 3.x.x onwards)](#integration-steps-for-sdk-3xx-onwards)    
+6. [Integration steps (For Older SDK)](#integration-steps-for-older-sdk)    
+7. [Methods Available in IndoorLocationManager (For SDK 3.x.x onwards)](#methods-available-in-indoorlocationmanager-for-sdk-3xx-onwards)
+7. [Methods Available in IndoorLocationManager (For older SDK)](#methods-available-in-indoorlocationmanager-for-older-sdk)
+8. [FAQs](https://github.com/mistsys/mist-vble-ios-sdk/wiki/FAQs)    
       
    
 
@@ -134,8 +136,22 @@ And the following are necessary on the need basis,
 4. App Wakeup
 
 ## App Permissions
-
 To proceed, our SDK gathers certain sensitive information, which is deemed necessary. For instance, the SDK leverages Bluetooth to scan for BLE devices. Therefore, it is crucial to provide sufficient permissions to begin. These permissions include:
+
+### For SDK v3.x.x onwards
+
+1. *Bluetooth Permission*:
+    1. Privacy - Bluetooth Always Usage Description.
+        - To listen and make use of Bluetooth in background.
+
+To provide those permissions open ___info.plist___ in a source code mode and add the following snippet.
+```
+<key>NSBluetoothAlwaysUsageDescription</key>
+<string> Mist wants to access the Bluetooth in background </string>
+```
+
+### For older versions
+
 1. __Location Permission.__: 
     1. Privacy - Location When in Use Usage Authorization.
         - To listen for iBeacon and other location services in foreground.
@@ -156,6 +172,7 @@ To provide those permissions open ___info.plist___ in a source code mode and add
 <string> Mist wants to access the Bluetooth in background </string>
 ```
 Now we are done with adding permissions. The next step is to create a Mobile SDK token to enroll the device in the Mist Cloud.
+
 
 ## Mobile SDK Token
 
@@ -276,7 +293,297 @@ For Android we are using ALTBeacon to achieve AppWakeup.
 
 <br> 
 
-# Integration Steps:       
+# Integration Steps (For SDK 3.x.x onwards):       
+
+1. Import MistSDK
+
+    _Swift_:
+    ```swift 
+    import MistSDK
+    ```
+
+2. Create and initialize the SDK with the Mobile SDK token that you get through the token creation process.
+
+    _Swift_:
+    ```swift 
+    self.sdkConfig = Mist.Configuration(sdkToken: MistConstants.mistAccessToken, logLevel: .debug, enableLog: true)
+    self.mistManager = IndoorLocationManager.shared
+    ```
+    To disable debug log:
+    ```swift
+    self.sdkConfig = Mist.Configuration.default(sdkToken: MistConstants.mistAccessToken)
+    ```
+
+3. Start the location SDK.
+
+4. Assign an IndoorLocationDelegate.
+    
+    _Swift_:
+    ```swift 
+    mistManager.start(with: sdkConfig, delegate: self)
+    ```
+
+5. Once we have done all the steps, we will be able to get all the required parameters in the respective delegate methods.
+
+    <br>
+
+    ### MistIndoorLocationDelegate
+    <u> ```didReceive()``` method needs to be overridden to handle all MistSDK callbacks using events with ```case``` </u>
+
+
+
+    ```swift
+    func didReceive(event: Mist.Event) {
+            switch event {
+                case .callbackName():
+                    // handle callbacks here
+    ```
+
+    The following are the callbacks in detail:
+
+    1.  To get client information when enrolment sucessfull or  client name has been updated.
+        ```swift
+        case onReceivedClientInfo(MistSDK.Mist.Client)
+        ```
+
+        ><center> Mist.Client </center>
+        | Property | Datatype | Description |
+        |----------|----------|-------------|
+        | name     | String?  | The name of the client. |
+        | orgId    | String?  | The organization ID associated with the client. |
+        | orgName  | String?  | The organization name associated with the client. |
+        | deviceId | String?  | The device ID of the client. |
+
+    2.  To receive all sites maps
+        ```swift
+        case onReceivedAllMaps([MistSDK.Mist.Map])
+        ```
+        ><center> Mist.Map </center>
+        | Property             | Datatype               | Description                                                                 |
+        |----------------------|------------------------|-----------------------------------------------------------------------------|
+        | id                   | String?                | The ID of the map.                                                          |
+        | name                 | String?                | The name of the map.                                                        |
+        | siteId               | String?                | The site ID associated with the map.                                        |
+        | orgId                | String?                | The organization ID associated with the map.                                 |
+        | type                 | String?                | The type of the map.                                                        |
+        | locked               | Bool?                  | Indicates whether the map is locked.                                        |
+        | originX              | Double?                | The x-coordinate origin of the map.                                          |
+        | originY              | Double?                | The y-coordinate origin of the map.                                          |
+        | width                | Double?                | The width of the map.                                                       |
+        | height               | Double?                | The height of the map.                                                      |
+        | ppm                  | Double?                | The pixels per meter ratio of the map.                                      |
+        | widthM               | Double?                | The width of the map in meters.                                             |
+        | heightM              | Double?                | The height of the map in meters.                                            |
+        | createdTime          | Int64?                 | The timestamp of when the map was created.                                  |
+        | modifiedTime         | Int64?                 | The timestamp of when the map was last modified.                            |
+        | url                  | String?                | The URL of the map.                                                         |
+        | thumbnailUrl         | String?                | The URL of the map thumbnail.                                               |
+        | wayFindingPath       | MistSDK.Mist.Path?     | The path data for wayfinding on the map.                                    |
+        | wallPath             | MistSDK.Mist.Path?     | The path data for walls on the map.                                         |
+        | siteSurveyPath       | [MistSDK.Mist.Path]?  | The path data for site survey on the map.                                   |
+        | wayfinding           | MistSDK.Mist.Wayfinding? | Information about wayfinding on the map.                                   |
+        | latlngBr             | MistSDK.Mist.LatlngBr? | The bottom-right latitude and longitude coordinates of the map.           |
+        | latlngTl             | MistSDK.Mist.LatlngTl? | The top-left latitude and longitude coordinates of the map.               |
+        | drInternal           | MistSDK.Mist.DRInternal? | Internal data related to DR                      |
+        | geoRefParamsv2       | MistSDK.Mist.GeoRefParamsV2? | Georeferencing parameters for the map.                                 |
+        | orientation          | Int?                   | The orientation of the map.                                                 |
+        | occupancyLimit       | Int64?                 | The occupancy limit of the map.                                             |
+        | intendedCoverageAreas| [[String : String]]?   | The intended coverage areas of the map.                                     |
+
+    
+    3.  To get current map data
+        ```swift
+        case onMapUpdate(MistSDK.Mist.Map)
+        ```  
+
+    4.  To get all  Virtual Beacons for the current map
+        ```swift
+        case onUpdateVirtualBeaconList([MistSDK.Mist.VirtualBeacon])
+        ```
+
+        ><center> Mist.VirtualBeacon </center>
+        | Property        | Datatype                    | Description                                                                  |
+        |-----------------|-----------------------------|------------------------------------------------------------------------------|
+        | orgId           | String?                     | The organization ID associated with the virtual beacon.                      |
+        | siteId          | String?                     | The site ID associated with the virtual beacon.                              |
+        | mapId           | String?                     | The map ID associated with the virtual beacon.                               |
+        | vbId            | String?                     | The ID of the virtual beacon.                                               |
+        | vbUUID          | String?                     | The UUID of the virtual beacon.                                             |
+        | vbMajor         | Int?                        | The major value of the virtual beacon.                                      |
+        | vbMinor         | Int?                        | The minor value of the virtual beacon.                                      |
+        | power           | Int?                        | The power of the virtual beacon.                                            |
+        | powerMode       | String?                     | The power mode of the virtual beacon.                                       |
+        | message         | String?                     | A message associated with the virtual beacon.                               |
+        | createdTime     | Int64?                      | The timestamp of when the virtual beacon was created.                       |
+        | modifiedTime    | Int64?                      | The timestamp of when the virtual beacon was last modified.                  |
+        | tagId           | String?                     | The tag ID associated with the virtual beacon.                              |
+        | name            | String?                     | The name of the virtual beacon.                                             |
+        | url             | String?                     | The URL associated with the virtual beacon.                                 |
+        | position        | MistSDK.VBeaconPosition?    | The position information of the virtual beacon.                             |
+        | additionalInfo  | MistSDK.Mist.AdditionalInfo?| Additional information about the virtual beacon.                            |
+
+    
+    5.  To get current mist point
+        ```swift
+        case onRelativeLocationUpdate(MistSDK.Mist.Point)
+        ```
+
+        ><center> Mist.Point </center>
+        | Property   | Datatype  | Description                                       |
+        |------------|-----------|---------------------------------------------------|
+        | map        | MistSDK.Mist.Map | The map associated with the point.     |
+        | x          | Double    | The x-coordinate of the point.                   |
+        | y          | Double    | The y-coordinate of the point.                   |
+        | lat        | Double    | The latitude of the point.                       |
+        | lon        | Double    | The longitude of the point.                      |
+        | latency    | Int64     | The latency associated with the point.           |
+        | heading    | Double    | The heading (direction) of the point.            |
+        | speed      | Double    | The speed associated with the point.             |
+        | hasMotion  | Bool      | Indicates whether the point has motion.          |
+
+    
+    6.  To receive zone notification onEnter
+        ```swift
+        case onEnterZone(MistSDK.Mist.Zone)
+        ```
+
+    7. To receive zone notification onExit
+        ```swift
+        case onExitZone(MistSDK.Mist.Zone)
+        ```
+        ><center> Mist.Zone </center>
+        | Property       | Datatype              | Description                                                   |
+        |----------------|-----------------------|---------------------------------------------------------------|
+        | name           | String?               | The name of the zone.                                         |
+        | timestamp      | String?               | The timestamp associated with the zone.                       |
+        | origin         | String?               | The origin of the zone.                                       |
+        | level          | Int?                  | The level of the zone.                                        |
+        | recipient      | String?               | The recipient of the zone.                                    |
+        | recipientId    | String?               | The ID of the recipient of the zone.                           |
+        | userId         | String?               | The ID of the user associated with the zone.                  |
+        | zoneId         | String?               | The ID of the zone.                                           |
+        | mapId          | String?               | The ID of the map associated with the zone.                   |
+        | siteId         | String?               | The site ID associated with the zone.                         |
+        | orgId          | String?               | The organization ID associated with the zone.                 |
+        | clientType     | String?               | The type of client associated with the zone.                  |
+        | isRandom       | Bool?                 | Indicates if the zone is random.                              |
+        | zonePosition   | MistSDK.ZonePosition? | The position information of the zone.                         |
+        | trigger        | MistSDK.Mist.ZoneTrigger? | The trigger associated with the zone.                      |
+        | time           | String?               | The time associated with the zone.                             |
+        | sinceTime      | String?               | The since time associated with the zone.                      |
+        | timeEpoch      | Int64?                | The epoch time associated with the zone.                      |
+        | sinceTimeEpoch | Int64?                | The epoch time since associated with the zone.                |
+        | sessionId      | String?               | The session ID associated with the zone.                      |
+        | duration       | Int64?                | The duration associated with the zone.                        |
+
+    8.  To know when the client  is in the range of  a VirtualBeacon
+        ```swift
+        case onRangeVirtualBeacon(MistSDK.Mist.VirtualBeacon)
+        ```
+
+7. And finally we call the stop method to stop the sdk:
+
+    _Swift_:
+    ```swift 
+    mistManager.stop()
+    ```
+
+## Methods Available in IndoorLocationManager (For SDK 3.x.x onwards)
+
+
+1. start(with:delegate:)
+2. stop()
+3. getWayfindingPath(to:)
+6. saveClient(name:)
+7. getClientInformation()
+8. clientUUID
+
+## 1 - start
+
+<ol type="a">
+    <li> This method will start the MistSDK.</li>
+    <li>Usage:</li>
+</ol>
+
+- Swift:
+    ```swift
+    self.mistManager = IndoorLocationManager.shared
+    mistManager.start(with: sdkConfig, delegate: self)
+    ```
+## 2 - stop
+
+<ol type="a">
+    <li>This method will stop MistSDK.</li>
+    <li> It doesn’t take any arguments and won’t return anything. </li> 
+    <li>Usage:</li>
+</ol>
+<br> 
+
+
+- Swift:
+    ```swift
+    mistManager.stop()
+    ```    
+-----
+## 3 - getWayfindingPath
+
+<ol type="a">
+    <li>This method will return a list of nodes to be traversed when we want to draw the path towards the destination.</li>
+    <li>This is also the instance method, so invocation should be via instance of class only.</li> 
+    <li>We should pass the destination - (an object of type MistSDK.MistPosition) as an argument.</li> 
+    <li>It will return a sequence of nodes to be traversed in an array format of type <b>[MistSDK.Mist.Node]</b>.</li>
+    <li>Usage:</li>
+</ol>
+
+- Swift:
+    ```swift
+    let nodes = mistManager.getWayfindingPath(to: MistPosition.init(x: 10, y: 10))
+    ```
+
+## 4 - saveClient
+
+<ol type="a">
+    <li>This method saves the client information to the mist server - (client is the current user in the session).</li>
+    <li>The user can send his name to server via this method, SDK will invoke the API update the username to server. After this process we can easily find the user in the map via this name.</li> 
+    <li>It takes the username as a parameter</li> 
+    <li>Usage:</li>
+</ol>
+<br> 
+
+
+- Swift:
+    ```swift
+    mistManager.saveClient(name: "<username>")
+    ```
+## 5 - getClientInformation
+<ol type="a">
+    <li>It fetches the client information from the server.
+    <li> To Get the Client Information subscribe to  didReceive(event: Mist.event) callback and use - case onReceivedClientInfo(let client) </li>
+    <li>Usage:</li>
+</ol> 
+
+- Swift:
+    ```swift
+    mistManager.getClientInformation()
+    ```
+
+## 6 - clientUUID
+<ol type="a">
+    <li>This variable will give us the current Mist User UUID from the server.</li>
+</ol> 
+
+- Swift:
+    ```swift
+    let mistUUID = mistManager.clientUUID
+    ```
+<br>
+<br>
+<br>
+<br>
+
+
+----
+# Integration Steps (For older SDK):       
 
 1. Import MistSDK
 
@@ -708,12 +1015,13 @@ direction | String | Direction towards the vBeacon
 
 
 
-<br>
 
 <br>
 
+<br>
 
-# Methods Available in IndoorLocationManager
+
+## Methods Available in IndoorLocationManager (For Older SDK)
 1. -(void) startWithIndoorLocationDelegate: (id <IndoorLocationDelegate>) delegate;
 2. -(void) stop;
 3. -(NSArray*) getWayfindingPathTo:(Position*) destination;
@@ -918,6 +1226,4 @@ direction | String | Direction towards the vBeacon
 
 
 
-
 <br> 
-
