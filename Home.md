@@ -306,12 +306,12 @@ For Android we are using ALTBeacon to achieve AppWakeup.
 
     _Swift_:
     ```swift 
-    self.sdkConfig = Mist.Configuration(sdkToken: MistConstants.mistAccessToken, logLevel: .debug, enableLog: true)
-    self.mistManager = IndoorLocationManager.shared
+    let sdkConfig = Mist.Configuration(sdkToken: <Mobile SDK Token>, logLevel: .debug, enableLog: true)
+    let mistManager = IndoorLocationManager.shared
     ```
     To disable debug log:
     ```swift
-    self.sdkConfig = Mist.Configuration.default(sdkToken: MistConstants.mistAccessToken)
+    let sdkConfig = Mist.Configuration.default(sdkToken: <Mobile SDK Token>)
     ```
 
 3. Start the location SDK.
@@ -507,7 +507,6 @@ For Android we are using ALTBeacon to achieve AppWakeup.
 
 - Swift:
     ```swift
-    self.mistManager = IndoorLocationManager.shared
     mistManager.start(with: sdkConfig, delegate: self)
     ```
 ## 2 - stop
@@ -741,7 +740,7 @@ This method will get called if the SDK faces any error rather than getting any p
 
 _Swift_:
 ```swift 
-    func didErrorOccur(with errorType: ErrorType, andMessage errorMessage: String!) {
+    func didErrorOccur(with errorType: Error, andMessage errorMessage: String!) {
         switch errorType{
             case .noResponse:
             // Handle noResponse Error
@@ -764,7 +763,7 @@ _Swift_:
 ```
 _Obj-c_:
 ```objc
-    (void)didErrorOccurWithType:(ErrorType)errorType andMessage:(NSString *)errorMessage{
+    (void)didErrorOccurWithType:(NSError*)errorType andMessage:(NSString *)errorMessage{
         switch (errorType) {
             case ErrorTypeNoResponse:
             // handle ErrorTypeNoResponse break;
@@ -1178,8 +1177,35 @@ direction | String | Direction towards the vBeacon
 
 ## ClientInformationDelegate.
 
-1. -(void) onSuccess:(NSString*) clientName;
-2. -(void) onError:(ErrorType )errorType andMessage:(NSString*) errorMessage;
+Using Old SDK <= 2.0.8
+
+- Swift:
+    ```swift
+    func onSuccess(_ clientName: String)
+
+    func onError(_ errorType: ErrorType, andMessage errorMessage: String)
+    ```
+- Obj-C:
+    ```obj-c
+    -(void) onSuccess:(NSString*) clientName;
+
+    -(void) onError:(ErrorType )errorType andMessage:(NSString*) errorMessage;
+    ```
+
+Using New SDK <= 3.0.0
+
+- Swift:
+    ```swift
+    func onSuccess(_ clientName: String)
+
+    func onError(_ errorType: Error, andMessage errorMessage: String)
+    ```
+- Obj-C:
+    ```obj-c
+    -(void) onSuccess:(NSString*) clientName;
+
+    -(void) onError:(NSError*)errorType andMessage:(NSString*) errorMessage;
+    ```
 
 <u>OnSuccess</u>
 <br>
@@ -1206,9 +1232,10 @@ direction | String | Direction towards the vBeacon
 1. This will be triggered if there is a failure in the updating process.
 2. and it will help us by giving two values
     - errorMessage of type __NSString__,
-    - errorType of type __ErrorType__ Enum.
+    - errorType of type __ErrorType__ Enum in old sdk <= 2.0.8 and Error in new sdk 3.x.x onwards
     - (For error type, please go through the list of errors mentioned in the table at the __didErrorOccur__ section in IndoorLocationDelegate.)
 
+if using Old SDK <= 2.0.8
 - Swift:
     ```swift
     func onError(_ errorType: ErrorType, andMessage errorMessage: String!) { 
@@ -1218,6 +1245,20 @@ direction | String | Direction towards the vBeacon
 - Obj-C:
     ```obj-c
     -(void)onError:(ErrorType)errorType andMessage:(NSString *)errorMessage { 
+        //handleErrorCases, for more go through didErrorOccur section in IndoorLocationDelegate
+    }
+    ```
+
+if Using New SDK <= 3.0.0
+- Swift:
+    ```swift
+    func onError(_ errorType: Error, andMessage errorMessage: String!) { 
+        //handleErrorCases, for more go through didErrorOccur section in IndoorLocationDelegate
+    }   
+    ```
+- Obj-C:
+    ```obj-c
+    -(void)onError:(NSError*)errorType andMessage:(NSString *)errorMessage { 
         //handleErrorCases, for more go through didErrorOccur section in IndoorLocationDelegate
     }
     ```
