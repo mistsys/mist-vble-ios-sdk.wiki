@@ -118,7 +118,7 @@ dependencies: [ .package(url: "https://github.com/mistsys/mist-vble-ios-sdk.git"
 * For the latest SDK version, download the [MistSDK.framework](https://github.com/mistsys/mist-vble-ios-sdk/releases)           
 * Drag and drop the MistSDK.framework in the project file. 
 * In your Xcode project file add MistSDK.framework to Targets > General > Framework, Libraries and Embedded contents > select Embed and Sign.          
-* Add `__mport MistSDK__ in swift OR __#import <MistSDK/MistSDK.h>__ in Objective c . 
+* Add `__import MistSDK__ in swift OR __#import <MistSDK/MistSDK.h>__ in Objective c . 
 
 
 # Concepts 
