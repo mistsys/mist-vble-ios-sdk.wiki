@@ -582,7 +582,7 @@ For Android we are using ALTBeacon to achieve AppWakeup.
 
 
 ----
-# Integration Steps (For older SDK):       
+# Integration Steps (For older SDK { <=2.8.0 }):       
 
 1. Import MistSDK
 
