@@ -140,10 +140,10 @@ To proceed, our SDK gathers certain sensitive information, which is deemed neces
 
 ### For SDK v3.x.x onwards
 
-1. *Bluetooth Permission*:
+1. Bluetooth Permission:
     1. Privacy - Bluetooth Always Usage Description.
         - Bluetooth access required to scan Mist AP Beacon.
-2. *Motion Sensor Permission*:
+2. Motion Sensor Permission:
     1. Privacy - Motion Usage Description
         - Motion sensor data is used to provide a more accurate indoor location estimate.
 
@@ -159,15 +159,15 @@ To provide those permissions open ___info.plist___ in a source code mode and add
 
 ### For older versions
 
-1. __Location Permission.__: 
+1. Location Permission: 
     1. Privacy - Location When in Use Usage Authorization.
         - To listen for iBeacon and other location services in foreground.
     2. Privacy - Location Always Usage Authorization.
         - To listen for iBeacon and other location services even in background.
-2. *Bluetooth Permission*:
+2. Bluetooth Permission:
     1. Privacy - Bluetooth Peripheral Usage Description.
         - Bluetooth access required to scan Mist AP Beacon.
-3. *Motion Sensor Permission*: 
+3. Motion Sensor Permission: 
    1. Privacy - Motion Usage Description.
         - Motion sensor data is used to provide a more accurate indoor location estimate.
     
