@@ -157,18 +157,6 @@ To provide those permissions open ___info.plist___ in a source code mode and add
 ```
 
 
-## How to run 'MistSDK' in Background
-
-In-order to run the MistSDK in background, you have to enable below capabilities in the project under 'Signing & Capabilities'
-
-1. Background Modes
-
-   1. Uses Bluetooth LE accessory
-   2. Background processing
-
-<img width="1140" alt="Screenshot 2024-06-04 at 5 24 30 PM" src="https://github.com/mistsys/mist-vble-ios-sdk/assets/117802355/9db025a9-0273-42ee-a985-4e6832394540">
-
-
 ### For older versions
 
 1. __Location Permission.__: 
@@ -195,6 +183,19 @@ To provide those permissions open ___info.plist___ in a source code mode and add
 <string> Motion sensor data is used to provide a more accurate indoor location estimate. </string> 
 ```
 Now we are done with adding permissions. The next step is to create a Mobile SDK token to enroll the device in the Mist Cloud.
+
+
+## How to run 'MistSDK' in Background
+
+In-order to run the MistSDK in background, you have to enable below capabilities in the project under 'Signing & Capabilities'
+
+1. Background Modes
+
+   1. Uses Bluetooth LE accessory
+   2. Background processing
+
+<img width="1140" alt="Screenshot 2024-06-04 at 5 24 30 PM" src="https://github.com/mistsys/mist-vble-ios-sdk/assets/117802355/9db025a9-0273-42ee-a985-4e6832394540">
+
 
 
 ## Mobile SDK Token
