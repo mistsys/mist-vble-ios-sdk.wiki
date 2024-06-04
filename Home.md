@@ -136,13 +136,15 @@ And the following are necessary on the need basis,
 4. App Wakeup
 
 ## App Permissions
-To proceed, our SDK gathers certain sensitive information, which is deemed necessary. For instance, the SDK leverages Bluetooth to scan for BLE devices. Therefore, it is crucial to provide sufficient permissions to begin. These permissions include:
+To proceed, our SDK gathers certain sensitive information, which is deemed necessary. For instance, the SDK leverages Bluetooth to scan for BLE devices and use motion sensor data. Therefore, it is crucial to provide sufficient permissions to begin. These permissions include:
 
 ### For SDK v3.x.x onwards
 
 1. *Bluetooth Permission*:
     1. Privacy - Bluetooth Always Usage Description.
         - To listen and make use of Bluetooth in background.
+    2. Privacy - Motion Usage Description
+        - Motion sensor data is used to provide a more accurate indoor location estimate.
 
 To provide those permissions open ___info.plist___ in a source code mode and add the following snippet.
 ```
