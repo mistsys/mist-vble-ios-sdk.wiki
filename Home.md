@@ -142,14 +142,14 @@ To proceed, our SDK gathers certain sensitive information, which is deemed neces
 
 1. *Bluetooth Permission*:
     1. Privacy - Bluetooth Always Usage Description.
-        - To listen and make use of Bluetooth in background.
+        - Bluetooth access required to scan Mist AP Beacon.
     2. Privacy - Motion Usage Description
         - Motion sensor data is used to provide a more accurate indoor location estimate.
 
 To provide those permissions open ___info.plist___ in a source code mode and add the following snippet.
 ```
 <key>NSBluetoothAlwaysUsageDescription</key>
-<string> Mist wants to access the Bluetooth in background </string>
+<string> Bluetooth access required to scan Mist AP Beacon. </string>
 
 <key>NSMotionUsageDescription</key>
 <string> Motion sensor data is used to provide a more accurate indoor location estimate. </string>
@@ -164,17 +164,20 @@ To provide those permissions open ___info.plist___ in a source code mode and add
         - To listen for iBeacon and other location services even in background.
 2. *Bluetooth Permission*:
     1. Privacy - Bluetooth Peripheral Usage Description.
-        - To listen and make use of Bluetooth in foreground.
-    1. Privacy - Bluetooth Always Usage Description.
-        - To listen and make use of Bluetooth in background.
+        - Bluetooth access required to scan Mist AP Beacon.
+    2. Privacy - Motion Usage Description.
+        - Motion sensor data is used to provide a more accurate indoor location estimate.
     
 To provide those permissions open ___info.plist___ in a source code mode and add the following snippet.
 ```
 <key>NSLocationWhenInUseUsageDescription</key>
-<string> Mist wants to access the Location services </string> <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-<string> Mist wants to access the Location services in background </string> <key>NSBluetoothPeripheralUsageDescription</key>
-<string> Mist wants to access the Bluetooth </string> <key>NSBluetoothAlwaysUsageDescription</key>
-<string> Mist wants to access the Bluetooth in background </string>
+<string> Mist wants to access the Location services </string> 
+<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+<string> Mist wants to access the Location services in background </string> 
+<key>NSBluetoothAlwaysUsageDescription</key>
+<string> Bluetooth access required to scan Mist AP Beacon. </string>
+<key> NSMotionUsageDescription </key>
+<string> Motion sensor data is used to provide a more accurate indoor location estimate. </string> 
 ```
 Now we are done with adding permissions. The next step is to create a Mobile SDK token to enroll the device in the Mist Cloud.
 
