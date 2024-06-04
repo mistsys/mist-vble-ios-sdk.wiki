@@ -143,7 +143,8 @@ To proceed, our SDK gathers certain sensitive information, which is deemed neces
 1. *Bluetooth Permission*:
     1. Privacy - Bluetooth Always Usage Description.
         - Bluetooth access required to scan Mist AP Beacon.
-    2. Privacy - Motion Usage Description
+2. Motion Sensor Permission
+    1. Privacy - Motion Usage Description
         - Motion sensor data is used to provide a more accurate indoor location estimate.
 
 To provide those permissions open ___info.plist___ in a source code mode and add the following snippet.
