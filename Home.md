@@ -150,6 +150,9 @@ To provide those permissions open ___info.plist___ in a source code mode and add
 ```
 <key>NSBluetoothAlwaysUsageDescription</key>
 <string> Mist wants to access the Bluetooth in background </string>
+
+<key>NSMotionUsageDescription</key>
+<string> Motion sensor data is used to provide a more accurate indoor location estimate. </string>
 ```
 
 ### For older versions
