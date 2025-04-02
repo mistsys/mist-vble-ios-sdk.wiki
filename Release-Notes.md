@@ -1,8 +1,41 @@
 # Current Build
 
+## SDK 4.0.4
+### Improved pre check optimizations
+**New:**
+
+## SDK 3.3.0
+### Minor Bud Fixes
+
+
+## SDK 3.2.0
+### The SDK now supports non-Mist (3rd-party) Eddystone UID, seamlessly considered for location information.
+
+
+## SDK 3.1.0
+### minor fixes
+*Support for UAE environment
+*Minor bug fixes and improvements
+
+## SDK 3.0.0
+### Major Updates
+* New Revamped SDK
+* Support for Canary
+* Support for UK
+
+
+
+## SDK 2.0.8
+### minor fixes
+*More efficient storage, memory, and CPU footprint
+*Support for Australia
+*Minor bug fixes
+
+## SDK 2.0.7
+### minor fixes
+
 ## SDK 2.0.5     
 ### Major Updates:
-**New:**
 
 In this version, we are introducing a new simpler, and easier way to integrate our location SDK into your application. Implementation requires less steps and less code to accomplish. Please see our updated integration guide [here](https://github.com/mistsys/mist-vble-ios-sdk/wiki)
 
