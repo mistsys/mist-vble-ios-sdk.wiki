@@ -1,7 +1,7 @@
 
 ### Release Notes
 
-[Release Notes](4.0.0)
+[Release Notes](Release Notes)
 
 ### Getting Started
 [Integration Guide](Home)
