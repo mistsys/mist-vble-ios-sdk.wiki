@@ -1,3 +1,4 @@
+
 <h1> Welcome to the Mist iOS Location SDK Integration Guide! </h1>
 
 ## Table of Contents:     
@@ -6,21 +7,20 @@
 3. [Installation](#installation)
     - [Installation using Cocoa-pods](#installation-using-cocoa-pods)  
     - [Installation using Swift Package Manager](#installation-using-swift-package-manager)
-    - [Installation - Manually using framework](#installation---manually-using-framework)
+    - [Installation - Manually using framework](#installation---manually-using-the-framework)
 4. [Concepts](#concepts)
     1. [App Permissions](#app-permissions)
-    1. [Mobile SDK Token](#access-token)
-    1. [Floor Plan](#floor-plan)
-    1. [Position Access Points](#positioning-ap)
-    1. [WayFinding Paths](#the-path-towards-the-floor-plan---for-wayfinding-use-case)
-    1. [Virtual Beacon](#virtual-beacon)
+    2. [Mobile SDK Token](#mobile-sdk-token)
+    3. [Org Id](#org-id)
+    4. [Floor Plan](#floor-plan---mistmap)
+    5. [Position Access Points](#positioning-access-points)
+    6. [WayFinding Paths](#wayfinding-paths)
+    1. [Virtual Beacon](#virtual-beacons)
     1. [Zones](#zones)
     1. [App Wakeup](#app-wakeup)                 
-5. [Integration steps (For SDK 3.x.x onwards)](#integration-steps-for-sdk-3xx-onwards)    
-6. [Integration steps (For Older SDK)](#integration-steps-for-older-sdk)    
-7. [Methods Available in IndoorLocationManager (For SDK 3.x.x onwards)](#methods-available-in-indoorlocationmanager-for-sdk-3xx-onwards)
-7. [Methods Available in IndoorLocationManager (For older SDK)](#methods-available-in-indoorlocationmanager-for-older-sdk)
-8. [FAQs](https://github.com/mistsys/mist-vble-ios-sdk/wiki/FAQs)    
+5. [Integration steps](#integration-steps)    
+6. [Methods Available in IndoorLocationManager](#methods-available-in-indoorlocationmanager)
+7. [FAQs](./FAQs)    
       
    
 
@@ -61,6 +61,7 @@ MistSDK employs a dead reckoning technique to compute the user's current locatio
     <li> iOS deployment Target: 14.0 or later. </li>
     <li> Access to <a href="https://manage.mist.com/signin.html#!signIn">Mist Account </a>
     <li> Mobile SDK secret</li>
+    <li> Org ID</li>
     </ol>
 
 
@@ -92,7 +93,7 @@ Follow the steps to integrate Cocoa-Pod in the Xcode project or [[Refer CocoaPod
 
     target 'MyApp' do
     #Pods for MyApp
-        pod 'MistSDK', '3.0.0'
+        pod 'MistSDK', '4.0.0'
     end
     ```
 
@@ -111,7 +112,7 @@ Follow the steps to integrate Cocoa-Pod in the Xcode project or [[Refer CocoaPod
 
 Once you have your Swift package set up, adding MistSDK as a dependency is as easy as adding it to the dependencies value of your Package.swift.
 
-dependencies: [ .package(url: "https://github.com/mistsys/mist-vble-ios-sdk.git", from: "3.0.0") ]
+dependencies: [ .package(url: "https://github.com/mistsys/mist-vble-ios-sdk.git", from: "4.0.0") ]
 
 ##  Installation - Manually using the framework
 
@@ -126,19 +127,17 @@ dependencies: [ .package(url: "https://github.com/mistsys/mist-vble-ios-sdk.git"
 There are some of the important steps to be configured initially to get started with an SDK
 1. App Permissions.    
 2. Mobile SDK token.
-3. Floor Plan - (MistMap)
-4. Position Access Points (APs) in the floor plan
+3. Org ID 
+4. Floor Plan - (MistMap)
+5. Position Access Points (APs) in the floor plan
 
 And the following are necessary on the need basis,
 1. Way-finding Paths
 2. Virtual Beacons
 3. Zones
 4. App Wakeup
-
 ## App Permissions
 To proceed, our SDK gathers certain sensitive information, which is deemed necessary. For instance, the SDK leverages Bluetooth to scan for BLE devices and use motion sensor data. Therefore, it is crucial to provide sufficient permissions to begin. These permissions include:
-
-### For SDK v3.x.x onwards
 
 1. Bluetooth Permission:
     1. Privacy - Bluetooth Always Usage Description.
@@ -156,32 +155,6 @@ To provide those permissions open ___info.plist___ in a source code mode and add
 <string> Motion sensor data is used to provide a more accurate indoor location estimate. </string>
 ```
 
-
-### For older versions
-
-1. Location Permission: 
-    1. Privacy - Location When in Use Usage Authorization.
-        - To listen for iBeacon and other location services in foreground.
-    2. Privacy - Location Always Usage Authorization.
-        - To listen for iBeacon and other location services even in background.
-2. Bluetooth Permission:
-    1. Privacy - Bluetooth Peripheral Usage Description.
-        - Bluetooth access required to scan Mist AP Beacon.
-3. Motion Sensor Permission: 
-   1. Privacy - Motion Usage Description.
-        - Motion sensor data is used to provide a more accurate indoor location estimate.
-    
-To provide those permissions open ___info.plist___ in a source code mode and add the following snippet.
-```
-<key>NSLocationWhenInUseUsageDescription</key>
-<string> Mist wants to access the Location services </string> 
-<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-<string> Mist wants to access the Location services in background </string> 
-<key>NSBluetoothAlwaysUsageDescription</key>
-<string> Bluetooth access required to scan Mist AP Beacon. </string>
-<key> NSMotionUsageDescription </key>
-<string> Motion sensor data is used to provide a more accurate indoor location estimate. </string> 
-```
 Now we are done with adding permissions. The next step is to create a Mobile SDK token to enroll the device in the Mist Cloud.
 
 
@@ -213,9 +186,22 @@ Mobile SDK token is the secret key which can be created from the [Mist portal](h
 
 - Create a new invitation. It will ask for the organization name and once you give the name and hit save, you will get your token, Refer the image for better understanding.
         
-<img width="646" alt="Screenshot 2023-04-15 at 8 26 15 PM" src="https://user-images.githubusercontent.com/122332297/232232538-4dcb2445-b54c-47ec-b8b1-8f2bbaddf16a.png">
+<img width="668" alt="sdk-token-create" src="https://github.com/user-attachments/assets/1fcae8f2-4e20-4d7e-80ba-210be945d9ae" />
+<img width="1477" alt="sdktoken" src="https://github.com/user-attachments/assets/dd1db8ce-cb6d-49c1-9706-5f58b7bb80b9" />
 
+## Org ID  
+The **Org ID** is a unique identifier that links an SDK instance to a specific organization in the Mist cloud. It ensures that all operations and data are associated with the correct organization.
 
+<u>Steps to Find Your Org ID  </u>:
+1. Open the [Mist Portal](https://manage.mist.com/signin.html#!signIn).  
+2. Navigate to **Organization > Admin > Settings** from the left menu.  
+   <img width="922" alt="OrgIdMenu" src="https://github.com/user-attachments/assets/97cf2f1e-738b-4756-8b8f-ed96bf61a301" />
+
+3. Locate the **Organization ID** displayed near the top of the page.  
+4. Click the copy button to copy the Org ID.  
+   <img width="600" alt="orgId" src="https://www.juniper.net/documentation/us/en/software/mist/mist-management/images/s053928.png" />
+
+> **Note:** The Org ID is generated by Juniper Mist and cannot be modified.
 
 ## Floor plan - (MistMap)
 
@@ -317,55 +303,135 @@ For Android we are using ALTBeacon to achieve AppWakeup.
 
 <br> 
 
-# Integration Steps (For SDK 3.x.x onwards):       
+# Integration Steps:       
 
-1. Import MistSDK
+1. Import the Mist SDK into your Swift file where you plan to use it.
 
-    _Swift_:
     ```swift 
     import MistSDK
     ```
 
-2. Create and initialize the SDK with the Mobile SDK token that you get through the token creation process.
+2. Create a Mist.Configuration object with your Mist Organization ID (orgId) and SDK token (sdkToken). Optionally, you can provide a unique clientUUID, set a logLevel, and enable or disable logs.
 
-    _Swift_:
     ```swift 
-    let sdkConfig = Mist.Configuration(sdkToken: <Mobile SDK Token>, logLevel: .debug, enableLog: true)
+    let sdkConfig = Mist.Configuration(orgId: <OrgId>,
+                                       sdkToken: <Mobile SDK Token>
+                                       clientUUID: <ClientId>,  // Optional
+                                       logLevel: <LogLevel>,    // Optional
+                                       enableLog: <true/false>) // Optional              
+    ```
+    To use default configuration:
+    ```swift
+    let sdkConfig = Mist.Configuration.default((orgId: <OrgId>, sdkToken: <Mobile SDK Token>)
+    ```
+    
+    **<ins>Log levels:</ins>**<br></br>
+      The names of the different Log levels and their description are given below.
+      
+      | logLevel     | Description                                          |
+      | ------------ | ---------------------------------------------------- |
+      | DEBUG        | The DEBUG log level should be used for information that may be needed for diagnosing issues and troubleshooting or when running application in the test environment for the purpose of making sure everything is running correctly. |
+      | INFO         | The standard log level indicating that something happened, the application entered a certain state.|
+      | ERROR        | The log level that should be used when the application hits an issue preventing one or more functionalities from properly functioning.|
+      | WARNING      | The log level that indicates that something unexpected happened in the application, a problem, or a situation that might disturb one of the processes.|
+      | VERSBOSE     | Very detailed information, intended only for development.|
+
+3.  Initialize the `IndoorLocationManager`
+
+    The `IndoorLocationManager` is responsible for handling location updates. You need to get the shared instance of this manager.
+
+    ```swift 
     let mistManager = IndoorLocationManager.shared
     ```
-    To disable debug log:
-    ```swift
-    let sdkConfig = Mist.Configuration.default(sdkToken: <Mobile SDK Token>)
-    ```
 
-3. Start the location SDK.
+4. Start the location SDK.
 
-4. Assign an IndoorLocationDelegate.
+    Start the location SDK with the `start(with:delegate:)` method. This will initialize the SDK and begin location tracking. You will also need to assign a delegate to handle the location updates.
     
-    _Swift_:
     ```swift 
     mistManager.start(with: sdkConfig, delegate: self)
     ```
+    | Parameter   | Description                                                                                 |
+    |-------------|---------------------------------------------------------------------------------------------|
+    | `sdkConfig` | The configuration object containing Mist credentials (`orgId`, `sdkToken`) and optional settings like `clientUUID`, `logLevel`, and `enableLog`|
+    | `delegate`  | The object (typically your view controller) that implements the `IndoorLocationDelegate` protocol to handle events such as location updates and errors|
 
-5. Once we have done all the steps, we will be able to get all the required parameters in the respective delegate methods.
+5. Once we have done all the steps, we will be able to get all the required parameters in the respective events under `didReceive(event: Mist.Event)`.
 
-    <br>
-
-    ### MistIndoorLocationDelegate
-    <u> ```didReceive()``` method needs to be overridden to handle all MistSDK callbacks using events with ```case``` </u>
-
-
+    ### IndoorLocationDelegate
+    To handle all the MistSDK events efficiently, you need to **override the `didReceive()` method** and manage the incoming events using a `switch` statement with `case` conditions.
 
     ```swift
     func didReceive(event: Mist.Event) {
             switch event {
-                case .callbackName():
-                    // handle callbacks here
+                case .eventName():
+                    // handle event here
     ```
+    The following are the list of events:    
+    
+    > MistEvent 
 
-    The following are the callbacks in detail:
+    | Sub Events    | Description                                          |
+    | --------------------------|---------------------------------------------------- |
+    | OnReceivedClientInfo      | Event for client information when enrolment successful or client name has been updated from SDK |
+    | OnReceivedAllMaps         | Event for all sites maps data                                                                   |
+    | OnMapUpdate               | Event for current map data                                                                      |
+    | OnUpdateVirtualBeaconList | Event for all Virtual Beacons for the current map                                               |
+    | OnRelativeLocationUpdate  | Event for current mist point                                                                    |
+    | OnEnterZone               | Event when the client enters the zone                                                           |
+    | OnExitZone                | Event when the client exits the zone                                                            |
+    | OnRangeVirtualBeacon      | Event when the client is in the range of a VirtualBeacon                                        |
+    | OnError                   | Event for any error occurred                                                                    |
+    | OnMessage                 | Event for current sdk status                                                                    |
+   
+    **<ins>Example</ins>**<br>
+    ```swift
+        func didReceive(event: Mist.Event) {
+        switch event {
+        case .onReceivedClientInfo(let client):
+            debugPrint(">>> onReceivedClientInfo UUID => \(client.deviceId ?? "-")")
+            
+        case .onReceivedAllMaps(let maps):
+            debugPrint(">>> onReceivedAllMaps \(maps.count)")
+            
+        case .onMapUpdate(let map):
+            guard let url = map.url, let mapUrl = URL(string: url) else { return }
+            currentMap = map
+            delegate?.didUpdateMap(mapUrl)
+            debugPrint(">>> onMapUpdate \(map.name ?? "-")")
+            
+        case .onUpdateVirtualBeaconList(let vBeacons):
+            debugPrint(">>> onUpdateVirtualBeaconList \(vBeacons.count)")
+            
+        case .onRelativeLocationUpdate(let relativeLocation):
+            guard let map = currentMap, let ppm = map.ppm else { return }
+            let location = CGPoint(x: relativeLocation.x * ppm, y: relativeLocation.y * ppm)
+            debugPrint(">>> didUpdateRelativeLocation x = \(location.x) y = \(location.y) lat = \(relativeLocation.lat), lon = \(relativeLocation.lon)")
+            delegate?.didUpdateLocation(location)
+            
+        // ZONE - Notification
+        case .onEnterZone(let zone):
+            debugPrint(">>> didEnterZone \(zone.name!)")
+        case .onExitZone(let zone):
+            debugPrint(">>> didExitZone \(zone.name!)")
+            
+        // VirtualBeacon - Notification
+        case .onRangeVirtualBeacon(let vBeacon):
+            debugPrint(">>> didRangeVirtualBeacon \(vBeacon.name!)")
+            
+        case .onError(let error):
+            debugPrint(">>> didErrorOccur = \(error.localizedDescription)")
+            
+        default: 
+            break
+        }
+    ```
+    ### Mist.Events
+    - User can handle these events inside didReceive delegate from SDK.
 
-    1.  To get client information when enrolment sucessfull or  client name has been updated.
+    1. **<ins>onReceivedClientInfo:</ins>**<br>
+    
+        When a client successfully completes enrollment or updates their name, you can retrieve their updated information. This ensures that the most current client details are available, reflecting any recent changes. to get such a info add `onReceivedClientInfo` 
         ```swift
         case onReceivedClientInfo(MistSDK.Mist.Client)
         ```
@@ -378,7 +444,11 @@ For Android we are using ALTBeacon to achieve AppWakeup.
         | orgName  | String?  | The organization name associated with the client. |
         | deviceId | String?  | The device ID of the client. |
 
-    2.  To receive all sites maps
+    2.  **<ins>onReceivedAllMaps:</ins>**<br>
+         
+         To obtain all site maps, simply add `onReceivedAllMaps` event to access all maps and sites.
+         This event returns us maps for all sites in the entire organization.
+
         ```swift
         case onReceivedAllMaps([MistSDK.Mist.Map])
         ```
@@ -412,15 +482,24 @@ For Android we are using ALTBeacon to achieve AppWakeup.
         | geoRefParamsv2       | MistSDK.Mist.GeoRefParamsV2? | Georeferencing parameters for the map.                                 |
         | orientation          | Int?                   | The orientation of the map.                                                 |
         | occupancyLimit       | Int64?                 | The occupancy limit of the map.                                             |
-        | intendedCoverageAreas| [[String : String]]?   | The intended coverage areas of the map.                                     |
+        | intendedCoverageAreas| '[[String : String]]?   | The intended coverage areas of the map.                                     |
 
     
-    3.  To get current map data
+    3. **<ins>onMapUpdate:</ins>**<br>
+
+        To get the current map data, simply add `onMapUpdate` event to retrieve the latest map information.
+        
+        - This event will be triggered in the following situations.
+            - initially when the mobile receives relative location.
+            - When the current floor plan has been changed (if the user moves from one floor to another).
+        
         ```swift
         case onMapUpdate(MistSDK.Mist.Map)
         ```  
 
-    4.  To get all  Virtual Beacons for the current map
+    4. **<ins>onUpdateVirtualBeaconList:</ins>**<br>
+     
+        To get all Virtual Beacons for the current map, simply add `onUpdateVirtualBeaconList` event to retrieve the complete beacon data.
         ```swift
         case onUpdateVirtualBeaconList([MistSDK.Mist.VirtualBeacon])
         ```
@@ -447,7 +526,9 @@ For Android we are using ALTBeacon to achieve AppWakeup.
         | additionalInfo  | MistSDK.Mist.AdditionalInfo?| Additional information about the virtual beacon.                            |
 
     
-    5.  To get current mist point
+    5. **<ins>onRelativeLocationUpdate:</ins>**<br>
+    
+        To get the current relative position on the map, simply add `onRelativeLocationUpdate` event to retrieve the data. This event will get triggered, when relative postions of the client is updated.
         ```swift
         case onRelativeLocationUpdate(MistSDK.Mist.Point)
         ```
@@ -466,12 +547,16 @@ For Android we are using ALTBeacon to achieve AppWakeup.
         | hasMotion  | Bool      | Indicates whether the point has motion.          |
 
     
-    6.  To receive zone notification onEnter
+    6. **<ins>onEnterZone:</ins>**<br>
+
+        To receive zone notifications onEnter, add this `onEnterZone` if you want to monitor when the client moves into a particular zone area.
         ```swift
         case onEnterZone(MistSDK.Mist.Zone)
         ```
 
-    7. To receive zone notification onExit
+    7. **<ins>onExitZone:</ins>**<br>
+    
+        To receive zone notifications onExit, add `onExitZone` event if you want to monitor when the client moves out of a particular zone area.
         ```swift
         case onExitZone(MistSDK.Mist.Zone)
         ```
@@ -500,10 +585,38 @@ For Android we are using ALTBeacon to achieve AppWakeup.
         | sessionId      | String?               | The session ID associated with the zone.                      |
         | duration       | Int64?                | The duration associated with the zone.                        |
 
-    8.  To know when the client  is in the range of  a VirtualBeacon
+    8. **<ins>onRangeVirtualBeacon:</ins>**<br>  
+    
+        To receive notifications when the client is within the range of a Virtual Beacon, add `onRangeVirtualBeacon` event to monitor proximity.
         ```swift
         case onRangeVirtualBeacon(MistSDK.Mist.VirtualBeacon)
         ```
+     9. **<ins>onError:</ins>**<br>  
+    
+        To receive notifications when the SDK faces any issues, add `onError` event.
+        This event will get triggered, if the SDK faces any error rather than getting any positive response. And it will help us by giving us two values.
+
+
+        ```swift
+         case onError(let error)
+        ```
+
+        ><center> ErrorType </center>
+        | Error                  | Description                                               |
+        | ---------------------- | --------------------------------------------------------- |
+        | invalidSDKToken        | The SDK token provided is incorrect or invalid.           |
+        | sdkNotStarted          | The SDK was not started.                                  |
+        | notConnected           | MistSDK is not connected to the cloud.                    |
+        | authorizationFailure   | Authorization failure.                                    |
+        | clientEnrollmentFailed | There was an error in Client Enrollment.                 |
+        | clientUpdationFailed   | Failed to save client name                                |
+        | unableToGetClientDetails | There was an error in fetching client details.                |
+        | mapGraphDataNotAvailable | Map data not available.                                 |
+        | noBleFound               | MistSDK is stopped. No vBLE Beacon found.                 |
+        | noBleBeaconFound         | PreCheck - No Mist BLE Beacon found.                     |
+        <br>
+
+
 
 7. And finally we call the stop method to stop the sdk:
 
@@ -512,783 +625,68 @@ For Android we are using ALTBeacon to achieve AppWakeup.
     mistManager.stop()
     ```
 
-## Methods Available in IndoorLocationManager (For SDK 3.x.x onwards)
+## Methods Available in IndoorLocationManager
 
 
-1. start(with:delegate:)
-2. stop()
-3. getWayfindingPath(to:)
-6. saveClient(name:)
-7. getClientInformation()
-8. clientUUID
+1. `start(with:delegate:)`
+2. `stop()`
+3. `getWayfindingPath(to:)`
+4. `saveClient(name:)`
+5. `getClientInformation()`
+6. `clientUUID`
 
 ## 1 - start
+- This method will start the MistSDK.
+- **Usage:**
 
-<ol type="a">
-    <li> This method will start the MistSDK.</li>
-    <li>Usage:</li>
-</ol>
-
-- Swift:
     ```swift
     mistManager.start(with: sdkConfig, delegate: self)
     ```
 ## 2 - stop
+ - This method will stop MistSDK.
+ -  It doesn’t take any arguments and won’t return anything.
+ - **Usage:**
 
-<ol type="a">
-    <li>This method will stop MistSDK.</li>
-    <li> It doesn’t take any arguments and won’t return anything. </li> 
-    <li>Usage:</li>
-</ol>
-<br> 
-
-
-- Swift:
     ```swift
     mistManager.stop()
     ```    
 -----
 ## 3 - getWayfindingPath
+- This method will return a list of nodes to be traversed when we want to draw the path towards the destination.
+- This is also the instance method, so invocation should be via instance of class only..
+- We should pass the destination - (an object of type MistSDK.MistPosition) as an argument.
+- It will return a sequence of nodes to be traversed in an array format of type <b>`[MistSDK.Mist.Node]`</b>.
+- **Usage:**
 
-<ol type="a">
-    <li>This method will return a list of nodes to be traversed when we want to draw the path towards the destination.</li>
-    <li>This is also the instance method, so invocation should be via instance of class only.</li> 
-    <li>We should pass the destination - (an object of type MistSDK.MistPosition) as an argument.</li> 
-    <li>It will return a sequence of nodes to be traversed in an array format of type <b>[MistSDK.Mist.Node]</b>.</li>
-    <li>Usage:</li>
-</ol>
-
-- Swift:
     ```swift
     let nodes = mistManager.getWayfindingPath(to: MistPosition.init(x: 10, y: 10))
     ```
 
 ## 4 - saveClient
 
-<ol type="a">
-    <li>This method saves the client information to the mist server - (client is the current user in the session).</li>
-    <li>The user can send his name to server via this method, SDK will invoke the API update the username to server. After this process we can easily find the user in the map via this name.</li> 
-    <li>It takes the username as a parameter</li> 
-    <li>Usage:</li>
-</ol>
-<br> 
+- This method saves the client information to the Mist server (the client is the current user in the session).  
+- The user can send their name to the server via this method. The SDK will invoke the API to update the username on the server. After this process, the user can be easily found on the map using this name.  
+- It takes the name as a parameter.  
 
-
-- Swift:
+- **Usage:**  
     ```swift
     mistManager.saveClient(name: "<username>")
     ```
 ## 5 - getClientInformation
-<ol type="a">
-    <li>It fetches the client information from the server.
-    <li> To Get the Client Information subscribe to  didReceive(event: Mist.event) callback and use - case onReceivedClientInfo(let client) </li>
-    <li>Usage:</li>
-</ol> 
+- It fetches the client information from the server.  
+- To get the client information, subscribe to `didReceive(event: Mist.event)` and use `case onReceivedClientInfo(let client)`
+- **Usage:**
 
-- Swift:
     ```swift
     mistManager.getClientInformation()
     ```
 
 ## 6 - clientUUID
-<ol type="a">
-    <li>This variable will give us the current Mist User UUID from the server.</li>
-</ol> 
+- This variable will give us the current Mist User UUID from the server.
+- **Usage:**
 
-- Swift:
     ```swift
     let mistUUID = mistManager.clientUUID
     ```
 <br>
 <br>
-<br>
-<br>
-
-
-----
-# Integration Steps (For older SDK { <=2.8.0 }):       
-
-1. Import MistSDK
-
-    _Swift_:
-    ```swift 
-    import MistSDK
-    ```
-    _Obj-c_:
-    ```objc
-    #import <MistSDK/MistSDK.h>
-    ```
-
-1. Create and initialize the SDK with the Mobile SDK token that you get through the token creation process.
-
-    _Swift_:
-    ```swift 
-    let indoorLocationManager = IndoorLocationManager.sharedInstance(MistConstants.mistAccessToken)
-    ```
-    _Obj-c_:
-    ```objc
-    self.indoorLocationManager = [IndoorLocationManager sharedInstance: @"<AccessToken>"];
-
-    ```
-
-1. Start the location SDK.
-
-4. Assign an IndoorLocationDelegate.
-    
-    _Swift_:
-    ```swift 
-    indoorLocationManager?.start (with: self)
-    ```
-    _Obj-c_:
-    ```objc
-    [_indoorLocationManager startWithIndoorLocationDelegate:self];
-
-    ```
-
-5. Once we have done all the steps, we will be able to get all the required parameters in the respective delegate methods.
-
-6. There are roughly around five delegates available, and they are 
-    <ol type ="a">
-        <li>IndoorLocationDelegate.</li>
-        <li>ZonesDelegate.</li>
-        <li>MapsListDelegate.</li>
-        <li>VirtualBeaconsDelegate.</li>
-        <li>ClientInformationDelegate.</li>
-    </ol>
-    <br><br>
-
-#### IndoorLocationDelegate
-<u> Required methods to be overridden. </u>
-
-1. ```swift
-    func didUpdateRelativeLocation(_ relativeLocation: MistPoint!) -> Void
-    ```
-1. ```swift
-    func didReceivedOrgInfo(withTokenName tokenName: String!, andOrgID orgID: String!) -> Void 
-    ```
-
-<u>didUpdateRelativeLocation</u>
-
-This delegate method is a part of __IndoorLocationDelegate__ which is very important to be overridden. So, the class whichever is trying to confirm __IndoorLocationDelegate__ should override this method.
-
-The main purpose of this method is to provide __relativeLocation__ of type __MistPoint__, which gives us detailed information about the current location of the device.
-
-><center> MistPoint </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-| x| double | It is a spatial coordinate x|
-| y | double | It is a spatial coordinate y.
-| lat | NSNumber | It mentions the current latitude of the device.
-| lon | NSNumber | It mentions the current longitude of the device.
-| hasMotion | bool | It tells us whether the device has a motion or not.
-| latency | double | It provides the delay in getting the data.
-| heading | NSNumber | It provides direction towards AP in degrees.
-| map | MistMap | It provides all the information related to MistMap.
-
-<u>Example:</u>
-
-_Swift_:
-```swift 
-func didUpdateRelativeLocation(_ relativeLocation: MistPoint!){ 
-    self.mistPoint = relativeLocation
-}
-```
-_Obj-c_:
-```objc
- (void)didUpdateRelativeLocation:(MistPoint *)relativeLocation { 
-    _mistPoint = relativeLocation;
-}
-```
-
-<u>didUpdate(_ map: MistMap).</u>
-
-It will be called once the map gets updated – which means that, if the device moves from one floor to another floor, there will be a change in the floor map. In such a scenario this callback will be triggered with an updated floor map.
-It is also the required delegate method and should be overridden without fail.
-
-><center> MistMap </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-name | String | It is the name of the map (Floor plan).
-Width, height | long | Width and height of the map.
-mapID | String | Unique identifier for the map.
-siteID | String | Site is a venue where our MistSDK is running – and this id refers to the unique identifier for the site.
-orgID | String | Organization ID.
-url | String | This is the url which contains the actual map.
-wayfindingPath | MistPath | It provides the path towards our goal destination.
-
-><center> MistPath </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-coordinate | String | It is spatial coordinate.
-name | String | Name of the route which is visible on the map
-mapID | String | Unique identifier for the map.
-nodes | list : PathNode | List of nodes to be traversed.
-pathID | String | Unique id for the path.
-
-<u>Example:</u>
-
-_Swift_:
-```swift 
- func didUpdate(_ map: MistMap!) { 
-    self.mistMap = map
-}
-```
-_Obj-c_:
-```objc
- (void)didUpdateMap:(MistMap *)map { 
-    _mistMap = map;
-}
-```
-
-<u>didErrorOccur(_ withError:,withErrorMessgage).</u>
-
-This method will get called if the SDK faces any error rather than getting any positive response. And it will help us by giving two values
-1. errorMessage of type NSString,
-2. errorType of type ErrorType Enum.
-
-><center> ErrorType </center>
-| Property | What it infers| 
-|----|----|
-.noResponse | This will be thrown when Mist cloud cannot send a response to the device.
-.responseParseError| This will be thrown, if we could not be able to parse the response from Mist server.
-.noBeaconsDetected | It will be thrown when there is no beacon available to scan.
-.noConnectionToCloud | It will be thrown when we cannot be able to establish a connection to our __Mist cloud__.
-.noDataConnection | It will be thrown when our device has no internet connection.
-.authFailure | If SDK could not authorize, we will get this issue.
-.serverOverloaded | This error will be thrown if our server is already overloaded, and it cannot process our request.
-.sdkNotStarted | This will be thrown when the SDK itself is not running.
-
-<br>
-
-<u>Example:</u>
-
-_Swift_:
-```swift 
-    func didErrorOccur(with errorType: Error, andMessage errorMessage: String!) {
-        switch errorType{
-            case .noResponse:
-            // Handle noResponse Error
-            case .responseParseError:
-            // Handle responseParseError Error
-            case .noBeaconsDetected:
-            // Handle noBeaconsDetected Error
-            case .noConnectionToCloud:
-            // Handle noConnectionToCloud Error
-            case .noDataConnection:
-            // Handle noDataConnection Error
-            case .authFailure:
-            // Handle authFailure Error
-            case .serverOverloaded:
-            // Handle serverOverloaded Error
-            case .sdkNotStarted:
-            // Handle sdkNotStarted Error
-        } 
-}
-```
-_Obj-c_:
-```objc
-    (void)didErrorOccurWithType:(NSError*)errorType andMessage:(NSString *)errorMessage{
-        switch (errorType) {
-            case ErrorTypeNoResponse:
-            // handle ErrorTypeNoResponse break;
-            case ErrorTypeResponseParseError:
-            // handle ErrorTypeResponseParseError break;
-            case ErrorTypeNoBeaconsDetected:
-            // handle ErrorTypeNoBeaconsDetected break;
-            case ErrorTypeNoConnectionToCloud:
-            // handle ErrorTypeNoConnectionToCloud break;
-            case ErrorTypeNoDataConnection:
-            // handle ErrorTypeNoDataConnection break;
-            case ErrorTypeAuthFailure:
-            // handle ErrorTypeAuthFailure break;
-            case ErrorTypeServerOverloaded:
-            // handle ErrorTypeServerOverloaded break;
-            case ErrorTypeSDKNotStarted:
-            // handle ErrorTypeSDKNotStarted break;
-        } 
-    }
-```
-
-<u>didReceivedOrgInfo</u>
-
-This method will get called if the SDK can successfully authenticate our organization with an access token.
-It will give is the following values
-1. __TokenName__ of type __String__.
-2. __OrgID__ of type __String__.
-
-<u>Example:</u>
-
-_Swift_:
-```swift 
-    func didReceivedOrgInfo(withTokenName tokenName: String!, andOrgID orgID: String!) { 
-        self.tokenName = tokenName
-        self.orgID = orgID
-    }
-```
-_Obj-c_:
-```objc
-    (void)didReceivedOrgInfoWithTokenName:(NSString *)tokenName andOrgID:(NSString *)orgID{
-        _orgID = orgID;
-        _tokenName = tokenName; 
-    }
-
-```
-
-##### <u>ZonesDelegate.</u>
-
-As we already gone through, a zone is a custom area defined on the Mist map to get the notification to provide vicinity related information to your customer. And this delegate will get called when a device enters the defined zone area in the Mist portal.
-- ```swift 
-    func didEnter(_ mistZone: MistZone!) -> Void
-    ```
-- ```swift 
-    func didExitZone(_ mistZone: MistZone!) -> Void
-    ```
-
-<u>didEnter(_ mistZone: MistZone)</u>
-
-This delegate method will get called when the app enters our monitoring region -
-(the area where we implemented our Mist System).
-
-<u>Example:</u>
-
-_Swift_:
-```swift 
-     func didEnter(_ mistZone: MistZone!) { 
-        print("Entered into MistZone \(mistZone)")
-    }
-```
-_Obj-c_:
-```objc
-    (void)didEnterZone:(MistZone *)mistZone{
-        printf("Entered into the zone %s", mistZone.debugDescription);
-    }
-```
-
-<u>didExitZone(_ mistZone: MistZone)</u>
-
-This delegate method will get called when the app exits from our monitoring region - (the area where we implemented our Mist System).
-Both above methods give us a __mistZone__ object of type __MistZone.__
-
-<u>Example:</u>
-
-_Swift_:
-```swift 
-    func didExitZone(_ mistZone: MistZone!) { 
-        print("Exit from MistZone \(mistZone)")
-    }
-```
-_Obj-c_:
-```objc
-    (void)didExitZone:(MistZone *)mistZone{
-        printf("Exit from the zone %s", mistZone.debugDescription);
-    }
-```
-
-> Note: Both methods are optional in this protocol- means that no need to override if any class conforming to ZonesDelegate but if we want to have a better experience, use this delegate as much effective as possible.
-
-<br>
-
-><center> MistZone </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-name | String | Name of the Zone.
-userID | String | Name of the Zone.
-orgID, siteID | String | They are just an identifier of the organization and a site where mist is implemented.
-zoneID | String | Unique Identifier for the zone.
-sinceTime | String | It tells from what time user is inside the zone.
-sinceTimeEpoch | long | It tells and gives the timer, and it says how long the device is active in a zone.
-sessionID | String | SDK Maintains a session in backend. And this id indicates the session of the current device inside the zone.
-zonePosition | ZonePosition | It gives the spatial coordinates of Three-dimensional plane
-
-<br>
-
-
-><center> ZonePosition </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-x | double | Spatial coordinate X
-y | double | Spatial coordinate Y
-z | double | Spatial coordinate Z
-
-<u>MapsListDelegate.</u>
-
-```swift
-func didReceiveAllMaps(_ maps: [MistMap]!) -> Void.
-```
-1. This delegate will give us maps for all sites in the entire organization. It gives us the __array of maps__ which is supposed to be of __MistMap__ type (properties were explained in detail – didUpdate(_map) delegate explanation.).
-2. And it is a mandatory method to be overridden, if the class wants to conform this __MapsListDelegate__ protocol.
-
-<u>Example:</u>
-
-_Swift_:
-```swift 
-    func didReceiveAllMaps(_ maps: [MistMap]!) { 
-        self.mapList = maps
-    }
-```
-_Obj-c_:
-```objc
-    (void)didReceiveAllMaps:(NSArray<MistMap *> *)maps{ 
-        _mapList = maps;
-    }
-```
-
-<u>VirtualBeaconsDelegate.</u>
-As we already know, vBeacon can provide proximity related information and the good thing is you can move these vBeacon wherever we want to place them in your floorplan and never have to worry about any battery or relocation problems. And it will work as exactly same as physical beacon.
-
-<u>Required methods to be overridden.</u>
-
-1. didRangeVirtualBeacon
-    ```swift
-    func didRangeVirtualBeacon(_ mistVirtualBeacon: MistVirtualBeacon!) -> Void
-    ```
-    Using this delegate method, we can get the current ranging beacon, which is near to us.
-
-<u>Example:</u>
-
-_Swift_:
-```swift 
-    func didRangeVirtualBeacon(_ mistVirtualBeacon: MistVirtualBeacon!) { 
-        self. rangingvBeacon = mistVirtualBeacon
-    }
-```
-_Obj-c_:
-```objc
-    (void)didRangeVirtualBeacon:(MistVirtualBeacon *)mistVirtualBeacon { _rangingvBeacon = mistVirtualBeacon;
-    }
-```
-
-
-<u>Optional methods can be overridden on the need basis.</u>
-
-1.  didUpdateVirtualBeaconList
-
-    It will return all the available virtual beacons placed on the floorplan whenever its position and other details are changed from the Mist portal.
-
-    ```swift
-    func didUpdateVirtualBeaconList(_ mistVirtualBeacons: [MistVirtualBeacon]!) -> Void
-    ```
-
-
-<u>Example:</u>
-
-_Swift_:
-```swift 
-    func didUpdateVirtualBeaconList(_ mistVirtualBeacons: [MistVirtualBeacon]!) { 
-        self.vBeaconList = mistVirtualBeacons
-    }
-```
-_Obj-c_:
-```objc
-    (void)didUpdateVirtualBeaconList:(NSArray<MistVirtualBeacon *> *)mistVirtualBeacons{ 
-        _vBeaconList = mistVirtualBeacons;
-    }
-```
-
-
-It returns the object/ array of Objects of the type __MistVirtualBeacon.__
-
-<u>Properties of MistVirtualBeacon</u>
-
-><center> MistVirtualBeacon </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-name | String | Name of the Virtual beacon
-orgID | String | Organization Identifier
-siteID | String | Site/ Venue id
-mapID | String | Floorplan id
-vbID | String | Unique Identifier of the Virtual beacon on Mist portal
-vbUUID | long | vBeacon UUID
-vbMajor | String | Major value of vBeaconsession of the current device inside the zone.
-vbMinor | long | Minor value of vBeacon
-position | BeaconPosition | It Mentions where exactly the vBeacon is positioned in floor plan.
-additionalInf | AdditionalInfo | Additional information on the vBeacons
-message | String | Any custom messages entered on mist portal.it will be Used for Notification purpose.
-power | long | It’s the power of the vBeacon, to increase the sensing strength. So that the device can sense the vBeacon in a specified distance.
-
-
-<br>
-
-><center> BeaconPosition </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-x | double | Spatial coordinate X of vBeacon.
-y | double | Spatial coordinate Y of vBeacon.
-z | double | Spatial coordinate Z of vBeacon.
-
-<br>
-
-><center> AdditionalInfo </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-| proximity | String | Proximity of the device with vBeacon, like:<br>1. immediate <br>2. near<br>3. far<br>4. unknown  
-| distance | double | It tells how much distance a device from the vBeacon.
-rssi | double | Signal strength
-orientation | long | Orientation of device towards the vBeacon
-direction | String | Direction towards the vBeacon
-
-
-<br>
-
-
-7. And finally, we simply call the stop function in the indoor Location manager to stop the SDK.
-    a. Swift: IndoorLocationManager?.stop ()
-    b. Obj-c:[_indoorLocationManager stop];
-
-
-
-
-
-<br>
-
-<br>
-
-
-## Methods Available in IndoorLocationManager (For Older SDK)
-1. -(void) startWithIndoorLocationDelegate: (id <IndoorLocationDelegate>) delegate;
-2. -(void) stop;
-3. -(NSArray*) getWayfindingPathTo:(Position*) destination;
-4. +(NSUUID *)getMistUUID;
-5. +(void)clearMistUUID;
-6. -(void)saveClientInformation:(NSString *)clientName withDelegate:
-(id<ClientInformationDelegate>)clientInformationDelegate;
-7. -(void)getClientInformationwithDelegate:(id<ClientInformationDelegate>)clientInformationDelegate;
-
-## 1 - StartWithIndoorLocationDelegate
-
-<ol type="a">
-    <li> This method will start the MistSDK.</li>
-    <li>This is the instance method, means that it should only be invoked via object of the class</li> 
-    <li> It will take an indoorLocationDelegate as a parameter. So that we can be able to override the callbacks defined in indoorLocationDelegate protocol. </li> 
-    <li> And it returns void.</li>
-    <li>Usage:</li>
-</ol>
-<br> 
-
-
-- Swift:
-    ```swift
-    let indoorLocationManager = IndoorLocationManager.sharedInstance(MistConstants.mistAccessToken) indoorLocationManager?.start (with: self)
-    ```
-- Obj-C:
-    ```obj-c
-    self.indoorLocationManager = [IndoorLocationManager sharedInstance: @"<AccessToken>"];
-    [_indoorLocationManager startWithIndoorLocationDelegate:self];
-    ```
-
-## 2 - Stop
-
-<ol type="a">
-    <li>This method will stop MistSDK.</li>
-    <li>This is also the instance method, so invocation should be via instance of class only.</li> 
-    <li> It doesn’t take any arguments and won’t return anything. </li> 
-    <li>Usage:</li>
-</ol>
-<br> 
-
-
-- Swift:
-    ```swift
-    indoorLocationManager?.stop()
-    ```
-- Obj-C:
-    ```obj-c
-    [_indoorLocationManager stop];
-    ```
-
-## 3 - getWayfindingPathTo.
-
-<ol type="a">
-    <li>This method will return a list of nodes to be traversed when we want to draw the path towards the destination.</li>
-    <li>This is also the instance method, so invocation should be via instance of class only.</li> 
-    <li>We should pass the destination - (an object of type Position) as an argument.</li> 
-    <li>It will return a sequence of nodes to be traversed in an array format of type <b>[Node]</b>.</li>
-    <li>Usage:</li>
-</ol>
-<br> 
-
-
-- Swift:
-    ```swift
-    let nodes = indoorLocationManager?.getWayfindingPath(to: Position.init(makeX: 10, y: 10))
-    ```
-- Obj-C:
-    ```obj-c
-    NSArray *nodes = [_indoorLocationManager getWayfindingPathTo:[Position positionMakeX:10 Y: 10]];
-    ```
-
-## 4 - GetMistUUID.
-
-<ol type="a">
-    <li><b>MistUUID</b>is the unique user id provided to the user who is in the session actively.</li>
-    <li>This method will give us the current Mist User UUID from the server.</li> 
-    <li>This is a class method, so invocation should be via Name of the class. It's like invoking a static method with a reference of a class Name.</li> 
-    <li>It doesn’t take any arguments. <b>[Node]</b>.</li>
-    <li>It returns the unique identifier of type <b>NSUUID</b> to the caller function.
-    <li>Usage:</li>
-</ol>
-<br> 
-
-
-- Swift:
-    ```swift
-    let userUniqueID = IndoorLocationManager.getMistUUID()
-    ```
-- Obj-C:
-    ```obj-c
-    NSUUID *userUniqueID = [IndoorLocationManager getMistUUID];
-    ```
-
-## 5 - clearMistUUID.
-
-<ol type="a">
-    <li>If the user wants to remove the user reference id for some reason, they can use <b>clearMistUUI()</b> method.</li>
-    <li>It will clear the current session of the user from backend. And the user can call <b>getMistUUID()</b>again if he wishes to create and get a new id for the current user.</li> 
-    <li>It doesn’t take any arguments.</li> 
-    <li>Usage:</li>
-</ol>
-<br> 
-
-
-- Swift:
-    ```swift
-    IndoorLocationManager.clearMistUUID()
-    ```
-- Obj-C:
-    ```obj-c
-    [IndoorLocationManager clearMistUUID];
-    ```
-
-## 6 - saveClientInformation.
-
-<ol type="a">
-    <li>This method saves the client information to the mist server - (client is the current user in the session).</li>
-    <li>The user can send his name to server via this method, SDK will invoke the API update the username to server. After this process we can easily find the user in the map via this name.</li> 
-    <li>It takes the username and the <b>ClientInformationDelegate</b> as a parameter. And it doesn’t return anything. Since this is an asynchronous function, we deal with delegate pattern to get a response from this method.</li> 
-    <li>Usage:</li>
-</ol>
-<br> 
-
-
-- Swift:
-    ```swift
-    indoorLocationManager?.saveClientInformation(" <username> ", with: self)
-    ```
-- Obj-C:
-    ```obj-c
-    [_indoorLocationManager saveClientInformation:"<username>" withDelegate:self]
-    ```
-<ol type="a" start="6">
-<li> And the result will be returned in the call backs of ClientInformationDelegate.</li>
-</ol>
-
-## 7 - getClientInformationwithDelegate.
-
-<ol type="a">
-    <li>It fetches the client information from the server and returns to the application in the form of <b>ClientInformationDelegate</b></li>
-    <li>Usage:</li>
-</ol>
-<br> 
-
-- Swift:
-    ```swift
-    indoorLocationManager?.getClientInformationwithDelegate(self)
-    ```
-- Obj-C:
-    ```obj-c
-    [self.indoorLocationManager getClientInformationwithDelegate:self];
-    ```
-
-## ClientInformationDelegate.
-
-Using Old SDK <= 2.0.8
-
-- Swift:
-    ```swift
-    func onSuccess(_ clientName: String)
-
-    func onError(_ errorType: ErrorType, andMessage errorMessage: String)
-    ```
-- Obj-C:
-    ```obj-c
-    -(void) onSuccess:(NSString*) clientName;
-
-    -(void) onError:(ErrorType )errorType andMessage:(NSString*) errorMessage;
-    ```
-
-Using New SDK <= 3.0.0
-
-- Swift:
-    ```swift
-    func onSuccess(_ clientName: String)
-
-    func onError(_ errorType: Error, andMessage errorMessage: String)
-    ```
-- Obj-C:
-    ```obj-c
-    -(void) onSuccess:(NSString*) clientName;
-
-    -(void) onError:(NSError*)errorType andMessage:(NSString*) errorMessage;
-    ```
-
-<u>OnSuccess</u>
-<br>
-
-1. It will be triggered upon the success of the Updating process.
-2. It will give us the updated clientName. 
-
-- Swift:
-    ```swift
-    func onSuccess(_ clientName: String!) { 
-        print(clientName ?? "")
-    }
-    ```
-- Obj-C:
-    ```obj-c
-     -(void)onSuccess:(NSString *)clientName { 
-        NSLog(@"client name %@", clientName);
-    }
-    ```
-
-<u>OnError</u>
-<br>
-
-1. This will be triggered if there is a failure in the updating process.
-2. and it will help us by giving two values
-    - errorMessage of type __NSString__,
-    - errorType of type __ErrorType__ Enum in old sdk <= 2.0.8 and Error in new sdk 3.x.x onwards
-    - (For error type, please go through the list of errors mentioned in the table at the __didErrorOccur__ section in IndoorLocationDelegate.)
-
-if using Old SDK <= 2.0.8
-- Swift:
-    ```swift
-    func onError(_ errorType: ErrorType, andMessage errorMessage: String!) { 
-        //handleErrorCases, for more go through didErrorOccur section in IndoorLocationDelegate
-    }   
-    ```
-- Obj-C:
-    ```obj-c
-    -(void)onError:(ErrorType)errorType andMessage:(NSString *)errorMessage { 
-        //handleErrorCases, for more go through didErrorOccur section in IndoorLocationDelegate
-    }
-    ```
-
-if Using New SDK <= 3.0.0
-- Swift:
-    ```swift
-    func onError(_ errorType: Error, andMessage errorMessage: String!) { 
-        //handleErrorCases, for more go through didErrorOccur section in IndoorLocationDelegate
-    }   
-    ```
-- Obj-C:
-    ```obj-c
-    -(void)onError:(NSError*)errorType andMessage:(NSString *)errorMessage { 
-        //handleErrorCases, for more go through didErrorOccur section in IndoorLocationDelegate
-    }
-    ```
-
-
-
-
-
-<br> 
