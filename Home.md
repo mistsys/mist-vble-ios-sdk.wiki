@@ -186,8 +186,9 @@ Mobile SDK token is the secret key which can be created from the [Mist portal](h
 
 - Create a new invitation. It will ask for the organization name and once you give the name and hit save, you will get your token, Refer the image for better understanding.
         
-<img width="668" alt="sdk-token-create" src="https://github.com/user-attachments/assets/1fcae8f2-4e20-4d7e-80ba-210be945d9ae" />
-<img width="1477" alt="sdktoken" src="https://github.com/user-attachments/assets/dd1db8ce-cb6d-49c1-9706-5f58b7bb80b9" />
+![sdk-token-create](https://github.com/user-attachments/assets/38547d3e-b315-44a6-9d6c-afa6461e2b96)
+![sdktoken](https://github.com/user-attachments/assets/a980b226-1a76-4a5e-a0b5-79337558491b)
+
 
 ## Org ID  
 The **Org ID** is a unique identifier that links an SDK instance to a specific organization in the Mist cloud. It ensures that all operations and data are associated with the correct organization.
@@ -195,7 +196,9 @@ The **Org ID** is a unique identifier that links an SDK instance to a specific o
 <u>Steps to Find Your Org ID  </u>:
 1. Open the [Mist Portal](https://manage.mist.com/signin.html#!signIn).  
 2. Navigate to **Organization > Admin > Settings** from the left menu.  
-   <img width="922" alt="OrgIdMenu" src="https://github.com/user-attachments/assets/97cf2f1e-738b-4756-8b8f-ed96bf61a301" />
+   
+![OrgIdMenu](https://github.com/user-attachments/assets/fe98b527-184c-4e99-b91b-3578ce7a3e8d)
+
 
 3. Locate the **Organization ID** displayed near the top of the page.  
 4. Click the copy button to copy the Org ID.  
