@@ -58,7 +58,7 @@ MistSDK employs a dead reckoning technique to compute the user's current locatio
 2. Software Requirements:
     <ol type="a">
     <li> Xcode: 12 or later. </li>
-    <li> iOS deployment Target: 14.0 or later. </li>
+    <li> iOS deployment Target: 15.0 or later. </li>
     <li> Access to <a href="https://manage.mist.com/signin.html#!signIn">Mist Account </a>
     <li> Mobile SDK secret</li>
     <li> Org ID</li>
