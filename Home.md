@@ -1,6 +1,6 @@
-## Welcome to the Mist iOS Location SDK Integration Guide!
+# Welcome to the Mist iOS Location SDK Integration Guide!
 
-## Table of Contents:
+## Table of Contents
 
 1. [Introduction](#Introduction)
 2. [System requirements](#system-requirements)
@@ -54,7 +54,7 @@ Important features offered by our Mist SDK:
 
 2. Software Requirements:
 
-   1. Xcode: **13 or later**. <!-- FIX: was "12 or later"; iOS 15 target requires Xcode 13+ -->
+   1. Xcode: **13 or later**.
    2. iOS deployment Target: **15.0 or later**.
    3. Access to [Mist Account](https://manage.mist.com/signin.html#!signIn)
    4. Mobile SDK secret
@@ -62,9 +62,11 @@ Important features offered by our Mist SDK:
 
 ## Installation
 
-## Installation using Cocoa-pods
+> Choose one of the following methods to add MistSDK to your project.
 
-Follow the steps to integrate Cocoa-Pod in the Xcode project or [[Refer CocoaPods Getting Started guide]](https://cocoapods.org/):
+## Installation using CocoaPods
+
+Follow the steps to integrate CocoaPods in your Xcode project. See the [CocoaPods Getting Started guide](https://cocoapods.org/) for more details.
 
 1. Open the terminal and change directory to your project folder, and create and initialize Podfile using the commands below.
 
@@ -92,11 +94,11 @@ Follow the steps to integrate Cocoa-Pod in the Xcode project or [[Refer CocoaPod
    source 'https://github.com/CocoaPods/Specs.git'
    source 'https://github.com/mistsys/mist-vble-ios-sdk.git'
 
-   platform :ios, '15.0'   # FIX: was '14.0'; must match iOS deployment target
+   platform :ios, '15.0'
 
    target 'MyApp' do
      # Pods for MyApp
-     pod 'MistSDK', '~> 4.0'   # FIX: use ~> for flexible minor-version updates
+     pod 'MistSDK', '~> 4.0'
    end
    ```
 
@@ -139,7 +141,7 @@ dependencies: [
 
 ## Concepts
 
-#### Things needed to make SDK ready to work.
+#### Prerequisites
 
 There are some important steps to be configured initially to get started with an SDK:
 
@@ -160,7 +162,6 @@ And the following are necessary on a need basis:
 
 To proceed, our SDK gathers certain sensitive information, which is deemed necessary. For instance, the SDK leverages Bluetooth to scan for BLE devices and uses motion sensor data. Therefore, it is crucial to provide sufficient permissions to begin. These permissions include:
 
-
 1. **Bluetooth Permission:**
    - Privacy - Bluetooth Always Usage Description
      - Bluetooth access required to scan Mist AP Beacon.
@@ -172,13 +173,14 @@ To proceed, our SDK gathers certain sensitive information, which is deemed neces
 To provide those permissions open **info.plist** in source code mode and add the following snippet.
 
 ```xml
-
 <key>NSBluetoothAlwaysUsageDescription</key>
 <string>Bluetooth access required to scan Mist AP Beacon.</string>
 
 <key>NSMotionUsageDescription</key>
 <string>Motion sensor data is used to provide a more accurate indoor location estimate.</string>
 ```
+
+> **Note:** Location permission (`NSLocationAlwaysAndWhenInUseUsageDescription`) is only required if you intend to run the SDK in the background. See [How to run MistSDK in Background](#how-to-run-mistsdk-in-background) for details.
 
 Now we are done with adding permissions. The next step is to create a Mobile SDK token to enroll the device in the Mist Cloud.
 
@@ -190,29 +192,49 @@ In order to run the MistSDK in background, you have to enable the below capabili
    1. Uses Bluetooth LE accessory
    2. Background processing
 
+Additionally, add the following location permission to your **info.plist**:
+
+```xml
+<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+<string>Location access is required for indoor positioning while the app is in the background.</string>
+```
+
+<img width="1140" alt="Screenshot 2024-06-04 at 5 24 30 PM" src="https://github.com/mistsys/mist-vble-ios-sdk/assets/117802355/9db025a9-0273-42ee-a985-4e6832394540">
+
 ## Mobile SDK Token
 
 Mobile SDK token is the secret key which can be created from the [Mist portal](https://manage.mist.com/signin.html#!signIn). This key authenticates an SDK instance and identifies that it belongs to a specific organization in the Mist cloud.
 
-Why is this Mobile SDK token for?:
-Mist provides the solution for indoor location services. With the Mobile SDK token we ensure that SDK instances are only used for specific organizations in the Mist cloud.
+**What is the Mobile SDK Token used for?**
+Mist provides indoor location services. The Mobile SDK Token ensures SDK instances are scoped to a specific organization in the Mist cloud.
 
-Token Creation Steps:
+**Token creation steps:**
 
 - To create a Mobile SDK token, you should have registered with the [Mist portal](https://manage.mist.com/signin.html#!signIn).
 - Go to **Organization → Mobile SDK**.
+
+<img width="646" alt="Screenshot 2023-04-15 at 8 26 15 PM" src="https://user-images.githubusercontent.com/122332297/232232499-aaa34657-c2e0-4a86-ba3c-75faa2b15c40.png">
+
 - Create a new invitation. It will ask for the organization name and once you give the name and hit save, you will get your token.
+
+![sdk-token-create](https://github.com/user-attachments/assets/38547d3e-b315-44a6-9d6c-afa6461e2b96)
+![sdktoken](https://github.com/user-attachments/assets/a980b226-1a76-4a5e-a0b5-79337558491b)
 
 ## Org ID
 
 The **Org ID** is a unique identifier that links an SDK instance to a specific organization in the Mist cloud. It ensures that all operations and data are associated with the correct organization.
 
-Steps to Find Your Org ID:
+**Steps to find your Org ID:**
 
 1. Open the [Mist Portal](https://manage.mist.com/signin.html#!signIn).
 2. Navigate to **Organization → Admin → Settings** from the left menu.
+
+<img width="731" alt="OrgIdMenu" src="https://github.com/user-attachments/assets/fe98b527-184c-4e99-b91b-3578ce7a3e8d">
+
 3. Locate the **Organization ID** displayed near the top of the page.
 4. Click the copy button to copy the Org ID.
+
+<img width="600" alt="orgId" src="https://www.juniper.net/documentation/us/en/software/mist/mist-management/images/s053928.png" />
 
 > **Note:** The Org ID is generated by Juniper Mist and cannot be modified.
 
@@ -235,7 +257,13 @@ Where `mmpp` is MilliMeterPerPixel which is specific to map and will be provided
 How to add the Floor Plan in Mist Portal:
 
 - Go to **Location → Live View** – here it will show all of the existing floorplans. If there are none, it will prompt you to add a floorplan.
+
+<img width="731" alt="Screenshot 2023-04-15 at 8 26 32 PM" src="https://user-images.githubusercontent.com/122332297/232232555-c68cd442-fd37-4d93-8a4f-0399a120972d.png">
+
 - To add a floor plan, click on the **"Add FloorPlan"** or **"Import FloorPlan"** button based on your requirements. You will be prompted to provide a name for the floor. Once you have entered the name, press **Enter**, and you will be asked to upload the floor plan image. Simply drag and drop the image into the designated area and click on the **"Upload"** button.
+
+<img width="540" alt="Screenshot 2023-04-15 at 8 26 39 PM" src="https://user-images.githubusercontent.com/122332297/232232572-84a5fe71-919d-437b-8881-5ec656be39fa.png">
+
 - The final step in configuring the floor plan is to add the PPM (Pixels per meter) value. This indicates the distance in meters that each pixel on the floor plan represents.
 
 ## Positioning Access Points
@@ -246,13 +274,22 @@ How to position APs in the floor plan in the **Mist Portal**:
 
 Go to **Location → Live View → Setup Floorplan**. From here you can see the list of APs that are claimed to that site and move them around to wherever you want.
 
+<img width="601" alt="Screenshot 2023-04-15 at 8 26 46 PM" src="https://user-images.githubusercontent.com/122332297/232232592-96ab55a3-d677-4585-8a27-bdc85eb06344.png">
+
 ## Wayfinding Paths
 
 Wayfinding paths can be created to help the location estimate gravitate towards the paths drawn out. The wayfinding paths can also be used by your app to draw the shortest route for wayfinding. To generate the path, we can use the Mist portal and define the route directly on the map:
 
 - Go to **Location → Live View** → Choose the floor plan.
 - Click the **Wayfinding paths** button.
+
+<img width="477" alt="Screenshot 2023-04-15 at 8 26 50 PM" src="https://user-images.githubusercontent.com/122332297/232232602-4307212f-6ede-48dc-b529-7e3fddd932db.png">
+
+<img width="265" alt="Screenshot 2023-04-15 at 8 26 54 PM" src="https://user-images.githubusercontent.com/122332297/232232612-16ebbbc8-3fb5-49ee-9fa3-e43119b56c0c.png">
+
 - Draw paths in areas where there will be people walking and moving through; be sure to draw paths in every area where you intend to utilize the SDK clients. Make sure that all path segments are connected to each other.
+
+<img width="310" alt="Screenshot 2023-04-15 at 8 26 59 PM" src="https://user-images.githubusercontent.com/122332297/232232619-f0b3a1b5-9b9a-45bd-8b50-2547c6395116.png">
 
 For more information, see [Adding Wayfinding Paths](https://www.juniper.net/documentation/us/en/software/mist/mist-management/).
 
@@ -263,15 +300,28 @@ vBeacons are a Mist-patented technology that enables the provision of proximity-
 **To add the vBeacons:**
 
 - Go to **Location → Live View** → select the floor plan → click **Beacons and Zones**.
+
+<img width="512" alt="Screenshot 2023-04-15 at 8 30 28 PM" src="https://user-images.githubusercontent.com/122332297/232232669-7b02012f-0cbc-4774-9fa5-08f1109508cc.png">
+
 - Now the user can create and move the vBeacon wherever they want. All the green circles are vBeacons.
+
+<img width="334" alt="Screenshot 2023-04-15 at 8 27 05 PM" src="https://user-images.githubusercontent.com/122332297/232232694-1e353cfa-7e93-4bea-b953-15e40cad7a46.png">
+
 - You can customize the beacon according to your requirements. If you wish to remove a beacon, choose the **"Remove"** option, or to make modifications, select the **"Edit"** option.
+
+<img width="330" alt="Screenshot 2023-04-15 at 8 27 09 PM" src="https://user-images.githubusercontent.com/122332297/232232706-fa801797-5392-4e7d-bd4c-6ee8c0058bf4.png">
+
 - If you intend to edit a beacon, fill in the necessary details in the edit popup and save the changes. To delete a beacon, click the **"Delete"** button.
+
+<img width="508" alt="Screenshot 2023-04-15 at 8 27 13 PM" src="https://user-images.githubusercontent.com/122332297/232232711-5f4103b5-d0e6-4829-a782-0f80942be72d.png">
 
 ## Zones
 
 - A zone is a customized area defined on the Mist map that enables notifications to be sent to provide location-specific information to customers. We can send notifications when a user enters the specified zone in the Mist portal.
 - To add zones, go to **Location → Live View** → select the floor plan → click **Beacons and Zones**.
 - Click **Add Location Zone** and drag the area on the floor plan to create the zone.
+
+<img width="282" alt="Screenshot 2023-04-15 at 8 27 18 PM" src="https://user-images.githubusercontent.com/122332297/232232716-94a229c9-3229-4747-ac6e-afe83d879977.png">
 
 As with virtual beacons, there are options to edit and delete the zones.
 
@@ -303,7 +353,6 @@ For wakeup we are using the [Apple CLBeaconRegion API using iBeacon](https://dev
 
    ```swift
    let sdkConfig = Mist.Configuration.default(orgId: <OrgId>, sdkToken: <Mobile SDK Token>)
-   // FIX: removed extra parenthesis from original
    ```
 
    **Log levels:**
@@ -332,14 +381,13 @@ For wakeup we are using the [Apple CLBeaconRegion API using iBeacon](https://dev
    mistManager.start(with: sdkConfig, delegate: self)
    ```
 
-   **Recommended placement:** Call `start()` in `viewDidAppear(_:)` (UIKit) or `.onAppear` (SwiftUI), and call `stop()` in `viewDidDisappear(_:)` or `.onDisappear`. For app-wide tracking, call from `applicationDidBecomeActive` / `applicationWillResignActive` in your AppDelegate or SceneDelegate.
 
    | Parameter | Description |
    |-----------|-------------|
    | `sdkConfig` | The configuration object containing Mist credentials (`orgId`, `sdkToken`) and optional settings like `clientUUID`, `logLevel`, and `enableLog`. |
    | `delegate` | The object (typically your view controller) that implements the `IndoorLocationDelegate` protocol to handle events such as location updates and errors. |
 
-5. Once we have done all the steps, we will be able to get all the required parameters in the respective events under `didReceive(event: Mist.Event)`.
+5. Once all steps are complete, SDK events will be delivered via `didReceive(event: Mist.Event)`.
 
    ### IndoorLocationDelegate
 
@@ -356,18 +404,18 @@ For wakeup we are using the [Apple CLBeaconRegion API using iBeacon](https://dev
 
    The following are the list of events:
 
-   | MistEvent | Sub Events | Description |
-   |-----------|------------|-------------|
-   | | OnReceivedClientInfo | Event for client information when enrollment is successful or client name has been updated from SDK |
-   | | OnReceivedAllMaps | Event for all site maps data |
-   | | OnMapUpdate | Event for current map data |
-   | | OnUpdateVirtualBeaconList | Event for all Virtual Beacons for the current map |
-   | | OnRelativeLocationUpdate | Event for current mist point |
-   | | OnEnterZone | Event when the client enters the zone |
-   | | OnExitZone | Event when the client exits the zone |
-   | | OnRangeVirtualBeacon | Event when the client is in range of a VirtualBeacon |
-   | | OnError | Event for any error that occurred |
-   | | OnMessage | Event for current SDK status |
+   | Event | Description |
+   |-------|-------------|
+   | OnReceivedClientInfo | Client information received after successful enrollment or name update. |
+   | OnReceivedAllMaps | All site map data for the organization. |
+   | OnMapUpdate | Current map data (triggered on first fix or floor change). |
+   | OnUpdateVirtualBeaconList | Updated virtual beacon list for the current map. |
+   | OnRelativeLocationUpdate | Updated position of the client on the current map. |
+   | OnEnterZone | Client entered a defined zone. |
+   | OnExitZone | Client exited a defined zone. |
+   | OnRangeVirtualBeacon | Client is within range of a virtual beacon. |
+   | OnError | An SDK error occurred. |
+   | OnMessage | Current SDK status message. |
 
    **Example:**
 
@@ -414,7 +462,7 @@ For wakeup we are using the [Apple CLBeaconRegion API using iBeacon](https://dev
 
 ### Mist.Events
 
-- User can handle these events inside the `didReceive` delegate from SDK.
+All events are received inside `didReceive(event: Mist.Event)`. Use a `switch` statement to handle each case.
 
 1. **onReceivedClientInfo:**
 
@@ -611,7 +659,7 @@ For wakeup we are using the [Apple CLBeaconRegion API using iBeacon](https://dev
    | noBleFound | MistSDK is stopped. No vBLE Beacon found. | Ensure you are within range of a Mist AP with vBLE support. |
    | noBleBeaconFound | PreCheck - No Mist BLE Beacon found. | Ensure Bluetooth is enabled and you are within AP range. |
 
-6. And finally, call the stop method to stop the SDK:
+6. When you are done, stop the SDK to release resources:
 
    ```swift
    mistManager.stop()
@@ -626,7 +674,7 @@ For wakeup we are using the [Apple CLBeaconRegion API using iBeacon](https://dev
 5. `getClientInformation()`
 6. `clientUUID`
 
-## 1 - start
+## 1 — start(with:delegate:)
 
 - This method will start the MistSDK.
 
@@ -636,13 +684,12 @@ For wakeup we are using the [Apple CLBeaconRegion API using iBeacon](https://dev
   mistManager.start(with: sdkConfig, delegate: self)
   ```
 
-## 2 - stop
+## 2 — stop()
 
 - This method will stop MistSDK.
 
 - It doesn't take any arguments and won't return anything.
 
-- **Recommended lifecycle placement:** Call `stop()` in `viewDidDisappear(_:)` (UIKit) or `.onDisappear` (SwiftUI). For app-wide tracking, call from `applicationWillResignActive` or `sceneWillResignActive`.
 
 - **Usage:**
 
@@ -650,17 +697,16 @@ For wakeup we are using the [Apple CLBeaconRegion API using iBeacon](https://dev
   mistManager.stop()
   ```
 
----
 
-## 3 - getWayfindingPath
+## 3 — getWayfindingPath(to:)
 
-- This method will return a list of nodes to be traversed when drawing the path towards the destination.
+- This method returns a list of nodes representing the shortest path to the given destination.
 
-- This is also an instance method, so invocation should be via an instance of the class only.
+- It uses **Dijkstra's shortest path algorithm** — one of the most widely used graph traversal algorithms — to calculate the optimal route from the user's current position to the destination.
 
-- We should pass the destination — an object of type `MistSDK.MistPosition` — as an argument.
+- This is an instance method — call it on the shared manager instance.
 
-- It will return a sequence of nodes to be traversed in an array of type **`[MistSDK.Mist.Node]`**.
+- Pass a `MistSDK.MistPosition` object as the destination. Returns **`[MistSDK.Mist.Node]`**.
 
 - **Usage:**
 
@@ -668,13 +714,16 @@ For wakeup we are using the [Apple CLBeaconRegion API using iBeacon](https://dev
   let nodes = mistManager.getWayfindingPath(to: MistPosition(x: 10, y: 10))
   ```
 
-## 4 - saveClient
+> **Best Practices:** For accurate and reliable wayfinding results, ensure that the paths drawn on the [Mist portal](https://manage.mist.com) are:
+> - **Well connected** — all path segments must be linked with no gaps or dead ends.
+> - **Accurate** — paths should closely follow the real-world walkable areas on the floor plan.
+> - **Complete** — paths should cover every area where users are expected to navigate.
+>
+> Poorly connected or inaccurate paths will result in incorrect or suboptimal routes.
 
-- This method saves the client information to the Mist server (the client is the current user in the session).
+## 4 — saveClient(name:)
 
-- The user can send their name to the server via this method. The SDK will invoke the API to update the username on the server. After this process, the user can be easily found on the map using this name.
-
-- It takes the name as a parameter.
+- Saves the user's display name to the Mist server. Once saved, the user is identifiable on the map by this name.
 
 - **Usage:**
 
@@ -682,11 +731,10 @@ For wakeup we are using the [Apple CLBeaconRegion API using iBeacon](https://dev
   mistManager.saveClient(name: "<username>")
   ```
 
-## 5 - getClientInformation
 
-- It fetches the client information from the server.
+## 5 — getClientInformation()
 
-- To get the client information, subscribe to `didReceive(event: Mist.Event)` and use `case onReceivedClientInfo(let client)`.
+- Fetches the current client's information from the server. The result is delivered via `didReceive(event:)` as `case onReceivedClientInfo(let client)`.
 
 - **Usage:**
 
@@ -694,9 +742,9 @@ For wakeup we are using the [Apple CLBeaconRegion API using iBeacon](https://dev
   mistManager.getClientInformation()
   ```
 
-## 6 - clientUUID
+## 6 — clientUUID
 
-- This variable will give us the current Mist User UUID from the server.
+- This property returns the current Mist user UUID assigned by the server.
 
 - **Usage:**
 
