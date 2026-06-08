@@ -160,29 +160,18 @@ And the following are necessary on a need basis:
 
 To proceed, our SDK gathers certain sensitive information, which is deemed necessary. For instance, the SDK leverages Bluetooth to scan for BLE devices and uses motion sensor data. Therefore, it is crucial to provide sufficient permissions to begin. These permissions include:
 
-1. **Location Permission:**
-   - Privacy - Location When In Use Usage Description
-     - Location access is required to provide accurate indoor positioning.
-   - *(If running in background)* Privacy - Location Always and When In Use Usage Description
-     - Location access is required to provide indoor positioning while the app is in the background.
 
-2. **Bluetooth Permission:**
+1. **Bluetooth Permission:**
    - Privacy - Bluetooth Always Usage Description
      - Bluetooth access required to scan Mist AP Beacon.
 
-3. **Motion Sensor Permission:**
+2. **Motion Sensor Permission:**
    - Privacy - Motion Usage Description
      - Motion sensor data is used to provide a more accurate indoor location estimate.
 
 To provide those permissions open **info.plist** in source code mode and add the following snippet.
 
 ```xml
-<key>NSLocationWhenInUseUsageDescription</key>
-<string>Location access is required to provide accurate indoor positioning.</string>
-
-<!-- Add the key below only if your app uses background location -->
-<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-<string>Location access is required to provide indoor positioning while the app is in the background.</string>
 
 <key>NSBluetoothAlwaysUsageDescription</key>
 <string>Bluetooth access required to scan Mist AP Beacon.</string>
