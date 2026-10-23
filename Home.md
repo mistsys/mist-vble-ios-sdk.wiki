@@ -166,9 +166,13 @@ To proceed, our SDK gathers certain sensitive information, which is deemed neces
    - Privacy - Bluetooth Always Usage Description
      - Bluetooth access required to scan Mist AP Beacon.
 
-2. **Motion Sensor Permission:**
-   - Privacy - Motion Usage Description
+2. **Motion Sensor Permission (recommended for all apps):**
+   - Privacy - Motion Usage Description (`NSMotionUsageDescription`)
      - Motion sensor data is used to provide a more accurate indoor location estimate.
+     - The MistSDK links CoreMotion, so Apple's App Store review can require this purpose string even when motion data isn't used at runtime. Omitting it may cause rejection (`ITMS-90683 – missing purpose string`).
+     - The `disableDR` flag in your `Mist.Configuration` controls runtime motion **use and prompting**, not the `Info.plist` requirement. See [Integration Steps](#integration-steps) for details on `disableDR`:
+       - `disableDR = false` (default): the SDK uses Dead Reckoning; if `NSMotionUsageDescription` is present, the user is prompted for Motion & Fitness access.
+       - `disableDR = true`: the SDK does not use motion sensors; the user is not prompted and Dead Reckoning is disabled.
 
 To provide those permissions open **info.plist** in source code mode and add the following snippet.
 
@@ -339,11 +343,12 @@ For wakeup we are using the [Apple CLBeaconRegion API using iBeacon](https://dev
    import MistSDK
    ```
 
-2. Create a `Mist.Configuration` object with your Mist Organization ID (`orgId`) and SDK token (`sdkToken`). Optionally, you can provide a unique `clientUUID`, set a `logLevel`, and enable or disable logs.
+2. Create a `Mist.Configuration` object with your Mist Organization ID (`orgId`) and SDK token (`sdkToken`). Optionally, you can disable Dead Reckoning (`disableDR`), provide a unique `clientUUID`, set a `logLevel`, and enable or disable logs.
 
    ```swift
    let sdkConfig = Mist.Configuration(orgId: <OrgId>,
                                       sdkToken: <Mobile SDK Token>,
+                                      disableDR: <true/false>,  // Optional
                                       clientUUID: <ClientId>,   // Optional
                                       logLevel: <LogLevel>,     // Optional
                                       enableLog: <true/false>)  // Optional
@@ -354,6 +359,19 @@ For wakeup we are using the [Apple CLBeaconRegion API using iBeacon](https://dev
    ```swift
    let sdkConfig = Mist.Configuration.default(orgId: <OrgId>, sdkToken: <Mobile SDK Token>)
    ```
+
+   **Configuration parameters:**
+
+   | Parameter | Type | Default | Description |
+   |-----------|------|---------|-------------|
+   | `orgId` | String | — | Your Mist Organization ID. |
+   | `sdkToken` | String | — | The Mobile SDK token used to enroll the device in the Mist Cloud. |
+   | `disableDR` | Bool | `false` | Disables Dead Reckoning (DR). When set to `true`, the SDK stops using motion sensor data at runtime, so the user is **not prompted** for Motion permission. The `NSMotionUsageDescription` key should still be declared in `Info.plist` regardless — see [App Permissions](#app-permissions). |
+   | `clientUUID` | String? | `""` | Optional unique identifier for the client. |
+   | `logLevel` | LogLevel | `.info` | Controls the verbosity of SDK logs. |
+   | `enableLog` | Bool | `true` | Enables or disables SDK logging. |
+
+   > **Note on `disableDR`:** Dead Reckoning uses motion sensor data to provide a more accurate indoor location estimate and to keep location working during brief connectivity interruptions. Set `disableDR` to `true` if you do not want the SDK to use motion sensors or prompt the user for Motion permission (Dead Reckoning will be disabled). Regardless of this flag, the `NSMotionUsageDescription` key should still be present in your `Info.plist`, because the SDK links CoreMotion and Apple's App Store review can require the purpose string — see [App Permissions](#app-permissions).
 
    **Log levels:**
 
