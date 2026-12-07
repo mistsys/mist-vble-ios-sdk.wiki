@@ -1,1 +1,1 @@
-For further questions please reach out to **support@juniper.net**
+For further questions please reach out to our [support team.](https://networkingdocs.hpe.com/documentation/us/en/software/mist/mist-management/topics/task/support-create-ticket.html)
