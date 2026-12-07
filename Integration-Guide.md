@@ -24,15 +24,11 @@ Include the following keys and values in your Info.plist.
 ```
 
 # Getting Started
-For integrating Mist core SDK you need to add the following pod dependency in your pod file
+CocoaPods is no longer supported for new MistSDK releases. For current installation options and migration instructions, see the [SDK installation guide](./Home#installation).
 
 ## Mist core SDK without DR:
 
-### Method 1. Using CocoaPods
-
-`pod 'MistSDK'`
-
-### Method 2. Manual
+### Manual installation
 
 Simply manually include the `.framework` into the project and build & run for device only</b>.
 

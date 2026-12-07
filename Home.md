@@ -5,7 +5,6 @@
 1. [Introduction](#Introduction)
 2. [System requirements](#system-requirements)
 3. [Installation](#installation)
-   - [Installation using Cocoa-pods](#installation-using-cocoa-pods)
    - [Installation using Swift Package Manager](#installation-using-swift-package-manager)
    - [Installation - Manually using framework](#installation---manually-using-the-framework)
 4. [Concepts](#concepts)
@@ -62,55 +61,9 @@ Important features offered by our Mist SDK:
 
 ## Installation
 
-> Choose one of the following methods to add MistSDK to your project.
+**CocoaPods is no longer supported for new MistSDK releases.** If your app uses the `MistSDK` pod, remove it from your Podfile and run `pod install` before adding the SDK through [Swift Package Manager](#installation-using-swift-package-manager) or [manual framework installation](#installation---manually-using-the-framework). You can keep using CocoaPods for other dependencies.
 
-## Installation using CocoaPods
-
-Follow the steps to integrate CocoaPods in your Xcode project. See the [CocoaPods Getting Started guide](https://cocoapods.org/) for more details.
-
-1. Open the terminal and change directory to your project folder, and create and initialize Podfile using the commands below.
-
-   ```
-   $ cd ./project_folder_path
-   ```
-
-   - If pod is not installed, run the below command:
-
-     ```
-     $ sudo gem install cocoapods
-     ```
-
-2. Initialize project:
-
-   ```
-   $ pod init
-   ```
-
-   - This will create a folder and required files in the project directory.
-
-3. Open the Podfile created and add the package to the target section in the pod file.
-
-   ```ruby
-   source 'https://github.com/CocoaPods/Specs.git'
-   source 'https://github.com/mistsys/mist-vble-ios-sdk.git'
-
-   platform :ios, '15.0'
-
-   target 'MyApp' do
-     # Pods for MyApp
-     pod 'MistSDK', '~> 4.0'
-   end
-   ```
-
-4. Go back to the terminal and run the command in your project directory to complete the SDK installation with CocoaPods.
-
-   ```
-   $ pod install
-   ```
-
-5. Open **_projectname_**.xcworkspace and build. This way, you can get the benefit of the pod and its installed packages.
-
-6. Add `import MistSDK` in Swift **OR** `#import <MistSDK/MistSDK.h>` in Objective-C to get started.
+For background on the public Specs repository, see the [CocoaPods announcement about making trunk read-only](https://blog.cocoapods.org/CocoaPods-Specs-Repo/).
 
 ## Installation using Swift Package Manager
 
