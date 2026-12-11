@@ -61,7 +61,7 @@ Important features offered by our Mist SDK:
 
 ## Installation
 
-**CocoaPods is no longer supported for new MistSDK releases.** If your app uses the `MistSDK` pod, remove it from your Podfile and run `pod uninstall` before adding the SDK through [Swift Package Manager](#installation-using-swift-package-manager) or [manual framework installation](#installation---manually-using-the-framework). You can keep using CocoaPods for other dependencies.
+**CocoaPods is no longer supported for new MistSDK releases.** If your app uses the `MistSDK` pod, remove it from your Podfile and run `pod install` before adding the SDK through [Swift Package Manager](#installation-using-swift-package-manager) or [manual framework installation](#installation---manually-using-the-framework). You can keep using CocoaPods for other dependencies.
 
 For background on the public Specs repository, see the [CocoaPods announcement about making trunk read-only](https://blog.cocoapods.org/CocoaPods-Specs-Repo/).
 
